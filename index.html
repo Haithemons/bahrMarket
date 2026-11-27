@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>بحرنا | خيرات بحرنا لباب دارك</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'sans-serif'],
+          },
+          colors: {
+            bahrna: {
+              dark: '#0A473A',
+              primary: '#0E6251',
+              hover: '#136F5E',
+              mint: '#E6F4F1',
+              mintDark: '#D0EBE5',
+              bg: '#FAF9F6',
+              card: '#FFFFFF',
+              text: '#1A2421',
+              muted: '#7A8682',
+              border: '#ECEBE6',
+            }
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(26, 36, 33, 0.05)',
+            'card': '0 2px 12px rgba(14, 98, 81, 0.04)',
+            'phone': '0 25px 60px -15px rgba(10, 71, 58, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #E8ECEA;
+      color: #1A2421;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    /* Custom subtle scrollbar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(14, 98, 81, 0.2);
+      border-radius: 10px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.7; }
+    }
+    .pulse-dot {
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:py-6 bg-gradient-to-br from-[#DDE5E2] via-[#E8ECEA] to-[#D4DFDB]">
+
+  <!-- Mobile App Container Frame -->
+  <div id="app-shell" class="relative w-full sm:w-[412px] h-[100dvh] sm:h-[852px] bg-[#FAF9F6] sm:rounded-[40px] sm:border-[8px] sm:border-[#1A2421] shadow-phone overflow-hidden flex flex-col">
+
+    <!-- iOS Simulated Status Bar -->
+    <div class="shrink-0 h-11 px-6 pt-2 flex items-center justify-between bg-[#FAF9F6] select-none z-30" dir="ltr">
+      <span class="text-[14px] font-bold tracking-tight text-[#1A2421]">9:41</span>
+      <!-- Dynamic Island Notch on Desktop Preview -->
+      <div class="hidden sm:block w-24 h-6 bg-[#1A2421] rounded-full"></div>
+      <div class="flex items-center gap-1.5 text-[#1A2421]">
+        <!-- Signal Bars -->
+        <svg class="w-4 h-3.5" viewBox="0 0 18 12" fill="currentColor">
+          <rect x="0" y="8" width="3" height="4" rx="1"/>
+          <rect x="4.5" y="6" width="3" height="6" rx="1"/>
+          <rect x="9" y="3.5" width="3" height="8.5" rx="1"/>
+          <rect x="13.5" y="1" width="3" height="11" rx="1"/>
+        </svg>
+        <!-- Wifi -->
+        <svg class="w-4 h-3.5" viewBox="0 0 16 12" fill="currentColor">
+          <path d="M8 9.6a1.4 1.4 0 100 2.8 1.4 1.4 0 000-2.8zm-3.6-2.2a5.2 5.2 0 017.2 0l1.1-1.2a6.8 6.8 0 00-9.4 0l1.1 1.2zm-2.5-2.6a8.8 8.8 0 0112.2 0l1.1-1.2a10.4 10.4 0 00-14.4 0l1.1 1.2z"/>
+        </svg>
+        <!-- Battery -->
+        <div class="flex items-center">
+          <div class="w-6 h-3 rounded-[4px] border border-[#1A2421]/40 p-[1.5px] flex items-center">
+            <div class="w-full h-full bg-[#1A2421] rounded-[2px]"></div>
+          </div>
+          <div class="w-[1.5px] h-1.5 bg-[#1A2421]/40 rounded-r-sm ml-[1px]"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Banner (Replaces alert) -->
+    <div id="toast-banner" class="pointer-events-none absolute top-14 left-4 right-4 z-50 flex justify-center transition-all duration-300 opacity-0 -translate-y-4">
+      <div class="bg-[#0A473A] text-white px-4 py-2.5 rounded-2xl shadow-lg flex items-center gap-2.5 text-xs font-semibold border border-white/10">
+        <span class="w-2 h-2 rounded-full bg-[#4ADE80]"></span>
+        <span id="toast-message">تمت الإضافة إلى السلة</span>
+      </div>
+    </div>
+
+    <!-- Main Dynamic Viewport -->
+    <main id="screen-container" class="flex-1 overflow-y-auto custom-scroll relative">
+      <!-- Screens are rendered here dynamically -->
+    </main>
+
+    <!-- Bottom Navigation Bar (Hidden on Onboarding Screen) -->
+    <nav id="bottom-nav" class="hidden shrink-0 bg-white/95 backdrop-blur-md border-t border-[#ECEBE6] px-4 pt-2 pb-5 sm:pb-4 z-30">
+      <div class="grid grid-cols-4 gap-1">
+        <!-- Tab 1: المتجر -->
+        <button onclick="navigateTo('store')" data-tab="store" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all">
+          <div class="nav-icon-wrap w-11 h-8 rounded-xl flex items-center justify-center mb-0.5 transition-colors">
+            <i data-lucide="store" class="w-5 h-5"></i>
+          </div>
+          <span class="text-[11px] font-bold">المتجر</span>
+        </button>
+
+        <!-- Tab 2: طلباتي -->
+        <button onclick="navigateTo('orders')" data-tab="orders" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all relative">
+          <div class="nav-icon-wrap w-11 h-8 rounded-xl flex items-center justify-center mb-0.5 transition-colors relative">
+            <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+            <span id="nav-orders-badge" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-[#0E6251]"></span>
+          </div>
+          <span class="text-[11px] font-bold">طلباتي</span>
+        </button>
+
+        <!-- Tab 3: البريد -->
+        <button onclick="navigateTo('inbox')" data-tab="inbox" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all relative">
+          <div class="nav-icon-wrap w-11 h-8 rounded-xl flex items-center justify-center mb-0.5 transition-colors relative">
+            <i data-lucide="mail" class="w-5 h-5"></i>
+            <span id="nav-unread-badge" class="absolute -top-0.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-[#0E6251] text-white text-[10px] font-bold flex items-center justify-center">2</span>
+          </div>
+          <span class="text-[11px] font-bold">البريد</span>
+        </button>
+
+        <!-- Tab 4: حسابي -->
+        <button onclick="navigateTo('profile')" data-tab="profile" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all">
+          <div class="nav-icon-wrap w-11 h-8 rounded-xl flex items-center justify-center mb-0.5 transition-colors">
+            <i data-lucide="user" class="w-5 h-5"></i>
+          </div>
+          <span class="text-[11px] font-bold">حسابي</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Modals & Drawers Layer (Inside Phone Frame) -->
+    <div id="modal-overlay" class="hidden absolute inset-0 bg-[#1A2421]/50 backdrop-blur-[2px] z-40 flex flex-col justify-end transition-opacity">
+      <div id="modal-content" class="bg-[#FAF9F6] rounded-t-[28px] max-h-[88%] flex flex-col shadow-2xl overflow-hidden animate-fade-in">
+        <!-- Dynamic Modal Content -->
+      </div>
+    </div>
+
+    <!-- iOS Home Indicator -->
+    <div class="shrink-0 h-5 bg-white flex items-center justify-center sm:rounded-b-[32px]" id="home-indicator">
+      <div class="w-32 h-1 bg-[#1A2421]/20 rounded-full"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. STATE & MOCK DATA (بيانات التطبيق)
+    // ==========================================
+    const WILAYAS = [
+      "الجزائر الوسطى، الجزائر",
+      "بوهارون، تيبازة",
+      "تيبازة",
+      "بومرداس",
+      "وهران",
+      "عنابة",
+      "بجاية",
+      "جيجل",
+      "سكيكدة",
+      "مستغانم",
+      "قالمة",
+      "قسنطينة"
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 'sardine',
+        name: 'سردين طازج',
+        origin: 'بوهارون • صيد محلي',
+        price: 650,
+        unit: 'للكيلوغرام',
+        category: 'أسماك',
+        badge: 'الأكثر طلباً',
+        image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80',
+        fallback: 'https://placehold.co/400x300/0E6251/FFFFFF?text=سردين+طازج'
+      },
+      {
+        id: 'shrimp',
+        name: 'قمرون طازج',
+        origin: 'جيجل • جودة ممتازة',
+        price: 2400,
+        unit: 'للكيلوغرام',
+        category: 'قشريات',
+        badge: 'صيد الصباح',
+        image: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=600&q=80',
+        fallback: 'https://placehold.co/400x300/0E6251/FFFFFF?text=قمرون+طازج'
+      },
+      {
+        id: 'dorade',
+        name: 'دوراد ملكي',
+        origin: 'تيبازة • طازج ومبرد',
+        price: 1850,
+        unit: 'للكيلوغرام',
+        category: 'أسماك',
+        badge: 'جودة عالية',
+        image: 'https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=600&q=80',
+        fallback: 'https://placehold.co/400x300/0E6251/FFFFFF?text=دوراد+ملكي'
+      },
+      {
+        id: 'calamari',
+        name: 'كالامار طازج',
+        origin: 'وهران • صيد اليوم',
+        price: 2200,
+        unit: 'للكيلوغرام',
+        category: 'رخويات',
+        badge: 'طازج',
+        image: 'https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?auto=format&fit=crop&w=600&q=80',
+        fallback: 'https://placehold.co/400x300/0E6251/FFFFFF?text=كالامار+طازج'
+      },
+      {
+        id: 'merlan',
+        name: 'ميران (ميرلان)',
+        origin: 'بومرداس • صيد السواحل',
+        price: 1400,
+        unit: 'للكيلوغرام',
+        category: 'أسماك',
+        badge: '',
+        image: 'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?auto=format&fit=crop&w=600&q=80',
+        fallback: 'https://placehold.co/400x300/0E6251/FFFFFF?text=ميران+طازج'
+      },
+      {
+        id: 'boga',
+        name: 'بوقا طازجة',
+        origin: 'عنابة • صيد محلي',
+        price: 750,
+        unit: 'للكيلوغرام',
+        category: 'أسماك',
+        badge: '',
+        image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80',
+        fallback: 'https://placehold.co/400x300/0E6251/FFFFFF?text=بوقا+طازجة'
+      }
+    ];
+
+    const appState = {
+      currentScreen: 'onboarding', // 'onboarding' | 'store' | 'orders' | 'inbox' | 'profile'
+      user: {
+        name: 'أمير بن علي',
+        phone: '554 12 89 30',
+        wilaya: 'الجزائر الوسطى، الجزائر',
+        isLoggedIn: false
+      },
+      cart: [
+        { productId: 'sardine', qty: 2 }
+      ],
+      storeSearch: '',
+      storeCategory: 'الكل',
+      ordersFilter: 'الكل',
+      inboxFilter: 'الكل',
+      inboxSearch: '',
+      activeChatId: null,
+      orders: [
+        {
+          id: 'DZ-1042',
+          date: '27 نوفمبر 2026 • 11:20',
+          status: 'في الطريق',
+          statusType: 'active',
+          itemName: 'سردين طازج',
+          itemDetails: '2 كغ • بوهارون',
+          productId: 'sardine',
+          qty: 2,
+          totalPrice: 1600,
+          eta: 'يوصلك بين 12:00 و 12:30',
+          image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=300&q=80',
+          driverName: 'كريم منصوري',
+          driverPhone: '0550 78 41 22',
+          vehicle: 'شاحنة مبردة • رقم 16-4029'
+        },
+        {
+          id: 'DZ-1028',
+          date: '24 نوفمبر 2026',
+          status: 'تم التوصيل',
+          statusType: 'past',
+          itemName: 'قمرون طازج • 1 كغ',
+          itemDetails: '2,700 دج • شامل التوصيل',
+          productId: 'shrimp',
+          qty: 1,
+          totalPrice: 2700,
+          image: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=300&q=80'
+        },
+        {
+          id: 'DZ-1015',
+          date: '20 نوفمبر 2026',
+          status: 'ملغي',
+          statusType: 'past',
+          itemName: 'دوراد ملكي • 1 كغ',
+          itemDetails: 'تم إلغاء الطلب بطلب من الزبون',
+          productId: 'dorade',
+          qty: 1,
+          totalPrice: 2150,
+          image: 'https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=300&q=80'
+        }
+      ],
+      conversations: [
+        {
+          id: 'delivery-1042',
+          sender: 'التوصيل • بحرنا',
+          time: '11:42',
+          preview: 'راني قريب، نوصلك خلال 10 دقايق',
+          tag: 'بخصوص الطلب #DZ-1042',
+          unread: 1,
+          icon: 'truck',
+          messages: [
+            { from: 'them', text: 'السلام عليكم خويا، طلبيتك #DZ-1042 راهي واجدة ومبردة وخرجت للتوصيل.', time: '11:25' },
+            { from: 'them', text: 'راني قريب، نوصلك خلال 10 دقايق', time: '11:42' }
+          ]
+        },
+        {
+          id: 'support',
+          sender: 'خدمة الزبائن',
+          time: '10:15',
+          preview: 'مرحبا بيك! كيفاش نقدرو نعاونوك؟',
+          tag: 'فريق بحرنا',
+          unread: 1,
+          icon: 'headphones',
+          messages: [
+            { from: 'them', text: 'مرحبا بيك في بحرنا! كيفاش نقدرو نعاونوك اليوم؟', time: '10:15' }
+          ]
+        },
+        {
+          id: 'fisherman-bouharoun',
+          sender: 'صيادة بوهارون',
+          time: 'أمس',
+          preview: 'شكراً على ثقتك، بالصحة والراحة',
+          tag: 'بخصوص الطلب #DZ-1028',
+          unread: 0,
+          icon: 'store',
+          messages: [
+            { from: 'them', text: 'تم تجهيز القمرون الطازج من ميناء بوهارون بعناية.', time: 'أمس 14:10' },
+            { from: 'them', text: 'شكراً على ثقتك، بالصحة والراحة', time: 'أمس 16:30' }
+          ]
+        }
+      ]
+    };
+
+    // ==========================================
+    // 2. HELPER UTILITIES
+    // ==========================================
+    function formatPrice(num) {
+      return num.toLocaleString('en-US') + ' دج';
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      banner.classList.remove('opacity-0', '-translate-y-4');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        banner.classList.add('opacity-0', '-translate-y-4');
+        banner.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function getCartCount() {
+      return appState.cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function getUnreadCount() {
+      return appState.conversations.reduce((sum, c) => sum + c.unread, 0);
+    }
+
+    function updateNavBadges() {
+      const unread = getUnreadCount();
+      const badge = document.getElementById('nav-unread-badge');
+      if (badge) {
+        if (unread > 0) {
+          badge.textContent = unread;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+      const activeOrdersCount = appState.orders.filter(o => o.statusType === 'active').length;
+      const orderDot = document.getElementById('nav-orders-badge');
+      if (orderDot) {
+        orderDot.classList.toggle('hidden', activeOrdersCount === 0);
+      }
+    }
+
+    function navigateTo(screen) {
+      appState.currentScreen = screen;
+      appState.activeChatId = null;
+      closeModal();
+      renderApp();
+    }
+
+    function openModal(html) {
+      const overlay = document.getElementById('modal-overlay');
+      const content = document.getElementById('modal-content');
+      content.innerHTML = html;
+      overlay.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.add('hidden');
+    }
+
+    // Close modal when tapping backdrop
+    document.getElementById('modal-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-overlay') closeModal();
+    });
+
+    // ==========================================
+    // 3. SCREEN 1: ONBOARDING / SIGN UP (إنشاء حساب)
+    // ==========================================
+    function renderOnboarding() {
+      return `
+        <div class="min-h-full flex flex-col justify-between px-5 pt-2 pb-6 bg-[#FAF9F6] animate-fade-in">
+          <div>
+            <!-- Header Logo -->
+            <div class="text-center mb-4">
+              <h1 class="text-[32px] font-extrabold text-[#0E6251] tracking-tight leading-tight">بحرنا</h1>
+              <p class="text-xs font-medium text-[#7A8682] mt-0.5">خيرات بحرنا لباب دارك</p>
+            </div>
+
+            <!-- Hero Seafood Platter Image -->
+            <div class="relative rounded-[22px] overflow-hidden shadow-card border border-[#ECEBE6] mb-5 h-44 bg-[#E6F4F1]">
+              <img
+                src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?auto=format&fit=crop&w=900&q=85"
+                onerror="this.src='https://placehold.co/800x400/0E6251/FFFFFF?text=خيرات+بحرنا+الطازجة'"
+                alt="طبق أسماك وفواكه بحر طازجة"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"></div>
+              <div class="absolute bottom-2.5 right-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full flex items-center gap-1.5 text-[11px] font-bold text-[#0E6251]">
+                <span class="w-2 h-2 rounded-full bg-[#0E6251]"></span>
+                صيد يومي طازج 100%
+              </div>
+            </div>
+
+            <!-- Welcome Heading -->
+            <div class="text-center mb-5">
+              <h2 class="text-[22px] font-extrabold text-[#1A2421]">مرحباً بيك في بحرنا</h2>
+              <p class="text-[13px] text-[#7A8682] mt-0.5">سجّل واطلب الطازج من سواحل الجزائر</p>
+            </div>
+
+            <!-- Registration Form -->
+            <form id="signup-form" onsubmit="handleSignUp(event)" class="space-y-3.5">
+              <!-- Full Name -->
+              <div>
+                <label class="block text-xs font-bold text-[#1A2421] mb-1.5 pr-1">الاسم الكامل</label>
+                <input
+                  type="text"
+                  id="input-name"
+                  placeholder="اكتب اسمك الكامل"
+                  value="${appState.user.isLoggedIn ? appState.user.name : ''}"
+                  class="w-full h-12 px-4 rounded-2xl bg-white border border-[#ECEBE6] text-sm text-[#1A2421] placeholder-[#A0ABA7] focus:outline-none focus:border-[#0E6251] focus:ring-2 focus:ring-[#0E6251]/15 transition-all"
+                />
+              </div>
+
+              <!-- Phone Number with +213 -->
+              <div>
+                <label class="block text-xs font-bold text-[#1A2421] mb-1.5 pr-1">رقم الهاتف</label>
+                <div class="flex items-center h-12 rounded-2xl bg-white border border-[#ECEBE6] focus-within:border-[#0E6251] focus-within:ring-2 focus-within:ring-[#0E6251]/15 overflow-hidden transition-all" dir="ltr">
+                  <div class="h-full px-3.5 bg-[#F4F5F2] border-r border-[#ECEBE6] flex items-center gap-1.5 text-sm font-bold text-[#1A2421] select-none">
+                    <span>🇩🇿</span>
+                    <span>+213</span>
+                  </div>
+                  <input
+                    type="tel"
+                    id="input-phone"
+                    placeholder="5XX XX XX XX"
+                    class="flex-1 h-full px-3.5 text-sm text-[#1A2421] placeholder-[#A0ABA7] focus:outline-none bg-transparent tracking-wider"
+                  />
+                </div>
+              </div>
+
+              <!-- Wilaya Selector -->
+              <div>
+                <label class="block text-xs font-bold text-[#1A2421] mb-1.5 pr-1">الولاية</label>
+                <div class="relative">
+                  <select
+                    id="input-wilaya"
+                    class="w-full h-12 px-4 rounded-2xl bg-white border border-[#ECEBE6] text-sm text-[#1A2421] appearance-none focus:outline-none focus:border-[#0E6251] focus:ring-2 focus:ring-[#0E6251]/15 transition-all"
+                  >
+                    <option value="" disabled selected>اختر ولايتك</option>
+                    ${WILAYAS.map(w => `<option value="${w}">${w}</option>`).join('')}
+                  </select>
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-[#7A8682] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                </div>
+              </div>
+
+              <!-- Primary Submit Button -->
+              <button
+                type="submit"
+                class="w-full h-12 mt-2 rounded-2xl bg-[#0E6251] hover:bg-[#136F5E] active:scale-[0.99] text-white font-bold text-[15px] shadow-md shadow-[#0E6251]/20 transition-all flex items-center justify-center gap-2"
+              >
+                <span>إنشاء حساب</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Footer Legal & Quick Login -->
+          <div class="text-center mt-5 pt-2">
+            <p class="text-[11px] text-[#7A8682] leading-relaxed">
+              نرسلولك رمز تأكيد على رقم هاتفك.<br/>
+              بالتسجيل، توافق على <span class="underline">شروط الاستخدام والخصوصية</span>.
+            </p>
+            <button
+              type="button"
+              onclick="quickLogin()"
+              class="mt-3 text-xs font-bold text-[#0E6251] hover:underline"
+            >
+              عندك حساب؟ تسجيل الدخول
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleSignUp(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById('input-name').value.trim();
+      const phoneVal = document.getElementById('input-phone').value.trim();
+      const wilayaVal = document.getElementById('input-wilaya').value;
+
+      appState.user.name = nameVal || 'أمير بن علي';
+      appState.user.phone = phoneVal || '554 12 89 30';
+      appState.user.wilaya = wilayaVal || 'الجزائر الوسطى، الجزائر';
+      appState.user.isLoggedIn = true;
+
+      showToast(`مرحباً بيك ${appState.user.name}!`);
+      navigateTo('store');
+    }
+
+    function quickLogin() {
+      appState.user.isLoggedIn = true;
+      showToast('تم تسجيل الدخول بنجاح');
+      navigateTo('store');
+    }
+
+    // ==========================================
+    // 4. SCREEN 2: MAIN STORE (المتجر)
+    // ==========================================
+    function renderStore() {
+      const categories = ['الكل', 'أسماك', 'قشريات', 'رخويات'];
+      const cartCount = getCartCount();
+
+      const filteredProducts = PRODUCTS.filter(p => {
+        const matchesCat = appState.storeCategory === 'الكل' || p.category === appState.storeCategory;
+        const q = appState.storeSearch.trim().toLowerCase();
+        const matchesSearch = !q || p.name.toLowerCase().includes(q) || p.origin.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      return `
+        <div class="px-4 pt-2 pb-6 space-y-4 animate-fade-in">
+          <!-- Top Bar: Brand & Location on Right, Cart Bag on Left -->
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-[24px] font-extrabold text-[#0E6251] leading-none">بحرنا</h1>
+              <button onclick="openWilayaPicker()" class="mt-1.5 flex items-center gap-1 text-right group">
+                <span class="text-[11px] text-[#7A8682]">التوصيل إلى:</span>
+                <span class="text-xs font-bold text-[#1A2421] group-hover:text-[#0E6251] transition-colors">${appState.user.wilaya}</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-[#0E6251]"></i>
+              </button>
+            </div>
+
+            <!-- Cart Bag Button -->
+            <button
+              onclick="openCartModal()"
+              class="relative w-11 h-11 rounded-2xl bg-white border border-[#ECEBE6] shadow-card flex items-center justify-center text-[#1A2421] hover:border-[#0E6251] transition-all active:scale-95"
+              aria-label="سلة المشتريات"
+            >
+              <i data-lucide="shopping-bag" class="w-5 h-5 text-[#1A2421]"></i>
+              ${cartCount > 0 ? `
+                <span class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-[#0E6251] text-white text-[11px] font-bold flex items-center justify-center shadow-sm">
+                  ${cartCount}
+                </span>
+              ` : ''}
+            </button>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="relative">
+            <input
+              type="text"
+              value="${appState.storeSearch}"
+              oninput="handleStoreSearch(this.value)"
+              placeholder="واش حاب تطلب اليوم؟"
+              class="w-full h-11 pr-4 pl-11 rounded-2xl bg-white border border-[#ECEBE6] text-xs font-medium text-[#1A2421] placeholder-[#7A8682] focus:outline-none focus:border-[#0E6251] shadow-card transition-all"
+            />
+            <i data-lucide="search" class="w-4 h-4 text-[#7A8682] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+
+          <!-- Category Pills -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+            ${categories.map(cat => {
+              const active = appState.storeCategory === cat;
+              return `
+                <button
+                  onclick="selectStoreCategory('${cat}')"
+                  class="shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-all ${
+                    active
+                      ? 'bg-[#0E6251] text-white shadow-sm'
+                      : 'bg-[#EFECE6]/80 text-[#7A8682] hover:bg-[#E6F4F1] hover:text-[#0E6251]'
+                  }"
+                >
+                  ${cat}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Promotional Hero Banner -->
+          <div class="rounded-[22px] bg-gradient-to-l from-[#0A473A] via-[#0E6251] to-[#136F5E] p-4 text-white shadow-md flex items-center justify-between gap-3 relative overflow-hidden">
+            <!-- Subtle decorative circle -->
+            <div class="absolute -left-8 -bottom-8 w-32 h-32 rounded-full bg-white/5 pointer-events-none"></div>
+
+            <div class="flex-1 z-10">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-bold text-[#E6F4F1] mb-1.5">
+                من بحرنا لدارك
+              </span>
+              <h2 class="text-[19px] font-extrabold leading-snug">
+                صيد اليوم،<br/>يوصلك طازج.
+              </h2>
+              <p class="text-[11px] text-[#D0EBE5] mt-1.5 font-medium">
+                توصيل مبرد • دفع عند الاستلام
+              </p>
+            </div>
+
+            <div class="w-28 h-24 rounded-2xl overflow-hidden shrink-0 border-2 border-white/15 shadow-lg z-10">
+              <img
+                src="https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=400&q=80"
+                onerror="this.src='https://placehold.co/300x300/136F5E/FFFFFF?text=صيد+اليوم'"
+                alt="صيد اليوم طازج"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <!-- Section Header -->
+          <div class="flex items-center justify-between pt-1">
+            <h3 class="text-[16px] font-extrabold text-[#1A2421]">الطازج اليوم</h3>
+            <button onclick="selectStoreCategory('الكل')" class="text-xs font-bold text-[#0E6251] hover:underline">
+              عرض الكل
+            </button>
+          </div>
+
+          <!-- Product Grid (2 Columns) -->
+          ${filteredProducts.length === 0 ? `
+            <div class="bg-white rounded-3xl p-8 text-center border border-[#ECEBE6]">
+              <p class="text-sm font-bold text-[#1A2421]">ما لقيناش نتائج مطابقة لبحثك</p>
+              <p class="text-xs text-[#7A8682] mt-1">جرب كلمة أخرى أو تصفح جميع الأصناف</p>
+              <button onclick="resetStoreFilters()" class="mt-3 px-4 py-2 rounded-xl bg-[#0E6251] text-white text-xs font-bold">إظهار الكل</button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-2 gap-3">
+              ${filteredProducts.map(product => {
+                const inCart = appState.cart.find(c => c.productId === product.id);
+                return `
+                  <div class="bg-white rounded-[20px] p-2.5 border border-[#ECEBE6] shadow-card flex flex-col justify-between transition-transform hover:-translate-y-0.5">
+                    <div>
+                      <div class="relative h-28 rounded-[14px] overflow-hidden bg-[#F4F5F2] mb-2.5">
+                        <img
+                          src="${product.image}"
+                          onerror="this.src='${product.fallback}'"
+                          alt="${product.name}"
+                          class="w-full h-full object-cover"
+                        />
+                        ${product.badge ? `
+                          <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-sm text-[9px] font-extrabold text-[#0E6251]">
+                            ${product.badge}
+                          </span>
+                        ` : ''}
+                      </div>
+                      <h4 class="text-sm font-extrabold text-[#1A2421] leading-tight">${product.name}</h4>
+                      <p class="text-[11px] text-[#7A8682] mt-0.5 truncate">${product.origin}</p>
+                    </div>
+
+                    <div class="flex items-end justify-between mt-3 pt-1">
+                      <div>
+                        <span class="block text-[14px] font-extrabold text-[#0E6251] leading-none">${formatPrice(product.price)}</span>
+                        <span class="text-[10px] text-[#7A8682]">${product.unit}</span>
+                      </div>
+
+                      <button
+                        onclick="addToCart('${product.id}')"
+                        class="w-8 h-8 rounded-xl bg-[#0E6251] hover:bg-[#136F5E] active:scale-90 text-white flex items-center justify-center shadow-sm transition-all relative"
+                        aria-label="أضف ${product.name}"
+                      >
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        ${inCart ? `
+                          <span class="absolute -top-1.5 -left-1.5 w-4 h-4 rounded-full bg-[#1A2421] text-white text-[9px] font-bold flex items-center justify-center border border-white">
+                            ${inCart.qty}
+                          </span>
+                        ` : ''}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+
+          <!-- Bottom Trust Tagline -->
+          <p class="text-center text-[11px] text-[#7A8682] pt-2">
+            طازج كل يوم، من صيادين محليين 🌊
+          </p>
+        </div>
+      `;
+    }
+
+    function handleStoreSearch(val) {
+      appState.storeSearch = val;
+      renderApp(true); // preserve input focus
+    }
+
+    function selectStoreCategory(cat) {
+      appState.storeCategory = cat;
+      renderApp();
+    }
+
+    function resetStoreFilters() {
+      appState.storeSearch = '';
+      appState.storeCategory = 'الكل';
+      renderApp();
+    }
+
+    function addToCart(productId, qty = 1) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      const existing = appState.cart.find(item => item.productId === productId);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        appState.cart.push({ productId, qty });
+      }
+      showToast(`تمت إضافة ${product.name} (${qty} كغ) للسلة`);
+      renderApp();
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = appState.cart.findIndex(item => item.productId === productId);
+      if (idx === -1) return;
+      appState.cart[idx].qty += delta;
+      if (appState.cart[idx].qty <= 0) {
+        appState.cart.splice(idx, 1);
+      }
+      openCartModal();
+      renderApp();
+    }
+
+    function openWilayaPicker() {
+      openModal(`
+        <div class="p-5">
+          <div class="w-10 h-1 bg-[#ECEBE6] rounded-full mx-auto mb-4"></div>
+          <h3 class="text-base font-extrabold text-[#1A2421] mb-1">اختر ولاية التوصيل</h3>
+          <p class="text-xs text-[#7A8682] mb-4">نوصلولك صيد اليوم مبرد لباب دارك</p>
+          <div class="space-y-2 max-h-72 overflow-y-auto custom-scroll">
+            ${WILAYAS.map(w => `
+              <button
+                onclick="selectWilaya('${w}')"
+                class="w-full p-3.5 rounded-2xl border text-right flex items-center justify-between transition-all ${
+                  appState.user.wilaya === w
+                    ? 'bg-[#E6F4F1] border-[#0E6251] text-[#0E6251] font-bold'
+                    : 'bg-white border-[#ECEBE6] text-[#1A2421] hover:border-[#0E6251]/40'
+                }"
+              >
+                <span class="text-xs">${w}</span>
+                ${appState.user.wilaya === w ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-[#0E6251]"></i>' : ''}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `);
+    }
+
+    function selectWilaya(wilaya) {
+      appState.user.wilaya = wilaya;
+      closeModal();
+      showToast(`تم تغيير عنوان التوصيل إلى ${wilaya}`);
+      renderApp();
+    }
+
+    function openCartModal() {
+      const deliveryFee = appState.cart.length > 0 ? 300 : 0;
+      const subtotal = appState.cart.reduce((sum, item) => {
+        const prod = PRODUCTS.find(p => p.id === item.productId);
+        return sum + (prod ? prod.price * item.qty : 0);
+      }, 0);
+      const total = subtotal + deliveryFee;
+
+      openModal(`
+        <div class="p-5 flex flex-col max-h-[82vh]">
+          <div class="w-10 h-1 bg-[#ECEBE6] rounded-full mx-auto mb-3 shrink-0"></div>
+          <div class="flex items-center justify-between mb-4 shrink-0">
+            <div>
+              <h3 class="text-lg font-extrabold text-[#1A2421]">سلة المشتريات</h3>
+              <p class="text-[11px] text-[#7A8682]">التوصيل إلى: ${appState.user.wilaya}</p>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white border border-[#ECEBE6] flex items-center justify-center text-[#7A8682]">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          ${appState.cart.length === 0 ? `
+            <div class="py-10 text-center">
+              <div class="w-14 h-14 rounded-full bg-[#E6F4F1] text-[#0E6251] flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+              </div>
+              <p class="text-sm font-bold text-[#1A2421]">سلتك فارغة حالياً</p>
+              <p class="text-xs text-[#7A8682] mt-1">اختر من أجود الأسماك وفواكه البحر الطازجة</p>
+              <button onclick="closeModal()" class="mt-4 px-5 py-2.5 rounded-2xl bg-[#0E6251] text-white text-xs font-bold">
+                تصفح المتجر
+              </button>
+            </div>
+          ` : `
+            <div class="space-y-2.5 overflow-y-auto custom-scroll flex-1 pl-1">
+              ${appState.cart.map(item => {
+                const prod = PRODUCTS.find(p => p.id === item.productId);
+                if (!prod) return '';
+                return `
+                  <div class="bg-white p-3 rounded-2xl border border-[#ECEBE6] flex items-center justify-between gap-3">
+                    <img src="${prod.image}" onerror="this.src='${prod.fallback}'" class="w-14 h-14 rounded-xl object-cover shrink-0" />
+                    <div class="flex-1 min-w-0">
+                      <h4 class="text-xs font-extrabold text-[#1A2421] truncate">${prod.name}</h4>
+                      <p class="text-[11px] text-[#7A8682]">${formatPrice(prod.price)} / كغ</p>
+                      <p class="text-xs font-bold text-[#0E6251] mt-0.5">${formatPrice(prod.price * item.qty)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-[#FAF9F6] p-1 rounded-xl border border-[#ECEBE6]">
+                      <button onclick="updateCartQty('${prod.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-[#1A2421] font-bold flex items-center justify-center shadow-xs">-</button>
+                      <span class="text-xs font-extrabold w-8 text-center">${item.qty} كغ</span>
+                      <button onclick="updateCartQty('${prod.id}', 1)" class="w-7 h-7 rounded-lg bg-[#0E6251] text-white font-bold flex items-center justify-center shadow-xs">+</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Payment Method Badge -->
+            <div class="mt-4 p-3 rounded-2xl bg-[#E6F4F1]/70 border border-[#0E6251]/15 flex items-center justify-between shrink-0">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-[#0E6251] text-white flex items-center justify-center">
+                  <i data-lucide="banknote" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-[#1A2421]">الدفع عند الاستلام</p>
+                  <p class="text-[10px] text-[#7A8682]">توصيل مبرد ومضمون 100%</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold text-[#0E6251]">نقداً</span>
+            </div>
+
+            <!-- Totals -->
+            <div class="mt-3 pt-3 border-t border-[#ECEBE6] space-y-1.5 text-xs shrink-0">
+              <div class="flex justify-between text-[#7A8682]">
+                <span>المجموع الفرعي</span>
+                <span class="font-bold text-[#1A2421]">${formatPrice(subtotal)}</span>
+              </div>
+              <div class="flex justify-between text-[#7A8682]">
+                <span>رسوم التوصيل المبرد</span>
+                <span class="font-bold text-[#1A2421]">${formatPrice(deliveryFee)}</span>
+              </div>
+              <div class="flex justify-between text-sm font-extrabold text-[#1A2421] pt-1">
+                <span>المجموع الكلي</span>
+                <span class="text-[#0E6251]">${formatPrice(total)}</span>
+              </div>
+            </div>
+
+            <button
+              onclick="placeNewOrder(${total})"
+              class="w-full h-12 mt-4 rounded-2xl bg-[#0E6251] hover:bg-[#136F5E] text-white font-bold text-sm shadow-md shadow-[#0E6251]/20 transition-all shrink-0"
+            >
+              تأكيد الطلب الآن • ${formatPrice(total)}
+            </button>
+          `}
+        </div>
+      `);
+    }
+
+    function placeNewOrder(totalAmount) {
+      if (appState.cart.length === 0) return;
+      const firstProd = PRODUCTS.find(p => p.id === appState.cart[0].productId);
+      const totalKg = appState.cart.reduce((s, i) => s + i.qty, 0);
+      const newOrderNum = 'DZ-' + (Math.floor(1043 + Math.random() * 90));
+
+      const summaryTitle = appState.cart.length > 1
+        ? `${firstProd.name} و ${appState.cart.length - 1} أصناف أخرى`
+        : firstProd.name;
+
+      appState.orders.unshift({
+        id: newOrderNum,
+        date: '27 نوفمبر 2026 • الآن',
+        status: 'في الطريق',
+        statusType: 'active',
+        itemName: summaryTitle,
+        itemDetails: `${totalKg} كغ • ${appState.user.wilaya.split('،')[0]}`,
+        productId: firstProd.id,
+        qty: totalKg,
+        totalPrice: totalAmount,
+        eta: 'يوصلك خلال 35 - 45 دقيقة',
+        image: firstProd.image,
+        driverName: 'سفيان بلقاسم',
+        driverPhone: '0661 45 90 11',
+        vehicle: 'مركبة تبريد بحرنا • 16-8812'
+      });
+
+      // Add automated confirmation message in Inbox
+      appState.conversations.unshift({
+        id: 'order-' + newOrderNum,
+        sender: 'التوصيل • بحرنا',
+        time: 'الآن',
+        preview: `تم استلام طلبك #${newOrderNum} وجاري تحضيره مبرداً`,
+        tag: `بخصوص الطلب #${newOrderNum}`,
+        unread: 1,
+        icon: 'truck',
+        messages: [
+          { from: 'them', text: `مرحبا ${appState.user.name}! تم تأكيد طلبك #${newOrderNum} بقيمة ${formatPrice(totalAmount)} (الدفع عند الاستلام).`, time: 'الآن' }
+        ]
+      });
+
+      appState.cart = [];
+      closeModal();
+      showToast(`تم تأكيد طلبك #${newOrderNum} بنجاح!`);
+      navigateTo('orders');
+    }
+
+    // ==========================================
+    // 5. SCREEN 3: MY ORDERS (طلباتي)
+    // ==========================================
+    function renderOrders() {
+      const filters = ['الكل', 'الجارية', 'السابقة'];
+      const activeOrders = appState.orders.filter(o => o.statusType === 'active');
+      const pastOrders = appState.orders.filter(o => o.statusType === 'past');
+
+      const showActive = appState.ordersFilter === 'الكل' || appState.ordersFilter === 'الجارية';
+      const showPast = appState.ordersFilter === 'الكل' || appState.ordersFilter === 'السابقة';
+
+      return `
+        <div class="px-4 pt-2 pb-6 space-y-4 animate-fade-in">
+          <!-- Header -->
+          <div class="text-right">
+            <h1 class="text-[24px] font-extrabold text-[#1A2421]">طلباتي</h1>
+            <p class="text-xs text-[#7A8682] mt-0.5">من لحظة الطلب حتى يوصلك لباب الدار</p>
+          </div>
+
+          <!-- Segmented Filter Tabs -->
+          <div class="bg-[#EFECE6] p-1 rounded-2xl grid grid-cols-3 gap-1">
+            ${filters.map(f => {
+              const isSelected = appState.ordersFilter === f;
+              return `
+                <button
+                  onclick="setOrdersFilter('${f}')"
+                  class="py-2 rounded-xl text-xs font-bold transition-all ${
+                    isSelected
+                      ? 'bg-white text-[#1A2421] shadow-xs'
+                      : 'text-[#7A8682] hover:text-[#1A2421]'
+                  }"
+                >
+                  ${f}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Active Orders List -->
+          ${showActive && activeOrders.length > 0 ? `
+            <div class="space-y-3">
+              ${activeOrders.map(order => `
+                <div class="bg-white rounded-[22px] p-4 border border-[#ECEBE6] shadow-card space-y-3.5">
+                  <!-- Card Top Row -->
+                  <div class="flex items-start justify-between">
+                    <div>
+                      <h3 class="text-sm font-extrabold text-[#1A2421]" dir="ltr">طلب #${order.id}</h3>
+                      <p class="text-[11px] text-[#7A8682] mt-0.5">${order.date}</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-[#E6F4F1] text-[#0E6251] text-[11px] font-extrabold flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#0E6251] pulse-dot"></span>
+                      ${order.status}
+                    </span>
+                  </div>
+
+                  <!-- Product & Price Row -->
+                  <div class="flex items-center justify-between gap-3 py-1">
+                    <div class="flex items-center gap-3">
+                      <img
+                        src="${order.image}"
+                        onerror="this.src='https://placehold.co/200x200/0E6251/FFFFFF?text=بحرنا'"
+                        alt="${order.itemName}"
+                        class="w-14 h-14 rounded-2xl object-cover border border-[#ECEBE6]"
+                      />
+                      <div>
+                        <h4 class="text-sm font-extrabold text-[#1A2421]">${order.itemName}</h4>
+                        <p class="text-[11px] text-[#7A8682] mt-0.5">${order.itemDetails}</p>
+                      </div>
+                    </div>
+                    <div class="text-left">
+                      <span class="block text-sm font-extrabold text-[#0E6251]">${formatPrice(order.totalPrice)}</span>
+                      <span class="text-[10px] text-[#7A8682]">شامل التوصيل</span>
+                    </div>
+                  </div>
+
+                  <!-- Delivery ETA Strip -->
+                  <div class="bg-[#E6F4F1]/75 rounded-2xl px-3.5 py-2.5 flex items-center justify-center gap-2 text-[#0E6251]">
+                    <i data-lucide="truck" class="w-4 h-4 shrink-0"></i>
+                    <span class="text-xs font-bold">${order.eta}</span>
+                  </div>
+
+                  <!-- Action Links -->
+                  <div class="flex items-center justify-between pt-1 border-t border-[#ECEBE6]/70">
+                    <button
+                      onclick="openTrackingModal('${order.id}')"
+                      class="text-xs font-extrabold text-[#0E6251] hover:underline flex items-center gap-1 py-1"
+                    >
+                      <span>تتبع الطلب</span>
+                      <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button
+                      onclick="contactDriverFromOrder('${order.id}')"
+                      class="text-xs font-bold text-[#7A8682] hover:text-[#1A2421] py-1"
+                    >
+                      تواصل مع الموصل
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <!-- Past Orders Section -->
+          ${showPast ? `
+            <div class="space-y-3 pt-1">
+              <div class="flex items-center justify-between">
+                <h3 class="text-[15px] font-extrabold text-[#1A2421]">طلباتك السابقة</h3>
+                <span class="text-[11px] text-[#7A8682]">طلبان</span>
+              </div>
+
+              ${pastOrders.map(order => {
+                const isCancelled = order.status === 'ملغي';
+                return `
+                  <div class="bg-white rounded-[20px] p-4 border border-[#ECEBE6] shadow-card space-y-3">
+                    <div class="flex items-start justify-between">
+                      <div>
+                        <h4 class="text-xs font-extrabold text-[#1A2421]" dir="ltr">طلب #${order.id}</h4>
+                        <p class="text-[11px] text-[#7A8682] mt-0.5">${order.date}</p>
+                      </div>
+                      <span class="px-3 py-1 rounded-full text-[11px] font-bold ${
+                        isCancelled
+                          ? 'bg-[#F5EBE9] text-[#A85A52]'
+                          : 'bg-[#E6F4F1] text-[#0E6251]'
+                      }">
+                        ${order.status}
+                      </span>
+                    </div>
+
+                    ${!isCancelled ? `
+                      <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                          <img
+                            src="${order.image}"
+                            onerror="this.src='https://placehold.co/200x200/0E6251/FFFFFF?text=بحرنا'"
+                            class="w-12 h-12 rounded-xl object-cover border border-[#ECEBE6]"
+                          />
+                          <div>
+                            <p class="text-xs font-extrabold text-[#1A2421]">${order.itemName}</p>
+                            <p class="text-[11px] text-[#7A8682] mt-0.5">${order.itemDetails}</p>
+                          </div>
+                        </div>
+                        <button
+                          onclick="reorderItem('${order.productId}', ${order.qty})"
+                          class="px-3 py-1.5 rounded-xl bg-[#E6F4F1] hover:bg-[#0E6251] text-[#0E6251] hover:text-white text-xs font-extrabold transition-colors shrink-0"
+                        >
+                          اطلب مجدداً
+                        </button>
+                      </div>
+                    ` : `
+                      <div class="flex items-center justify-between pt-1">
+                        <span class="text-[11px] text-[#7A8682]">${order.itemName}</span>
+                        <button
+                          onclick="openOrderDetailsModal('${order.id}')"
+                          class="text-xs font-bold text-[#7A8682] hover:text-[#1A2421]"
+                        >
+                          عرض التفاصيل
+                        </button>
+                      </div>
+                    `}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function setOrdersFilter(filter) {
+      appState.ordersFilter = filter;
+      renderApp();
+    }
+
+    function reorderItem(productId, qty) {
+      addToCart(productId, qty || 1);
+      openCartModal();
+    }
+
+    function contactDriverFromOrder(orderId) {
+      appState.currentScreen = 'inbox';
+      const conv = appState.conversations.find(c => c.tag.includes(orderId)) || appState.conversations[0];
+      if (conv) {
+        conv.unread = 0;
+        appState.activeChatId = conv.id;
+      }
+      renderApp();
+    }
+
+    function openTrackingModal(orderId) {
+      const order = appState.orders.find(o => o.id === orderId) || appState.orders[0];
+      openModal(`
+        <div class="p-5 space-y-4">
+          <div class="w-10 h-1 bg-[#ECEBE6] rounded-full mx-auto"></div>
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-[#0E6251]">تتبع مباشر</span>
+              <h3 class="text-base font-extrabold text-[#1A2421]">الطلب #${order.id}</h3>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white border border-[#ECEBE6] flex items-center justify-center">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Simulated Live Route Card -->
+          <div class="rounded-2xl bg-[#E6F4F1] p-4 border border-[#0E6251]/15 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold text-[#0E6251]">${order.eta}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white text-[10px] font-bold text-[#0E6251]">تبريد نشط 2°C</span>
+            </div>
+            <!-- Progress Steps -->
+            <div class="space-y-3 relative pr-4 border-r-2 border-[#0E6251]">
+              <div class="relative">
+                <span class="w-3 h-3 rounded-full bg-[#0E6251] absolute -right-[23px] top-1"></span>
+                <p class="text-xs font-bold text-[#1A2421]">تم الصيد والتجهيز المبرد</p>
+                <p class="text-[10px] text-[#7A8682]">ميناء بوهارون • 11:22</p>
+              </div>
+              <div class="relative">
+                <span class="w-3 h-3 rounded-full bg-[#0E6251] absolute -right-[23px] top-1 pulse-dot"></span>
+                <p class="text-xs font-bold text-[#0E6251]">الموصل في الطريق إليك</p>
+                <p class="text-[10px] text-[#7A8682]">يقترب من ${appState.user.wilaya}</p>
+              </div>
+              <div class="relative opacity-50">
+                <span class="w-3 h-3 rounded-full bg-[#7A8682] absolute -right-[23px] top-1"></span>
+                <p class="text-xs font-bold text-[#1A2421]">التسليم لباب الدار</p>
+                <p class="text-[10px] text-[#7A8682]">الدفع عند الاستلام (${formatPrice(order.totalPrice)})</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Driver Card -->
+          <div class="bg-white p-3.5 rounded-2xl border border-[#ECEBE6] flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-[#0E6251] text-white flex items-center justify-center font-extrabold text-sm">
+                ${(order.driverName || 'ك م').slice(0, 2)}
+              </div>
+              <div>
+                <h4 class="text-xs font-extrabold text-[#1A2421]">${order.driverName || 'كريم منصوري'}</h4>
+                <p class="text-[10px] text-[#7A8682]">${order.vehicle || 'شاحنة مبردة بحرنا'}</p>
+              </div>
+            </div>
+            <button
+              onclick="closeModal(); contactDriverFromOrder('${order.id}')"
+              class="px-3.5 py-2 rounded-xl bg-[#0E6251] text-white text-xs font-bold flex items-center gap-1.5"
+            >
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+              <span>مراسلة</span>
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openOrderDetailsModal(orderId) {
+      const order = appState.orders.find(o => o.id === orderId);
+      if (!order) return;
+      openModal(`
+        <div class="p-5 space-y-4">
+          <div class="w-10 h-1 bg-[#ECEBE6] rounded-full mx-auto"></div>
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-[#1A2421]">تفاصيل الطلب #${order.id}</h3>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white border border-[#ECEBE6] flex items-center justify-center">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-[#ECEBE6] space-y-2 text-xs">
+            <div class="flex justify-between"><span class="text-[#7A8682]">التاريخ:</span><span class="font-bold">${order.date}</span></div>
+            <div class="flex justify-between"><span class="text-[#7A8682]">الحالة:</span><span class="font-bold text-[#A85A52]">${order.status}</span></div>
+            <div class="flex justify-between"><span class="text-[#7A8682]">الأصناف:</span><span class="font-bold">${order.itemName}</span></div>
+            <div class="flex justify-between"><span class="text-[#7A8682]">ملاحظة:</span><span class="font-medium">${order.itemDetails}</span></div>
+          </div>
+          <button onclick="closeModal(); reorderItem('${order.productId}', 1)" class="w-full h-11 rounded-2xl bg-[#0E6251] text-white text-xs font-bold">
+            إعادة طلب نفس الصنف
+          </button>
+        </div>
+      `);
+    }
+
+    // ==========================================
+    // 6. SCREEN 4: INBOX / MESSAGES (البريد)
+    // ==========================================
+    function renderInbox() {
+      // If a conversation thread is open, show Chat View
+      if (appState.activeChatId) {
+        const chat = appState.conversations.find(c => c.id === appState.activeChatId);
+        if (chat) return renderChatThread(chat);
+      }
+
+      const unreadTotal = getUnreadCount();
+      const filters = [
+        { id: 'الكل', label: 'الكل' },
+        { id: 'غير مقروءة', label: `غير مقروءة (${unreadTotal})` }
+      ];
+
+      const filteredConvs = appState.conversations.filter(c => {
+        const matchesFilter = appState.inboxFilter === 'الكل' || c.unread > 0;
+        const q = appState.inboxSearch.trim().toLowerCase();
+        const matchesSearch = !q || c.sender.toLowerCase().includes(q) || c.preview.toLowerCase().includes(q);
+        return matchesFilter && matchesSearch;
+      });
+
+      return `
+        <div class="px-4 pt-2 pb-6 space-y-4 animate-fade-in">
+          <!-- Header -->
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-[24px] font-extrabold text-[#1A2421]">البريد</h1>
+              <p class="text-xs text-[#7A8682] mt-0.5">كل محادثاتك في صفحة واحدة.</p>
+            </div>
+            <button
+              onclick="openChat('support')"
+              class="w-10 h-10 rounded-2xl bg-[#E6F4F1] text-[#0E6251] flex items-center justify-center hover:bg-[#0E6251] hover:text-white transition-colors"
+              title="محادثة جديدة"
+            >
+              <i data-lucide="square-pen" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Search Conversations -->
+          <div class="relative">
+            <input
+              type="text"
+              value="${appState.inboxSearch}"
+              oninput="handleInboxSearch(this.value)"
+              placeholder="ابحث في محادثاتك"
+              class="w-full h-11 pr-4 pl-11 rounded-2xl bg-white border border-[#ECEBE6] text-xs font-medium text-[#1A2421] placeholder-[#7A8682] focus:outline-none focus:border-[#0E6251] shadow-card"
+            />
+            <i data-lucide="search" class="w-4 h-4 text-[#7A8682] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex items-center gap-2">
+            ${filters.map(f => {
+              const active = appState.inboxFilter === f.id;
+              return `
+                <button
+                  onclick="setInboxFilter('${f.id}')"
+                  class="px-4 py-2 rounded-full text-xs font-bold transition-all ${
+                    active
+                      ? 'bg-[#0E6251] text-white shadow-xs'
+                      : 'bg-[#EFECE6] text-[#7A8682] hover:text-[#1A2421]'
+                  }"
+                >
+                  ${f.label}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Dark Emerald Status Banner Card -->
+          <div
+            onclick="openChat('delivery-1042')"
+            class="cursor-pointer rounded-[20px] bg-gradient-to-l from-[#0A473A] to-[#0E6251] p-4 text-white shadow-md hover:opacity-95 transition-opacity"
+          >
+            <h3 class="text-sm font-extrabold">طلبك راه في الطريق!</h3>
+            <p class="text-[11px] text-[#D0EBE5] mt-1">خليك قريب من هاتفك، الموصل يتواصل معاك.</p>
+          </div>
+
+          <!-- Conversation Threads -->
+          <div class="space-y-2.5">
+            ${filteredConvs.map(conv => `
+              <button
+                onclick="openChat('${conv.id}')"
+                class="w-full text-right bg-white hover:bg-[#FDFDFB] p-3.5 rounded-[20px] border border-[#ECEBE6] shadow-card flex items-center justify-between gap-3 transition-all active:scale-[0.99]"
+              >
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                  <div class="w-12 h-12 rounded-2xl bg-[#E6F4F1] text-[#0E6251] flex items-center justify-center shrink-0">
+                    <i data-lucide="${conv.icon}" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between">
+                      <h4 class="text-xs font-extrabold text-[#1A2421] truncate">${conv.sender}</h4>
+                    </div>
+                    <p class="text-[11px] font-semibold text-[#1A2421]/85 truncate mt-0.5">${conv.preview}</p>
+                    <p class="text-[10px] text-[#7A8682] mt-0.5">${conv.tag}</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-col items-end justify-between self-stretch shrink-0">
+                  <span class="text-[10px] font-medium text-[#7A8682]">${conv.time}</span>
+                  ${conv.unread > 0 ? `
+                    <span class="w-5 h-5 rounded-full bg-[#0E6251] text-white text-[10px] font-bold flex items-center justify-center mt-1">
+                      ${conv.unread}
+                    </span>
+                  ` : '<span class="h-5"></span>'}
+                </div>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Help Footer Prompt -->
+          <div class="text-center pt-3">
+            <button onclick="openChat('support')" class="text-xs font-bold text-[#0E6251] hover:underline">
+              تحتاج مساعدة؟ فريق بحرنا هنا ليك.
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderChatThread(chat) {
+      return `
+        <div class="h-full flex flex-col bg-[#FAF9F6] animate-fade-in">
+          <!-- Chat Top Header -->
+          <div class="px-4 py-3 bg-white border-b border-[#ECEBE6] flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-2.5">
+              <button onclick="closeChat()" class="w-9 h-9 rounded-xl bg-[#FAF9F6] flex items-center justify-center text-[#1A2421]">
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <div class="w-10 h-10 rounded-xl bg-[#E6F4F1] text-[#0E6251] flex items-center justify-center">
+                <i data-lucide="${chat.icon}" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-xs font-extrabold text-[#1A2421]">${chat.sender}</h3>
+                <p class="text-[10px] text-[#0E6251] font-semibold">${chat.tag}</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-[#E6F4F1] text-[#0E6251] text-[10px] font-bold">متصل</span>
+          </div>
+
+          <!-- Messages Area -->
+          <div id="chat-messages-box" class="flex-1 overflow-y-auto p-4 space-y-3 custom-scroll">
+            ${chat.messages.map(m => `
+              <div class="flex flex-col ${m.from === 'me' ? 'items-start' : 'items-end'}">
+                <div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed ${
+                  m.from === 'me'
+                    ? 'bg-[#0E6251] text-white rounded-br-sm'
+                    : 'bg-white border border-[#ECEBE6] text-[#1A2421] rounded-bl-sm shadow-xs'
+                }">
+                  ${m.text}
+                </div>
+                <span class="text-[9px] text-[#7A8682] mt-1 px-1">${m.time}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Quick Replies & Input -->
+          <div class="p-3 bg-white border-t border-[#ECEBE6] shrink-0 space-y-2">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <button onclick="sendQuickReply('راني نستنى عند الباب، يعطيك الصحة')" class="shrink-0 px-2.5 py-1 rounded-full bg-[#E6F4F1] text-[#0E6251] text-[10px] font-bold">
+                راني نستنى عند الباب
+              </button>
+              <button onclick="sendQuickReply('شحال مزال وتوصل؟')" class="shrink-0 px-2.5 py-1 rounded-full bg-[#E6F4F1] text-[#0E6251] text-[10px] font-bold">
+                شحال مزال وتوصل؟
+              </button>
+            </div>
+            <form onsubmit="handleSendMessage(event)" class="flex items-center gap-2">
+              <input
+                type="text"
+                id="chat-input"
+                placeholder="اكتب رسالتك هنا..."
+                class="flex-1 h-10 px-3.5 rounded-xl bg-[#FAF9F6] border border-[#ECEBE6] text-xs focus:outline-none focus:border-[#0E6251]"
+              />
+              <button type="submit" class="w-10 h-10 rounded-xl bg-[#0E6251] text-white flex items-center justify-center shrink-0">
+                <i data-lucide="send" class="w-4 h-4 rotate-180"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleInboxSearch(val) {
+      appState.inboxSearch = val;
+      renderApp(true);
+    }
+
+    function setInboxFilter(filter) {
+      appState.inboxFilter = filter;
+      renderApp();
+    }
+
+    function openChat(chatId) {
+      const chat = appState.conversations.find(c => c.id === chatId);
+      if (chat) {
+        chat.unread = 0;
+        appState.activeChatId = chatId;
+        renderApp();
+      }
+    }
+
+    function closeChat() {
+      appState.activeChatId = null;
+      renderApp();
+    }
+
+    function sendQuickReply(text) {
+      pushChatMessage(text);
+    }
+
+    function handleSendMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const val = input.value.trim();
+      if (!val) return;
+      pushChatMessage(val);
+    }
+
+    function pushChatMessage(text) {
+      const chat = appState.conversations.find(c => c.id === appState.activeChatId);
+      if (!chat) return;
+      chat.messages.push({ from: 'me', text, time: 'الآن' });
+      chat.preview = text;
+      chat.time = 'الآن';
+      renderApp();
+
+      // Simulated helpful reply
+      setTimeout(() => {
+        if (appState.activeChatId === chat.id) {
+          chat.messages.push({
+            from: 'them',
+            text: 'وصلت رسالتك خويا! رانا في الخدمة ديما باش يوصلك الحوت طازج لباب الدار.',
+            time: 'الآن'
+          });
+          chat.preview = 'وصلت رسالتك خويا! رانا في الخدمة ديما...';
+          renderApp();
+        }
+      }, 900);
+    }
+
+    // ==========================================
+    // 7. SCREEN 5: PROFILE SCREEN (حسابي)
+    // ==========================================
+    function renderProfile() {
+      return `
+        <div class="px-4 pt-2 pb-6 space-y-4 animate-fade-in">
+          <div class="text-right">
+            <h1 class="text-[24px] font-extrabold text-[#1A2421]">حسابي</h1>
+            <p class="text-xs text-[#7A8682] mt-0.5">معلوماتك الشخصية وعناوين التوصيل</p>
+          </div>
+
+          <!-- User Profile Card -->
+          <div class="bg-white rounded-[22px] p-4 border border-[#ECEBE6] shadow-card flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-2xl bg-[#0E6251] text-white flex items-center justify-center text-xl font-extrabold shrink-0">
+              ${appState.user.name.charAt(0)}
+            </div>
+            <div class="flex-1 min-w-0">
+              <h2 class="text-base font-extrabold text-[#1A2421] truncate">${appState.user.name}</h2>
+              <p class="text-xs text-[#7A8682] mt-0.5" dir="ltr">+213 ${appState.user.phone}</p>
+              <span class="inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full bg-[#E6F4F1] text-[#0E6251] text-[10px] font-bold">
+                <i data-lucide="map-pin" class="w-3 h-3"></i>
+                ${appState.user.wilaya}
+              </span>
+            </div>
+          </div>
+
+          <!-- Account Options -->
+          <div class="bg-white rounded-[22px] border border-[#ECEBE6] shadow-card divide-y divide-[#ECEBE6]">
+            <button onclick="openWilayaPicker()" class="w-full p-4 flex items-center justify-between text-right hover:bg-[#FAF9F6] transition-colors rounded-t-[22px]">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-[#E6F4F1] text-[#0E6251] flex items-center justify-center">
+                  <i data-lucide="map-pin" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-extrabold text-[#1A2421]">عنوان التوصيل المحفوظ</p>
+                  <p class="text-[11px] text-[#7A8682]">${appState.user.wilaya}</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-left" class="w-4 h-4 text-[#7A8682]"></i>
+            </button>
+
+            <button onclick="navigateTo('orders')" class="w-full p-4 flex items-center justify-between text-right hover:bg-[#FAF9F6] transition-colors">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-[#E6F4F1] text-[#0E6251] flex items-center justify-center">
+                  <i data-lucide="package" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-extrabold text-[#1A2421]">سجل الطلبات</p>
+                  <p class="text-[11px] text-[#7A8682]">${appState.orders.length} طلبات مسجلة</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-left" class="w-4 h-4 text-[#7A8682]"></i>
+            </button>
+
+            <button onclick="openChat('support')" class="w-full p-4 flex items-center justify-between text-right hover:bg-[#FAF9F6] transition-colors rounded-b-[22px]">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-[#E6F4F1] text-[#0E6251] flex items-center justify-center">
+                  <i data-lucide="headphones" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-extrabold text-[#1A2421]">مركز المساعدة والدعم</p>
+                  <p class="text-[11px] text-[#7A8682]">تواصل مباشرة مع فريق بحرنا</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-left" class="w-4 h-4 text-[#7A8682]"></i>
+            </button>
+          </div>
+
+          <!-- Logout Button -->
+          <button
+            onclick="logoutUser()"
+            class="w-full h-12 rounded-2xl bg-white border border-[#F5EBE9] text-[#A85A52] hover:bg-[#F5EBE9]/50 font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+          >
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span>تسجيل الخروج</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function logoutUser() {
+      appState.user.isLoggedIn = false;
+      showToast('تم تسجيل الخروج');
+      navigateTo('onboarding');
+    }
+
+    // ==========================================
+    // 8. MASTER RENDER CONTROLLER
+    // ==========================================
+    function renderApp(keepFocus = false) {
+      const container = document.getElementById('screen-container');
+      const bottomNav = document.getElementById('bottom-nav');
+      const activeElId = keepFocus && document.activeElement ? document.activeElement.tagName : null;
+      const cursorPos = keepFocus && document.activeElement ? document.activeElement.selectionStart : null;
+
+      // Toggle Bottom Navigation visibility
+      if (appState.currentScreen === 'onboarding') {
+        bottomNav.classList.add('hidden');
+      } else {
+        bottomNav.classList.remove('hidden');
+      }
+
+      // Render active screen HTML
+      switch (appState.currentScreen) {
+        case 'onboarding':
+          container.innerHTML = renderOnboarding();
+          break;
+        case 'store':
+          container.innerHTML = renderStore();
+          break;
+        case 'orders':
+          container.innerHTML = renderOrders();
+          break;
+        case 'inbox':
+          container.innerHTML = renderInbox();
+          break;
+        case 'profile':
+          container.innerHTML = renderProfile();
+          break;
+      }
+
+      // Update Bottom Navigation Active Styling
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const tab = btn.getAttribute('data-tab');
+        const iconWrap = btn.querySelector('.nav-icon-wrap');
+        if (tab === appState.currentScreen) {
+          btn.classList.add('text-[#0E6251]');
+          btn.classList.remove('text-[#7A8682]');
+          iconWrap.classList.add('bg-[#E6F4F1]');
+        } else {
+          btn.classList.remove('text-[#0E6251]');
+          btn.classList.add('text-[#7A8682]');
+          iconWrap.classList.remove('bg-[#E6F4F1]');
+        }
+      });
+
+      updateNavBadges();
+      lucide.createIcons();
+
+      // Restore search input focus if typing
+      if (keepFocus && activeElId === 'INPUT') {
+        const input = container.querySelector('input[type="text"]');
+        if (input) {
+          input.focus();
+          if (cursorPos !== null) input.setSelectionRange(cursorPos, cursorPos);
+        }
+      }
+
+      // Auto-scroll chat to bottom if active
+      const chatBox = document.getElementById('chat-messages-box');
+      if (chatBox) {
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+    }
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+    });
+  </script>
+</body>
+</html>
