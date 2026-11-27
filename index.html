@@ -4,28 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>بحرنا | خيرات بحرنا لباب دارك</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Cairo & Tajawal -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <!-- Lucide Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Cairo', 'Tajawal', 'sans-serif'],
+            sans: ['Cairo', 'Tajawal', 'Inter', 'sans-serif'],
+            en: ['Inter', 'Cairo', 'sans-serif'],
           },
           colors: {
             bahrna: {
-              dark: '#0A473A',
-              primary: '#0E6251',
-              hover: '#136F5E',
-              mint: '#E6F4F1',
-              mintDark: '#D0EBE5',
+              dark: '#0A4E3A',
+              primary: '#0E7C5B',
+              hover: '#12926C',
+              mint: '#E6F5F0',
               bg: '#FAF9F6',
               card: '#FFFFFF',
               text: '#1A2421',
@@ -34,352 +32,675 @@
             }
           },
           boxShadow: {
-            'soft': '0 4px 20px -2px rgba(26, 36, 33, 0.05)',
-            'card': '0 2px 12px rgba(14, 98, 81, 0.04)',
-            'phone': '0 25px 60px -15px rgba(10, 71, 58, 0.25)',
+            'card': '0 2px 12px rgba(14, 124, 91, 0.05)',
+            'phone': '0 25px 60px -15px rgba(10, 78, 58, 0.25)',
           }
         }
       }
     }
   </script>
   <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
-      box-sizing: border-box;
-    }
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
     body {
-      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-family: 'Cairo', 'Tajawal', 'Inter', sans-serif;
       background-color: #E8ECEA;
       color: #1A2421;
       margin: 0;
       padding: 0;
       overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
-    /* Custom subtle scrollbar */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    html.dark body {
+      background-color: #09110E;
+      color: #ECFDF5;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    html[lang="en"] body {
+      font-family: 'Inter', 'Cairo', sans-serif;
     }
-    .custom-scroll::-webkit-scrollbar {
-      width: 4px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(14, 98, 81, 0.2);
-      border-radius: 10px;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .custom-scroll::-webkit-scrollbar { width: 4px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(14, 124, 91, 0.25); border-radius: 10px; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-in {
-      animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .animate-fade-in { animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.3); opacity: 0.7; }
+      50% { transform: scale(1.35); opacity: 0.65; }
     }
-    .pulse-dot {
-      animation: pulseDot 2s infinite ease-in-out;
-    }
+    .pulse-dot { animation: pulseDot 2s infinite ease-in-out; }
   </style>
 </head>
-<body class="min-h-screen flex items-center justify-center sm:py-6 bg-gradient-to-br from-[#DDE5E2] via-[#E8ECEA] to-[#D4DFDB]">
+<body class="min-h-screen flex items-center justify-center sm:py-5 bg-gradient-to-br from-[#DDE5E2] via-[#E8ECEA] to-[#D4DFDB] dark:from-[#070D0B] dark:via-[#0D1915] dark:to-[#09120F]">
 
-  <!-- Mobile App Container Frame -->
-  <div id="app-shell" class="relative w-full sm:w-[412px] h-[100dvh] sm:h-[852px] bg-[#FAF9F6] sm:rounded-[40px] sm:border-[8px] sm:border-[#1A2421] shadow-phone overflow-hidden flex flex-col">
+  <!-- Mobile App Container Frame (No top status bar) -->
+  <div id="app-shell" class="relative w-full sm:w-[412px] h-[100dvh] sm:h-[844px] bg-[#FAF9F6] dark:bg-[#0F1B17] sm:rounded-[38px] sm:border-[8px] sm:border-[#1A2421] dark:sm:border-[#1E2E28] shadow-phone overflow-hidden flex flex-col transition-colors duration-200">
 
-    <!-- iOS Simulated Status Bar -->
-    <div class="shrink-0 h-11 px-6 pt-2 flex items-center justify-between bg-[#FAF9F6] select-none z-30" dir="ltr">
-      <span class="text-[14px] font-bold tracking-tight text-[#1A2421]">9:41</span>
-      <!-- Dynamic Island Notch on Desktop Preview -->
-      <div class="hidden sm:block w-24 h-6 bg-[#1A2421] rounded-full"></div>
-      <div class="flex items-center gap-1.5 text-[#1A2421]">
-        <!-- Signal Bars -->
-        <svg class="w-4 h-3.5" viewBox="0 0 18 12" fill="currentColor">
-          <rect x="0" y="8" width="3" height="4" rx="1"/>
-          <rect x="4.5" y="6" width="3" height="6" rx="1"/>
-          <rect x="9" y="3.5" width="3" height="8.5" rx="1"/>
-          <rect x="13.5" y="1" width="3" height="11" rx="1"/>
-        </svg>
-        <!-- Wifi -->
-        <svg class="w-4 h-3.5" viewBox="0 0 16 12" fill="currentColor">
-          <path d="M8 9.6a1.4 1.4 0 100 2.8 1.4 1.4 0 000-2.8zm-3.6-2.2a5.2 5.2 0 017.2 0l1.1-1.2a6.8 6.8 0 00-9.4 0l1.1 1.2zm-2.5-2.6a8.8 8.8 0 0112.2 0l1.1-1.2a10.4 10.4 0 00-14.4 0l1.1 1.2z"/>
-        </svg>
-        <!-- Battery -->
-        <div class="flex items-center">
-          <div class="w-6 h-3 rounded-[4px] border border-[#1A2421]/40 p-[1.5px] flex items-center">
-            <div class="w-full h-full bg-[#1A2421] rounded-[2px]"></div>
-          </div>
-          <div class="w-[1.5px] h-1.5 bg-[#1A2421]/40 rounded-r-sm ml-[1px]"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Toast Notification Banner (Replaces alert) -->
-    <div id="toast-banner" class="pointer-events-none absolute top-14 left-4 right-4 z-50 flex justify-center transition-all duration-300 opacity-0 -translate-y-4">
-      <div class="bg-[#0A473A] text-white px-4 py-2.5 rounded-2xl shadow-lg flex items-center gap-2.5 text-xs font-semibold border border-white/10">
+    <!-- Toast Notification Banner -->
+    <div id="toast-banner" class="pointer-events-none absolute top-4 left-4 right-4 z-50 flex justify-center transition-all duration-300 opacity-0 -translate-y-4">
+      <div class="bg-[#0A4E3A] dark:bg-[#12926C] text-white px-4 py-2.5 rounded-2xl shadow-lg flex items-center gap-2.5 text-xs font-semibold border border-white/15">
         <span class="w-2 h-2 rounded-full bg-[#4ADE80]"></span>
-        <span id="toast-message">تمت الإضافة إلى السلة</span>
+        <span id="toast-message">Added to cart</span>
       </div>
     </div>
 
     <!-- Main Dynamic Viewport -->
-    <main id="screen-container" class="flex-1 overflow-y-auto custom-scroll relative">
-      <!-- Screens are rendered here dynamically -->
+    <main id="screen-container" class="flex-1 overflow-y-auto custom-scroll relative pt-2">
+      <!-- Screens rendered here -->
     </main>
 
-    <!-- Bottom Navigation Bar (Hidden on Onboarding Screen) -->
-    <nav id="bottom-nav" class="hidden shrink-0 bg-white/95 backdrop-blur-md border-t border-[#ECEBE6] px-4 pt-2 pb-5 sm:pb-4 z-30">
+    <!-- Bottom Navigation Bar -->
+    <nav id="bottom-nav" class="hidden shrink-0 bg-white/95 dark:bg-[#13221D]/95 backdrop-blur-md border-t border-[#ECEBE6] dark:border-[#21362E] px-4 pt-2 pb-5 sm:pb-4 z-30 transition-colors">
       <div class="grid grid-cols-4 gap-1">
-        <!-- Tab 1: المتجر -->
         <button onclick="navigateTo('store')" data-tab="store" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all">
           <div class="nav-icon-wrap w-11 h-8 rounded-xl flex items-center justify-center mb-0.5 transition-colors">
             <i data-lucide="store" class="w-5 h-5"></i>
           </div>
-          <span class="text-[11px] font-bold">المتجر</span>
+          <span class="text-[11px] font-bold" data-i18n="nav_store">المتجر</span>
         </button>
 
-        <!-- Tab 2: طلباتي -->
         <button onclick="navigateTo('orders')" data-tab="orders" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all relative">
           <div class="nav-icon-wrap w-11 h-8 rounded-xl flex items-center justify-center mb-0.5 transition-colors relative">
             <i data-lucide="clipboard-list" class="w-5 h-5"></i>
-            <span id="nav-orders-badge" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-[#0E6251]"></span>
+            <span id="nav-orders-badge" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-[#0E7C5B]"></span>
           </div>
-          <span class="text-[11px] font-bold">طلباتي</span>
+          <span class="text-[11px] font-bold" data-i18n="nav_orders">طلباتي</span>
         </button>
 
-        <!-- Tab 3: البريد -->
         <button onclick="navigateTo('inbox')" data-tab="inbox" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all relative">
           <div class="nav-icon-wrap w-11 h-8 rounded-xl flex items-center justify-center mb-0.5 transition-colors relative">
             <i data-lucide="mail" class="w-5 h-5"></i>
-            <span id="nav-unread-badge" class="absolute -top-0.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-[#0E6251] text-white text-[10px] font-bold flex items-center justify-center">2</span>
+            <span id="nav-unread-badge" class="absolute -top-0.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-[#0E7C5B] text-white text-[10px] font-bold flex items-center justify-center">2</span>
           </div>
-          <span class="text-[11px] font-bold">البريد</span>
+          <span class="text-[11px] font-bold" data-i18n="nav_inbox">البريد</span>
         </button>
 
-        <!-- Tab 4: حسابي -->
         <button onclick="navigateTo('profile')" data-tab="profile" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all">
           <div class="nav-icon-wrap w-11 h-8 rounded-xl flex items-center justify-center mb-0.5 transition-colors">
             <i data-lucide="user" class="w-5 h-5"></i>
           </div>
-          <span class="text-[11px] font-bold">حسابي</span>
+          <span class="text-[11px] font-bold" data-i18n="nav_profile">حسابي</span>
         </button>
       </div>
     </nav>
 
-    <!-- Modals & Drawers Layer (Inside Phone Frame) -->
-    <div id="modal-overlay" class="hidden absolute inset-0 bg-[#1A2421]/50 backdrop-blur-[2px] z-40 flex flex-col justify-end transition-opacity">
-      <div id="modal-content" class="bg-[#FAF9F6] rounded-t-[28px] max-h-[88%] flex flex-col shadow-2xl overflow-hidden animate-fade-in">
+    <!-- Modals & Drawers Layer -->
+    <div id="modal-overlay" class="hidden absolute inset-0 bg-black/55 backdrop-blur-[2px] z-40 flex flex-col justify-end transition-opacity">
+      <div id="modal-content" class="bg-[#FAF9F6] dark:bg-[#13221D] text-[#1A2421] dark:text-[#ECFDF5] rounded-t-[28px] max-h-[88%] flex flex-col shadow-2xl overflow-hidden animate-fade-in border-t border-[#ECEBE6] dark:border-[#21362E]">
         <!-- Dynamic Modal Content -->
       </div>
     </div>
 
-    <!-- iOS Home Indicator -->
-    <div class="shrink-0 h-5 bg-white flex items-center justify-center sm:rounded-b-[32px]" id="home-indicator">
-      <div class="w-32 h-1 bg-[#1A2421]/20 rounded-full"></div>
+    <!-- Bottom Home Indicator -->
+    <div class="shrink-0 h-4 bg-white dark:bg-[#13221D] flex items-center justify-center sm:rounded-b-[30px] transition-colors">
+      <div class="w-28 h-1 bg-[#1A2421]/20 dark:bg-white/20 rounded-full"></div>
     </div>
   </div>
 
   <script>
     // ==========================================
-    // 1. STATE & MOCK DATA (بيانات التطبيق)
+    // 1. TRANSLATIONS & 69 ALGERIAN WILAYAS
     // ==========================================
-    const WILAYAS = [
-      "الجزائر الوسطى، الجزائر",
-      "بوهارون، تيبازة",
-      "تيبازة",
-      "بومرداس",
-      "وهران",
-      "عنابة",
-      "بجاية",
-      "جيجل",
-      "سكيكدة",
-      "مستغانم",
-      "قالمة",
-      "قسنطينة"
+    const TRANSLATIONS = {
+      ar: {
+        brand: 'بحرنا',
+        tagline: 'خيرات بحرنا لباب دارك',
+        nav_store: 'المتجر',
+        nav_orders: 'طلباتي',
+        nav_inbox: 'البريد',
+        nav_profile: 'حسابي',
+        fresh_badge: 'صيد يومي طازج 100%',
+        welcome_title: 'مرحباً بيك في بحرنا',
+        welcome_sub: 'سجّل واطلب الطازج من سواحل الجزائر',
+        full_name: 'الاسم الكامل',
+        full_name_ph: 'اكتب اسمك الكامل',
+        phone_number: 'رقم الهاتف',
+        wilaya_label: 'الولاية',
+        choose_wilaya: 'اختر ولايتك',
+        create_account: 'إنشاء حساب',
+        login_btn: 'تسجيل الدخول',
+        have_account: 'عندك حساب؟ تسجيل الدخول',
+        new_account: 'مستخدم جديد؟ إنشاء حساب',
+        otp_note: 'نرسلولك رمز تأكيد على رقم هاتفك.\nبالتسجيل، توافق على شروط الاستخدام والخصوصية.',
+        deliver_to: 'التوصيل إلى:',
+        search_store_ph: 'واش حاب تطلب اليوم؟',
+        cat_all: 'الكل',
+        cat_fish: 'أسماك',
+        cat_crustaceans: 'قشريات',
+        cat_molluscs: 'رخويات',
+        hero_tag: 'من بحرنا لدارك',
+        hero_title: 'صيد اليوم،\nيوصلك طازج.',
+        hero_sub: 'توصيل مبرد • دفع عند الاستلام',
+        fresh_today: 'الطازج اليوم',
+        view_all: 'عرض الكل',
+        no_results: 'ما لقيناش نتائج مطابقة لبحثك',
+        try_another: 'جرب كلمة أخرى أو تصفح جميع الأصناف',
+        show_all: 'إظهار الكل',
+        bottom_trust: 'طازج كل يوم، من صيادين محليين 🌊',
+        per_kg: 'للكيلوغرام',
+        kg_short: 'كغ',
+        weight_label: 'الوزن المطلوب',
+        cleaning_label: 'طريقة التنظيف والتحضير',
+        clean_raw: 'بدون تنظيف (كما هو)',
+        clean_gutted: 'منظف ومقشر جاهز للطهي',
+        clean_fillet: 'تقطيع فيليه / شرائح',
+        add_to_cart_btn: 'أضف إلى السلة',
+        cart_title: 'سلة المشتريات',
+        cart_empty: 'سلتك فارغة حالياً',
+        cart_empty_sub: 'اختر من أجود الأسماك وفواكه البحر الطازجة',
+        browse_store: 'تصفح المتجر',
+        cod_title: 'الدفع عند الاستلام',
+        cod_sub: 'توصيل مبرد ومضمون 100%',
+        cash_label: 'نقداً',
+        promo_ph: 'كود الخصم (مثال: BAHR10)',
+        apply_btn: 'تطبيق',
+        promo_applied: 'تم تطبيق خصم 10% (BAHR10)',
+        promo_invalid: 'كود الخصم غير صالح، جرب BAHR10',
+        subtotal: 'المجموع الفرعي',
+        delivery_fee: 'رسوم التوصيل المبرد',
+        discount_label: 'خصم BAHR10',
+        total_label: 'المجموع الكلي',
+        confirm_order: 'تأكيد الطلب الآن',
+        orders_title: 'طلباتي',
+        orders_sub: 'من لحظة الطلب حتى يوصلك لباب الدار',
+        filter_all: 'الكل',
+        filter_active: 'الجارية',
+        filter_past: 'السابقة',
+        status_on_way: 'في الطريق',
+        status_delivered: 'تم التوصيل',
+        status_cancelled: 'ملغي',
+        inc_delivery: 'شامل التوصيل',
+        track_order: 'تتبع الطلب',
+        contact_driver: 'تواصل مع الموصل',
+        past_orders_title: 'طلباتك السابقة',
+        reorder_btn: 'اطلب مجدداً',
+        view_details: 'عرض التفاصيل',
+        live_tracking: 'تتبع مباشر',
+        active_cooling: 'تبريد نشط 2°C',
+        step1: 'تم الصيد والتجهيز المبرد',
+        step1_sub: 'الميناء الساحلي • تجهيز مبرد',
+        step2: 'الموصل في الطريق إليك',
+        step3: 'التسليم لباب الدار',
+        message_btn: 'مراسلة',
+        inbox_title: 'البريد',
+        inbox_sub: 'كل محادثاتك في صفحة واحدة.',
+        search_inbox_ph: 'ابحث في محادثاتك',
+        unread_filter: 'غير مقروءة',
+        banner_on_way_title: 'طلبك راه في الطريق!',
+        banner_on_way_sub: 'خليك قريب من هاتفك، الموصل يتواصل معاك.',
+        help_footer: 'تحتاج مساعدة؟ فريق بحرنا هنا ليك.',
+        online_badge: 'متصل',
+        write_message_ph: 'اكتب رسالتك هنا...',
+        quick_1: 'راني نستنى عند الباب',
+        quick_2: 'شحال مزال وتوصل؟',
+        profile_title: 'حسابي',
+        profile_sub: 'معلوماتك الشخصية، اللغة والوضع الليلي',
+        saved_address: 'عنوان التوصيل المحفوظ',
+        orders_history: 'سجل الطلبات',
+        orders_count_suffix: 'طلبات مسجلة',
+        help_center: 'مركز المساعدة والدعم',
+        help_sub: 'تواصل مباشرة مع فريق بحرنا',
+        dark_mode_label: 'الوضع الليلي (Dark Mode)',
+        dark_mode_sub: 'تبديل مظهر التطبيق بين النهاري والليلي',
+        language_label: 'لغة التطبيق (Language)',
+        language_sub: 'العربية (RTL) / English (LTR)',
+        logout_btn: 'تسجيل الخروج',
+        account_found: 'الحساب موجود مسبقاً:',
+        account_not_found: 'رقم جديد، سيتم إنشاء حساب جديد وحفظه تلقائياً',
+        login_success: 'تم تسجيل الدخول بنجاح',
+        signup_success: 'تم إنشاء الحساب وحفظه بنجاح',
+        order_confirmed: 'تم تأكيد طلبك بنجاح!',
+        currency: 'دج',
+        choose_delivery_wilaya: 'اختر ولاية التوصيل',
+        cold_delivery_sub: 'نوصلولك صيد اليوم مبرد لباب دارك'
+      },
+      en: {
+        brand: 'Bahrna',
+        tagline: 'Fresh coastal catch to your doorstep',
+        nav_store: 'Store',
+        nav_orders: 'Orders',
+        nav_inbox: 'Inbox',
+        nav_profile: 'Profile',
+        fresh_badge: '100% Daily Fresh Catch',
+        welcome_title: 'Welcome to Bahrna',
+        welcome_sub: 'Sign up & order fresh catch from Algeria’s coast',
+        full_name: 'Full Name',
+        full_name_ph: 'Enter your full name',
+        phone_number: 'Phone Number',
+        wilaya_label: 'Wilaya (Province)',
+        choose_wilaya: 'Select your wilaya',
+        create_account: 'Create Account',
+        login_btn: 'Sign In',
+        have_account: 'Already have an account? Sign in',
+        new_account: 'New here? Create an account',
+        otp_note: 'We will send a verification code to your phone.\nBy signing up, you agree to our Terms & Privacy Policy.',
+        deliver_to: 'Deliver to:',
+        search_store_ph: 'What seafood do you want today?',
+        cat_all: 'All',
+        cat_fish: 'Fish',
+        cat_crustaceans: 'Crustaceans',
+        cat_molluscs: 'Molluscs',
+        hero_tag: 'From Bahrna to your home',
+        hero_title: 'Today’s catch,\ndelivered fresh.',
+        hero_sub: 'Chilled delivery • Cash on delivery',
+        fresh_today: 'Fresh Today',
+        view_all: 'View All',
+        no_results: 'No matching seafood found',
+        try_another: 'Try another search term or browse all categories',
+        show_all: 'Show All',
+        bottom_trust: 'Fresh every day, from local fishermen 🌊',
+        per_kg: 'per kg',
+        kg_short: 'kg',
+        weight_label: 'Select Weight',
+        cleaning_label: 'Cleaning & Preparation',
+        clean_raw: 'Whole / Uncleaned',
+        clean_gutted: 'Cleaned & scaled ready to cook',
+        clean_fillet: 'Filleted / Sliced',
+        add_to_cart_btn: 'Add to Cart',
+        cart_title: 'Shopping Cart',
+        cart_empty: 'Your cart is empty',
+        cart_empty_sub: 'Pick from fresh fish, shrimp, and seafood',
+        browse_store: 'Browse Store',
+        cod_title: 'Cash on Delivery',
+        cod_sub: 'Chilled delivery & quality guaranteed',
+        cash_label: 'Cash',
+        promo_ph: 'Promo code (e.g. BAHR10)',
+        apply_btn: 'Apply',
+        promo_applied: '10% discount applied (BAHR10)',
+        promo_invalid: 'Invalid code, try BAHR10',
+        subtotal: 'Subtotal',
+        delivery_fee: 'Chilled Delivery',
+        discount_label: 'BAHR10 Discount',
+        total_label: 'Total',
+        confirm_order: 'Confirm Order',
+        orders_title: 'My Orders',
+        orders_sub: 'Track your order until it reaches your door',
+        filter_all: 'All',
+        filter_active: 'Active',
+        filter_past: 'Past',
+        status_on_way: 'On the way',
+        status_delivered: 'Delivered',
+        status_cancelled: 'Cancelled',
+        inc_delivery: 'Incl. delivery',
+        track_order: 'Track Order',
+        contact_driver: 'Message Courier',
+        past_orders_title: 'Past Orders',
+        reorder_btn: 'Reorder',
+        view_details: 'View Details',
+        live_tracking: 'Live Tracking',
+        active_cooling: 'Active Cooling 2°C',
+        step1: 'Caught & Chilled',
+        step1_sub: 'Coastal port • Cold chain packed',
+        step2: 'Courier on the way to you',
+        step3: 'Delivered to your doorstep',
+        message_btn: 'Message',
+        inbox_title: 'Inbox',
+        inbox_sub: 'All your conversations in one place.',
+        search_inbox_ph: 'Search conversations',
+        unread_filter: 'Unread',
+        banner_on_way_title: 'Your order is on the way!',
+        banner_on_way_sub: 'Keep your phone nearby, the courier is heading to you.',
+        help_footer: 'Need help? Bahrna team is here for you.',
+        online_badge: 'Online',
+        write_message_ph: 'Write a message...',
+        quick_1: 'Waiting near the entrance',
+        quick_2: 'How many minutes left?',
+        profile_title: 'Profile',
+        profile_sub: 'Account details, language & dark mode',
+        saved_address: 'Saved Delivery Wilaya',
+        orders_history: 'Order History',
+        orders_count_suffix: 'recorded orders',
+        help_center: 'Help & Support',
+        help_sub: 'Chat directly with Bahrna support',
+        dark_mode_label: 'Dark Mode',
+        dark_mode_sub: 'Switch between light and dark theme',
+        language_label: 'Language',
+        language_sub: 'العربية (RTL) / English (LTR)',
+        logout_btn: 'Sign Out',
+        account_found: 'Existing account found:',
+        account_not_found: 'New phone number — account will be saved automatically',
+        login_success: 'Signed in successfully',
+        signup_success: 'Account created and saved',
+        order_confirmed: 'Order confirmed!',
+        currency: 'DZD',
+        choose_delivery_wilaya: 'Select Delivery Wilaya',
+        cold_delivery_sub: 'Chilled daily catch delivered to your door'
+      }
+    };
+
+    // All 69 Algerian Wilayas with bilingual names & chilled shipping fees (DZD)
+    const WILAYAS_69 = [
+      { code: '01', ar: 'أدرار', en: 'Adrar', fee: 900 },
+      { code: '02', ar: 'الشلف', en: 'Chlef', fee: 450 },
+      { code: '03', ar: 'الأغواط', en: 'Laghouat', fee: 750 },
+      { code: '04', ar: 'أم البواقي', en: 'Oum El Bouaghi', fee: 600 },
+      { code: '05', ar: 'باتنة', en: 'Batna', fee: 600 },
+      { code: '06', ar: 'بجاية', en: 'Béjaïa', fee: 450 },
+      { code: '07', ar: 'بسكرة', en: 'Biskra', fee: 700 },
+      { code: '08', ar: 'بشار', en: 'Béchar', fee: 950 },
+      { code: '09', ar: 'البليدة', en: 'Blida', fee: 350 },
+      { code: '10', ar: 'البويرة', en: 'Bouira', fee: 450 },
+      { code: '11', ar: 'تمنراست', en: 'Tamanrasset', fee: 1200 },
+      { code: '12', ar: 'تبسة', en: 'Tébessa', fee: 700 },
+      { code: '13', ar: 'تلمسان', en: 'Tlemcen', fee: 600 },
+      { code: '14', ar: 'تيارت', en: 'Tiaret', fee: 600 },
+      { code: '15', ar: 'تيزي وزو', en: 'Tizi Ouzou', fee: 450 },
+      { code: '16', ar: 'الجزائر الوسطى، الجزائر', en: 'Algiers Center, Algiers', fee: 300 },
+      { code: '17', ar: 'الجلفة', en: 'Djelfa', fee: 700 },
+      { code: '18', ar: 'جيجل', en: 'Jijel', fee: 450 },
+      { code: '19', ar: 'سطيف', en: 'Sétif', fee: 550 },
+      { code: '20', ar: 'سعيدة', en: 'Saïda', fee: 650 },
+      { code: '21', ar: 'سكيكدة', en: 'Skikda', fee: 500 },
+      { code: '22', ar: 'سيدي بلعباس', en: 'Sidi Bel Abbès', fee: 600 },
+      { code: '23', ar: 'عنابة', en: 'Annaba', fee: 500 },
+      { code: '24', ar: 'قالمة', en: 'Guelma', fee: 550 },
+      { code: '25', ar: 'قسنطينة', en: 'Constantine', fee: 550 },
+      { code: '26', ar: 'المدية', en: 'Médéa', fee: 450 },
+      { code: '27', ar: 'مستغانم', en: 'Mostaganem', fee: 500 },
+      { code: '28', ar: 'المسيلة', en: 'M’Sila', fee: 600 },
+      { code: '29', ar: 'معسكر', en: 'Mascara', fee: 550 },
+      { code: '30', ar: 'ورقلة', en: 'Ouargla', fee: 850 },
+      { code: '31', ar: 'وهران', en: 'Oran', fee: 450 },
+      { code: '32', ar: 'البيض', en: 'El Bayadh', fee: 800 },
+      { code: '33', ar: 'إليزي', en: 'Illizi', fee: 1200 },
+      { code: '34', ar: 'برج بوعريريج', en: 'Bordj Bou Arréridj', fee: 550 },
+      { code: '35', ar: 'بومرداس', en: 'Boumerdès', fee: 350 },
+      { code: '36', ar: 'الطارف', en: 'El Tarf', fee: 550 },
+      { code: '37', ar: 'تندوف', en: 'Tindouf', fee: 1150 },
+      { code: '38', ar: 'تيسمسيلت', en: 'Tissemsilt', fee: 550 },
+      { code: '39', ar: 'الوادي', en: 'El Oued', fee: 850 },
+      { code: '40', ar: 'خنشلة', en: 'Khenchela', fee: 650 },
+      { code: '41', ar: 'سوق أهراس', en: 'Souk Ahras', fee: 650 },
+      { code: '42', ar: 'تيبازة', en: 'Tipaza', fee: 350 },
+      { code: '43', ar: 'ميلة', en: 'Mila', fee: 600 },
+      { code: '44', ar: 'عين الدفلى', en: 'Aïn Defla', fee: 450 },
+      { code: '45', ar: 'النعامة', en: 'Naâma', fee: 850 },
+      { code: '46', ar: 'عين تموشنت', en: 'Aïn Témouchent', fee: 550 },
+      { code: '47', ar: 'غرداية', en: 'Ghardaïa', fee: 800 },
+      { code: '48', ar: 'غليزان', en: 'Relizane', fee: 500 },
+      { code: '49', ar: 'تيميمون', en: 'Timimoun', fee: 950 },
+      { code: '50', ar: 'برج باجي مختار', en: 'Bordj Badji Mokhtar', fee: 1250 },
+      { code: '51', ar: 'أولاد جلال', en: 'Ouled Djellal', fee: 750 },
+      { code: '52', ar: 'بني عباس', en: 'Béni Abbès', fee: 1000 },
+      { code: '53', ar: 'إن صالح', en: 'In Salah', fee: 1100 },
+      { code: '54', ar: 'إن قزام', en: 'In Guezzam', fee: 1250 },
+      { code: '55', ar: 'تقرت', en: 'Touggourt', fee: 850 },
+      { code: '56', ar: 'جانت', en: 'Djanet', fee: 1200 },
+      { code: '57', ar: 'المغير', en: 'El M’Ghair', fee: 850 },
+      { code: '58', ar: 'المنيعة', en: 'El Meniaa', fee: 900 },
+      { code: '59', ar: 'أفلو', en: 'Aflou', fee: 750 },
+      { code: '60', ar: 'بريكة', en: 'Barika', fee: 650 },
+      { code: '61', ar: 'القنطرة', en: 'El Kantara', fee: 700 },
+      { code: '62', ar: 'بئر العاتر', en: 'Bir El Ater', fee: 750 },
+      { code: '63', ar: 'العريشة', en: 'El Aricha', fee: 700 },
+      { code: '64', ar: 'قصر الشلالة', en: 'Ksar Chellala', fee: 550 },
+      { code: '65', ar: 'عين وسارة', en: 'Aïn Oussara', fee: 650 },
+      { code: '66', ar: 'مسعد', en: 'Messaad', fee: 750 },
+      { code: '67', ar: 'قصر البخاري', en: 'Ksar El Boukhari', fee: 500 },
+      { code: '68', ar: 'العلمـة', en: 'El Eulma', fee: 550 },
+      { code: '69', ar: 'الأبيض سيدي الشيخ', en: 'El Abiodh Sidi Cheikh', fee: 850 }
     ];
 
     const PRODUCTS = [
       {
         id: 'sardine',
-        name: 'سردين طازج',
-        origin: 'بوهارون • صيد محلي',
+        name: { ar: 'سردين طازج', en: 'Fresh Sardines' },
+        origin: { ar: 'بوهارون • صيد محلي', en: 'Bouharoun • Local catch' },
         price: 650,
-        unit: 'للكيلوغرام',
-        category: 'أسماك',
-        badge: 'الأكثر طلباً',
+        categoryKey: 'fish',
+        badge: { ar: 'الأكثر طلباً', en: 'Top Pick' },
         image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80',
-        fallback: 'https://placehold.co/400x300/0E6251/FFFFFF?text=سردين+طازج'
+        fallback: 'https://placehold.co/400x300/0E7C5B/FFFFFF?text=Sardines'
       },
       {
         id: 'shrimp',
-        name: 'قمرون طازج',
-        origin: 'جيجل • جودة ممتازة',
+        name: { ar: 'قمرون طازج', en: 'Fresh Shrimp' },
+        origin: { ar: 'جيجل • جودة ممتازة', en: 'Jijel • Prime quality' },
         price: 2400,
-        unit: 'للكيلوغرام',
-        category: 'قشريات',
-        badge: 'صيد الصباح',
+        categoryKey: 'crustaceans',
+        badge: { ar: 'صيد الصباح', en: 'Morning Catch' },
         image: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=600&q=80',
-        fallback: 'https://placehold.co/400x300/0E6251/FFFFFF?text=قمرون+طازج'
+        fallback: 'https://placehold.co/400x300/0E7C5B/FFFFFF?text=Shrimp'
       },
       {
         id: 'dorade',
-        name: 'دوراد ملكي',
-        origin: 'تيبازة • طازج ومبرد',
+        name: { ar: 'دوراد ملكي', en: 'Royal Sea Bream' },
+        origin: { ar: 'تيبازة • طازج ومبرد', en: 'Tipaza • Fresh & chilled' },
         price: 1850,
-        unit: 'للكيلوغرام',
-        category: 'أسماك',
-        badge: 'جودة عالية',
+        categoryKey: 'fish',
+        badge: { ar: 'جودة عالية', en: 'Premium' },
         image: 'https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=600&q=80',
-        fallback: 'https://placehold.co/400x300/0E6251/FFFFFF?text=دوراد+ملكي'
+        fallback: 'https://placehold.co/400x300/0E7C5B/FFFFFF?text=Dorade'
       },
       {
         id: 'calamari',
-        name: 'كالامار طازج',
-        origin: 'وهران • صيد اليوم',
+        name: { ar: 'كالامار طازج', en: 'Fresh Calamari' },
+        origin: { ar: 'وهران • صيد اليوم', en: 'Oran • Today’s catch' },
         price: 2200,
-        unit: 'للكيلوغرام',
-        category: 'رخويات',
-        badge: 'طازج',
+        categoryKey: 'molluscs',
+        badge: { ar: 'طازج', en: 'Fresh' },
         image: 'https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?auto=format&fit=crop&w=600&q=80',
-        fallback: 'https://placehold.co/400x300/0E6251/FFFFFF?text=كالامار+طازج'
+        fallback: 'https://placehold.co/400x300/0E7C5B/FFFFFF?text=Calamari'
       },
       {
         id: 'merlan',
-        name: 'ميران (ميرلان)',
-        origin: 'بومرداس • صيد السواحل',
+        name: { ar: 'ميران (ميرلان)', en: 'Fresh Hake (Merlan)' },
+        origin: { ar: 'بومرداس • صيد السواحل', en: 'Boumerdès • Coastal catch' },
         price: 1400,
-        unit: 'للكيلوغرام',
-        category: 'أسماك',
-        badge: '',
+        categoryKey: 'fish',
+        badge: { ar: '', en: '' },
         image: 'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?auto=format&fit=crop&w=600&q=80',
-        fallback: 'https://placehold.co/400x300/0E6251/FFFFFF?text=ميران+طازج'
+        fallback: 'https://placehold.co/400x300/0E7C5B/FFFFFF?text=Merlan'
       },
       {
         id: 'boga',
-        name: 'بوقا طازجة',
-        origin: 'عنابة • صيد محلي',
+        name: { ar: 'بوقا طازجة', en: 'Fresh Bogue' },
+        origin: { ar: 'عنابة • صيد محلي', en: 'Annaba • Local catch' },
         price: 750,
-        unit: 'للكيلوغرام',
-        category: 'أسماك',
-        badge: '',
+        categoryKey: 'fish',
+        badge: { ar: '', en: '' },
         image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80',
-        fallback: 'https://placehold.co/400x300/0E6251/FFFFFF?text=بوقا+طازجة'
+        fallback: 'https://placehold.co/400x300/0E7C5B/FFFFFF?text=Boga'
       }
     ];
 
-    const appState = {
-      currentScreen: 'onboarding', // 'onboarding' | 'store' | 'orders' | 'inbox' | 'profile'
-      user: {
-        name: 'أمير بن علي',
-        phone: '554 12 89 30',
-        wilaya: 'الجزائر الوسطى، الجزائر',
-        isLoggedIn: false
-      },
-      cart: [
-        { productId: 'sardine', qty: 2 }
-      ],
-      storeSearch: '',
-      storeCategory: 'الكل',
-      ordersFilter: 'الكل',
-      inboxFilter: 'الكل',
-      inboxSearch: '',
-      activeChatId: null,
-      orders: [
-        {
-          id: 'DZ-1042',
-          date: '27 نوفمبر 2026 • 11:20',
-          status: 'في الطريق',
-          statusType: 'active',
-          itemName: 'سردين طازج',
-          itemDetails: '2 كغ • بوهارون',
-          productId: 'sardine',
-          qty: 2,
-          totalPrice: 1600,
-          eta: 'يوصلك بين 12:00 و 12:30',
-          image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=300&q=80',
-          driverName: 'كريم منصوري',
-          driverPhone: '0550 78 41 22',
-          vehicle: 'شاحنة مبردة • رقم 16-4029'
+    const STORAGE_KEY = 'bahrna_app_v3';
+
+    function normalizePhone(raw) {
+      return (raw || '').replace(/\D/g, '');
+    }
+
+    function getDefaultState() {
+      return {
+        lang: 'ar', // 'ar' | 'en'
+        darkMode: false,
+        currentScreen: 'onboarding',
+        accounts: [
+          {
+            name: 'أمير بن علي',
+            phone: '554128930',
+            displayPhone: '554 12 89 30',
+            wilayaCode: '16'
+          }
+        ],
+        user: {
+          name: 'أمير بن علي',
+          phone: '554128930',
+          displayPhone: '554 12 89 30',
+          wilayaCode: '16',
+          isLoggedIn: false
         },
-        {
-          id: 'DZ-1028',
-          date: '24 نوفمبر 2026',
-          status: 'تم التوصيل',
-          statusType: 'past',
-          itemName: 'قمرون طازج • 1 كغ',
-          itemDetails: '2,700 دج • شامل التوصيل',
-          productId: 'shrimp',
-          qty: 1,
-          totalPrice: 2700,
-          image: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=300&q=80'
-        },
-        {
-          id: 'DZ-1015',
-          date: '20 نوفمبر 2026',
-          status: 'ملغي',
-          statusType: 'past',
-          itemName: 'دوراد ملكي • 1 كغ',
-          itemDetails: 'تم إلغاء الطلب بطلب من الزبون',
-          productId: 'dorade',
-          qty: 1,
-          totalPrice: 2150,
-          image: 'https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=300&q=80'
-        }
-      ],
-      conversations: [
-        {
-          id: 'delivery-1042',
-          sender: 'التوصيل • بحرنا',
-          time: '11:42',
-          preview: 'راني قريب، نوصلك خلال 10 دقايق',
-          tag: 'بخصوص الطلب #DZ-1042',
-          unread: 1,
-          icon: 'truck',
-          messages: [
-            { from: 'them', text: 'السلام عليكم خويا، طلبيتك #DZ-1042 راهي واجدة ومبردة وخرجت للتوصيل.', time: '11:25' },
-            { from: 'them', text: 'راني قريب، نوصلك خلال 10 دقايق', time: '11:42' }
-          ]
-        },
-        {
-          id: 'support',
-          sender: 'خدمة الزبائن',
-          time: '10:15',
-          preview: 'مرحبا بيك! كيفاش نقدرو نعاونوك؟',
-          tag: 'فريق بحرنا',
-          unread: 1,
-          icon: 'headphones',
-          messages: [
-            { from: 'them', text: 'مرحبا بيك في بحرنا! كيفاش نقدرو نعاونوك اليوم؟', time: '10:15' }
-          ]
-        },
-        {
-          id: 'fisherman-bouharoun',
-          sender: 'صيادة بوهارون',
-          time: 'أمس',
-          preview: 'شكراً على ثقتك، بالصحة والراحة',
-          tag: 'بخصوص الطلب #DZ-1028',
-          unread: 0,
-          icon: 'store',
-          messages: [
-            { from: 'them', text: 'تم تجهيز القمرون الطازج من ميناء بوهارون بعناية.', time: 'أمس 14:10' },
-            { from: 'them', text: 'شكراً على ثقتك، بالصحة والراحة', time: 'أمس 16:30' }
-          ]
-        }
-      ]
-    };
+        cart: [
+          { productId: 'sardine', qty: 2, prep: 'gutted' }
+        ],
+        promoCode: '',
+        promoDiscountRate: 0,
+        storeSearch: '',
+        storeCategory: 'all',
+        ordersFilter: 'all',
+        inboxFilter: 'all',
+        inboxSearch: '',
+        activeChatId: null,
+        orders: [
+          {
+            id: 'DZ-1042',
+            date: { ar: '27 نوفمبر 2026 • 11:20', en: 'Nov 27, 2026 • 11:20' },
+            statusKey: 'on_way',
+            statusType: 'active',
+            itemName: { ar: 'سردين طازج', en: 'Fresh Sardines' },
+            itemDetails: { ar: '2 كغ • بوهارون', en: '2 kg • Bouharoun' },
+            productId: 'sardine',
+            qty: 2,
+            totalPrice: 1600,
+            eta: { ar: 'يوصلك بين 12:00 و 12:30', en: 'Arrives between 12:00 & 12:30' },
+            image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=300&q=80',
+            driverName: { ar: 'كريم منصوري', en: 'Karim Mansouri' },
+            vehicle: { ar: 'شاحنة مبردة • 16-4029', en: 'Chilled van • 16-4029' }
+          },
+          {
+            id: 'DZ-1028',
+            date: { ar: '24 نوفمبر 2026', en: 'Nov 24, 2026' },
+            statusKey: 'delivered',
+            statusType: 'past',
+            itemName: { ar: 'قمرون طازج • 1 كغ', en: 'Fresh Shrimp • 1 kg' },
+            itemDetails: { ar: '2,700 دج • شامل التوصيل', en: '2,700 DZD • Incl. delivery' },
+            productId: 'shrimp',
+            qty: 1,
+            totalPrice: 2700,
+            image: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=300&q=80'
+          },
+          {
+            id: 'DZ-1015',
+            date: { ar: '20 نوفمبر 2026', en: 'Nov 20, 2026' },
+            statusKey: 'cancelled',
+            statusType: 'past',
+            itemName: { ar: 'دوراد ملكي • 1 كغ', en: 'Royal Sea Bream • 1 kg' },
+            itemDetails: { ar: 'تم إلغاء الطلب بطلب من الزبون', en: 'Cancelled upon customer request' },
+            productId: 'dorade',
+            qty: 1,
+            totalPrice: 2150,
+            image: 'https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=300&q=80'
+          }
+        ],
+        conversations: [
+          {
+            id: 'delivery-1042',
+            sender: { ar: 'التوصيل • بحرنا', en: 'Delivery • Bahrna' },
+            time: { ar: '11:42', en: '11:42' },
+            preview: { ar: 'راني قريب، نوصلك خلال 10 دقايق', en: 'Almost there, arriving in ~10 mins' },
+            tag: { ar: 'بخصوص الطلب #DZ-1042', en: 'Order #DZ-1042' },
+            unread: 1,
+            icon: 'truck',
+            messages: [
+              { from: 'them', text: { ar: 'السلام عليكم، طلبيتك #DZ-1042 راهي واجدة ومبردة وخرجت للتوصيل.', en: 'Hello! Your order #DZ-1042 is chilled and out for delivery.' }, time: '11:25' },
+              { from: 'them', text: { ar: 'راني قريب، نوصلك خلال 10 دقايق', en: 'Almost there, arriving in ~10 mins' }, time: '11:42' }
+            ]
+          },
+          {
+            id: 'support',
+            sender: { ar: 'خدمة الزبائن', en: 'Customer Support' },
+            time: { ar: '10:15', en: '10:15' },
+            preview: { ar: 'مرحبا بيك! كيفاش نقدرو نعاونوك؟', en: 'Welcome! How can we help you today?' },
+            tag: { ar: 'فريق بحرنا', en: 'Bahrna Team' },
+            unread: 1,
+            icon: 'headphones',
+            messages: [
+              { from: 'them', text: { ar: 'مرحبا بيك في بحرنا! كيفاش نقدرو نعاونوك اليوم؟', en: 'Welcome to Bahrna! How can we help you today?' }, time: '10:15' }
+            ]
+          },
+          {
+            id: 'fisherman-bouharoun',
+            sender: { ar: 'صيادة بوهارون', en: 'Bouharoun Fishery' },
+            time: { ar: 'أمس', en: 'Yesterday' },
+            preview: { ar: 'شكراً على ثقتك، بالصحة والراحة', en: 'Thank you for your trust, bon appétit!' },
+            tag: { ar: 'بخصوص الطلب #DZ-1028', en: 'Order #DZ-1028' },
+            unread: 0,
+            icon: 'store',
+            messages: [
+              { from: 'them', text: { ar: 'تم تجهيز القمرون الطازج من ميناء بوهارون بعناية.', en: 'Fresh shrimp prepared with care from Bouharoun port.' }, time: '14:10' },
+              { from: 'them', text: { ar: 'شكراً على ثقتك، بالصحة والراحة', en: 'Thank you for your trust, bon appétit!' }, time: '16:30' }
+            ]
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...getDefaultState(), ...parsed };
+      } catch (_) {
+        return getDefaultState();
+      }
+    }
+
+    const appState = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (_) {}
+    }
 
     // ==========================================
-    // 2. HELPER UTILITIES
+    // 2. THEME, LANGUAGE & HELPERS
     // ==========================================
+    function t(key) {
+      const dict = TRANSLATIONS[appState.lang] || TRANSLATIONS.ar;
+      return dict[key] !== undefined ? dict[key] : (TRANSLATIONS.ar[key] || key);
+    }
+
+    function loc(obj) {
+      if (!obj) return '';
+      if (typeof obj === 'string') return obj;
+      return obj[appState.lang] || obj.ar || obj.en || '';
+    }
+
+    function getWilayaByCode(code) {
+      return WILAYAS_69.find(w => w.code === code) || WILAYAS_69.find(w => w.code === '16');
+    }
+
+    function getWilayaDisplay(code) {
+      const w = getWilayaByCode(code);
+      return appState.lang === 'en' ? `${w.code} - ${w.en}` : `${w.code} - ${w.ar}`;
+    }
+
     function formatPrice(num) {
-      return num.toLocaleString('en-US') + ' دج';
+      const curr = t('currency');
+      return `${Number(num).toLocaleString('en-US')} ${curr}`;
+    }
+
+    function applyThemeAndLang() {
+      const htmlEl = document.documentElement;
+      htmlEl.lang = appState.lang;
+      htmlEl.dir = appState.lang === 'ar' ? 'rtl' : 'ltr';
+      if (appState.darkMode) {
+        htmlEl.classList.add('dark');
+      } else {
+        htmlEl.classList.remove('dark');
+      }
+      document.title = appState.lang === 'ar'
+        ? 'بحرنا | خيرات بحرنا لباب دارك'
+        : 'Bahrna | Fresh Coastal Catch to Your Doorstep';
+    }
+
+    function toggleDarkMode() {
+      appState.darkMode = !appState.darkMode;
+      saveState();
+      applyThemeAndLang();
+      renderApp();
+    }
+
+    function toggleLanguage(targetLang) {
+      appState.lang = targetLang || (appState.lang === 'ar' ? 'en' : 'ar');
+      saveState();
+      applyThemeAndLang();
+      renderApp();
     }
 
     function showToast(msg) {
@@ -425,6 +746,7 @@
       appState.currentScreen = screen;
       appState.activeChatId = null;
       closeModal();
+      saveState();
       renderApp();
     }
 
@@ -441,137 +763,245 @@
       overlay.classList.add('hidden');
     }
 
-    // Close modal when tapping backdrop
     document.getElementById('modal-overlay').addEventListener('click', (e) => {
       if (e.target.id === 'modal-overlay') closeModal();
     });
 
     // ==========================================
-    // 3. SCREEN 1: ONBOARDING / SIGN UP (إنشاء حساب)
+    // 3. SCREEN 1: ONBOARDING & ACCOUNT CHECK
     // ==========================================
+    function renderTopControls() {
+      return `
+        <div class="flex items-center justify-between mb-3">
+          <div class="inline-flex items-center rounded-xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] p-0.5 text-[11px] font-bold">
+            <button
+              type="button"
+              onclick="toggleLanguage('ar')"
+              class="px-2.5 py-1 rounded-lg transition-all ${appState.lang === 'ar' ? 'bg-[#0E7C5B] text-white' : 'text-[#7A8682] dark:text-[#9BB0A8]'}"
+            >
+              العربية
+            </button>
+            <button
+              type="button"
+              onclick="toggleLanguage('en')"
+              class="px-2.5 py-1 rounded-lg transition-all ${appState.lang === 'en' ? 'bg-[#0E7C5B] text-white' : 'text-[#7A8682] dark:text-[#9BB0A8]'}"
+            >
+              EN
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="toggleDarkMode()"
+            class="w-9 h-9 rounded-xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] flex items-center justify-center text-[#1A2421] dark:text-[#ECFDF5] hover:border-[#0E7C5B] transition-colors"
+            aria-label="${t('dark_mode_label')}"
+          >
+            <i data-lucide="${appState.darkMode ? 'sun' : 'moon'}" class="w-4 h-4 text-[#0E7C5B] dark:text-[#34D399]"></i>
+          </button>
+        </div>
+      `;
+    }
+
     function renderOnboarding() {
       return `
-        <div class="min-h-full flex flex-col justify-between px-5 pt-2 pb-6 bg-[#FAF9F6] animate-fade-in">
+        <div class="min-h-full flex flex-col justify-between px-5 pt-1 pb-6 bg-[#FAF9F6] dark:bg-[#0F1B17] animate-fade-in">
           <div>
+            ${renderTopControls()}
+
             <!-- Header Logo -->
-            <div class="text-center mb-4">
-              <h1 class="text-[32px] font-extrabold text-[#0E6251] tracking-tight leading-tight">بحرنا</h1>
-              <p class="text-xs font-medium text-[#7A8682] mt-0.5">خيرات بحرنا لباب دارك</p>
+            <div class="text-center mb-3.5">
+              <h1 class="text-[32px] font-extrabold text-[#0E7C5B] dark:text-[#34D399] tracking-tight leading-tight">${t('brand')}</h1>
+              <p class="text-xs font-medium text-[#7A8682] dark:text-[#9BB0A8] mt-0.5">${t('tagline')}</p>
             </div>
 
-            <!-- Hero Seafood Platter Image -->
-            <div class="relative rounded-[22px] overflow-hidden shadow-card border border-[#ECEBE6] mb-5 h-44 bg-[#E6F4F1]">
+            <!-- Hero Seafood Image -->
+            <div class="relative rounded-[22px] overflow-hidden shadow-card border border-[#ECEBE6] dark:border-[#21362E] mb-4 h-40 bg-[#E6F5F0] dark:bg-[#162822]">
               <img
                 src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?auto=format&fit=crop&w=900&q=85"
-                onerror="this.src='https://placehold.co/800x400/0E6251/FFFFFF?text=خيرات+بحرنا+الطازجة'"
-                alt="طبق أسماك وفواكه بحر طازجة"
+                onerror="this.src='https://placehold.co/800x400/0E7C5B/FFFFFF?text=Bahrna'"
+                alt="${t('brand')}"
                 class="w-full h-full object-cover"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"></div>
-              <div class="absolute bottom-2.5 right-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full flex items-center gap-1.5 text-[11px] font-bold text-[#0E6251]">
-                <span class="w-2 h-2 rounded-full bg-[#0E6251]"></span>
-                صيد يومي طازج 100%
+              <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+              <div class="absolute bottom-2.5 start-3 bg-white/95 dark:bg-[#13221D]/95 backdrop-blur-sm px-2.5 py-1 rounded-full flex items-center gap-1.5 text-[11px] font-bold text-[#0E7C5B] dark:text-[#34D399]">
+                <span class="w-2 h-2 rounded-full bg-[#0E7C5B] dark:bg-[#34D399]"></span>
+                ${t('fresh_badge')}
               </div>
             </div>
 
             <!-- Welcome Heading -->
-            <div class="text-center mb-5">
-              <h2 class="text-[22px] font-extrabold text-[#1A2421]">مرحباً بيك في بحرنا</h2>
-              <p class="text-[13px] text-[#7A8682] mt-0.5">سجّل واطلب الطازج من سواحل الجزائر</p>
+            <div class="text-center mb-4">
+              <h2 class="text-[21px] font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${t('welcome_title')}</h2>
+              <p class="text-[12px] text-[#7A8682] dark:text-[#9BB0A8] mt-0.5">${t('welcome_sub')}</p>
             </div>
 
-            <!-- Registration Form -->
-            <form id="signup-form" onsubmit="handleSignUp(event)" class="space-y-3.5">
-              <!-- Full Name -->
+            <!-- Form with Live Phone Account Verification -->
+            <form id="signup-form" onsubmit="handleAccountSubmit(event)" class="space-y-3">
               <div>
-                <label class="block text-xs font-bold text-[#1A2421] mb-1.5 pr-1">الاسم الكامل</label>
+                <label class="block text-xs font-bold text-[#1A2421] dark:text-[#ECFDF5] mb-1 px-1">${t('full_name')}</label>
                 <input
                   type="text"
                   id="input-name"
-                  placeholder="اكتب اسمك الكامل"
+                  placeholder="${t('full_name_ph')}"
                   value="${appState.user.isLoggedIn ? appState.user.name : ''}"
-                  class="w-full h-12 px-4 rounded-2xl bg-white border border-[#ECEBE6] text-sm text-[#1A2421] placeholder-[#A0ABA7] focus:outline-none focus:border-[#0E6251] focus:ring-2 focus:ring-[#0E6251]/15 transition-all"
+                  class="w-full h-11 px-4 rounded-2xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] text-sm text-[#1A2421] dark:text-[#ECFDF5] placeholder-[#A0ABA7] focus:outline-none focus:border-[#0E7C5B] transition-all"
                 />
               </div>
 
-              <!-- Phone Number with +213 -->
               <div>
-                <label class="block text-xs font-bold text-[#1A2421] mb-1.5 pr-1">رقم الهاتف</label>
-                <div class="flex items-center h-12 rounded-2xl bg-white border border-[#ECEBE6] focus-within:border-[#0E6251] focus-within:ring-2 focus-within:ring-[#0E6251]/15 overflow-hidden transition-all" dir="ltr">
-                  <div class="h-full px-3.5 bg-[#F4F5F2] border-r border-[#ECEBE6] flex items-center gap-1.5 text-sm font-bold text-[#1A2421] select-none">
+                <label class="block text-xs font-bold text-[#1A2421] dark:text-[#ECFDF5] mb-1 px-1">${t('phone_number')}</label>
+                <div class="flex items-center h-11 rounded-2xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] focus-within:border-[#0E7C5B] overflow-hidden transition-all" dir="ltr">
+                  <div class="h-full px-3 bg-[#F4F5F2] dark:bg-[#1C332B] border-r border-[#ECEBE6] dark:border-[#243B32] flex items-center gap-1.5 text-xs font-bold text-[#1A2421] dark:text-[#ECFDF5] select-none">
                     <span>🇩🇿</span>
                     <span>+213</span>
                   </div>
                   <input
                     type="tel"
                     id="input-phone"
-                    placeholder="5XX XX XX XX"
-                    class="flex-1 h-full px-3.5 text-sm text-[#1A2421] placeholder-[#A0ABA7] focus:outline-none bg-transparent tracking-wider"
+                    oninput="checkAccountByPhone(this.value)"
+                    placeholder="554 12 89 30"
+                    class="flex-1 h-full px-3.5 text-sm text-[#1A2421] dark:text-[#ECFDF5] placeholder-[#A0ABA7] focus:outline-none bg-transparent tracking-wider"
                   />
                 </div>
+                <div id="account-check-status" class="hidden mt-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5"></div>
               </div>
 
-              <!-- Wilaya Selector -->
               <div>
-                <label class="block text-xs font-bold text-[#1A2421] mb-1.5 pr-1">الولاية</label>
+                <label class="block text-xs font-bold text-[#1A2421] dark:text-[#ECFDF5] mb-1 px-1">${t('wilaya_label')}</label>
                 <div class="relative">
                   <select
                     id="input-wilaya"
-                    class="w-full h-12 px-4 rounded-2xl bg-white border border-[#ECEBE6] text-sm text-[#1A2421] appearance-none focus:outline-none focus:border-[#0E6251] focus:ring-2 focus:ring-[#0E6251]/15 transition-all"
+                    class="w-full h-11 px-4 rounded-2xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] text-xs font-semibold text-[#1A2421] dark:text-[#ECFDF5] appearance-none focus:outline-none focus:border-[#0E7C5B] transition-all"
                   >
-                    <option value="" disabled selected>اختر ولايتك</option>
-                    ${WILAYAS.map(w => `<option value="${w}">${w}</option>`).join('')}
+                    <option value="" disabled selected>${t('choose_wilaya')}</option>
+                    ${WILAYAS_69.map(w => `<option value="${w.code}">${appState.lang === 'en' ? `${w.code} - ${w.en}` : `${w.code} - ${w.ar}`}</option>`).join('')}
                   </select>
-                  <i data-lucide="chevron-down" class="w-4 h-4 text-[#7A8682] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-[#7A8682] absolute end-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                 </div>
               </div>
 
-              <!-- Primary Submit Button -->
               <button
                 type="submit"
-                class="w-full h-12 mt-2 rounded-2xl bg-[#0E6251] hover:bg-[#136F5E] active:scale-[0.99] text-white font-bold text-[15px] shadow-md shadow-[#0E6251]/20 transition-all flex items-center justify-center gap-2"
+                id="account-submit-btn"
+                class="w-full h-12 mt-1.5 rounded-2xl bg-[#0E7C5B] hover:bg-[#12926C] active:scale-[0.99] text-white font-bold text-[14px] shadow-md shadow-[#0E7C5B]/20 transition-all flex items-center justify-center gap-2"
               >
-                <span>إنشاء حساب</span>
+                <span>${t('create_account')}</span>
               </button>
             </form>
           </div>
 
-          <!-- Footer Legal & Quick Login -->
-          <div class="text-center mt-5 pt-2">
-            <p class="text-[11px] text-[#7A8682] leading-relaxed">
-              نرسلولك رمز تأكيد على رقم هاتفك.<br/>
-              بالتسجيل، توافق على <span class="underline">شروط الاستخدام والخصوصية</span>.
-            </p>
+          <div class="text-center mt-4 pt-2">
+            <p class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8] leading-relaxed whitespace-pre-line">${t('otp_note')}</p>
             <button
               type="button"
               onclick="quickLogin()"
-              class="mt-3 text-xs font-bold text-[#0E6251] hover:underline"
+              class="mt-2.5 text-xs font-bold text-[#0E7C5B] dark:text-[#34D399] hover:underline"
             >
-              عندك حساب؟ تسجيل الدخول
+              ${t('have_account')}
             </button>
           </div>
         </div>
       `;
     }
 
-    function handleSignUp(e) {
+    function checkAccountByPhone(rawPhone) {
+      const statusBox = document.getElementById('account-check-status');
+      const submitBtn = document.getElementById('account-submit-btn');
+      const nameInput = document.getElementById('input-name');
+      const wilayaSelect = document.getElementById('input-wilaya');
+      if (!statusBox || !submitBtn) return;
+
+      const clean = normalizePhone(rawPhone);
+      if (clean.length < 6) {
+        statusBox.classList.add('hidden');
+        submitBtn.querySelector('span').textContent = t('create_account');
+        return;
+      }
+
+      const found = appState.accounts.find(acc => normalizePhone(acc.phone) === clean);
+      statusBox.classList.remove('hidden');
+
+      if (found) {
+        statusBox.className = 'mt-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5 bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399]';
+        statusBox.innerHTML = `<i data-lucide="user-check" class="w-3.5 h-3.5 shrink-0"></i><span>${t('account_found')} ${found.name}</span>`;
+        if (nameInput && !nameInput.value.trim()) nameInput.value = found.name;
+        if (wilayaSelect && found.wilayaCode) wilayaSelect.value = found.wilayaCode;
+        submitBtn.querySelector('span').textContent = t('login_btn');
+      } else {
+        statusBox.className = 'mt-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1.5 bg-[#EFECE6] dark:bg-[#1A2C26] text-[#7A8682] dark:text-[#9BB0A8]';
+        statusBox.innerHTML = `<i data-lucide="user-plus" class="w-3.5 h-3.5 shrink-0"></i><span>${t('account_not_found')}</span>`;
+        submitBtn.querySelector('span').textContent = t('create_account');
+      }
+      lucide.createIcons();
+    }
+
+    function handleAccountSubmit(e) {
       e.preventDefault();
       const nameVal = document.getElementById('input-name').value.trim();
-      const phoneVal = document.getElementById('input-phone').value.trim();
+      const phoneRaw = document.getElementById('input-phone').value.trim();
       const wilayaVal = document.getElementById('input-wilaya').value;
+      const cleanPhone = normalizePhone(phoneRaw);
 
-      appState.user.name = nameVal || 'أمير بن علي';
-      appState.user.phone = phoneVal || '554 12 89 30';
-      appState.user.wilaya = wilayaVal || 'الجزائر الوسطى، الجزائر';
-      appState.user.isLoggedIn = true;
+      const existing = cleanPhone
+        ? appState.accounts.find(a => normalizePhone(a.phone) === cleanPhone)
+        : null;
 
-      showToast(`مرحباً بيك ${appState.user.name}!`);
+      if (existing) {
+        const updatedName = nameVal || existing.name;
+        const updatedWilaya = wilayaVal || existing.wilayaCode;
+        existing.name = updatedName;
+        existing.wilayaCode = updatedWilaya;
+        appState.user = {
+          name: updatedName,
+          phone: existing.phone,
+          displayPhone: phoneRaw || existing.displayPhone,
+          wilayaCode: updatedWilaya,
+          isLoggedIn: true
+        };
+        saveState();
+        showToast(`${t('login_success')} • ${updatedName}`);
+        navigateTo('store');
+        return;
+      }
+
+      const finalName = nameVal || (appState.lang === 'ar' ? 'أمير بن علي' : 'Amir Benali');
+      const finalPhone = cleanPhone || '554128930';
+      const finalDisplayPhone = phoneRaw || '554 12 89 30';
+      const finalWilaya = wilayaVal || '16';
+
+      appState.accounts.push({
+        name: finalName,
+        phone: finalPhone,
+        displayPhone: finalDisplayPhone,
+        wilayaCode: finalWilaya
+      });
+
+      appState.user = {
+        name: finalName,
+        phone: finalPhone,
+        displayPhone: finalDisplayPhone,
+        wilayaCode: finalWilaya,
+        isLoggedIn: true
+      };
+
+      saveState();
+      showToast(`${t('signup_success')} • ${finalName}`);
       navigateTo('store');
     }
 
     function quickLogin() {
-      appState.user.isLoggedIn = true;
-      showToast('تم تسجيل الدخول بنجاح');
+      const firstAcc = appState.accounts[0] || {
+        name: 'أمير بن علي',
+        phone: '554128930',
+        displayPhone: '554 12 89 30',
+        wilayaCode: '16'
+      };
+      appState.user = {
+        ...firstAcc,
+        isLoggedIn: true
+      };
+      saveState();
+      showToast(t('login_success'));
       navigateTo('store');
     }
 
@@ -579,42 +1009,58 @@
     // 4. SCREEN 2: MAIN STORE (المتجر)
     // ==========================================
     function renderStore() {
-      const categories = ['الكل', 'أسماك', 'قشريات', 'رخويات'];
+      const categories = [
+        { key: 'all', label: t('cat_all') },
+        { key: 'fish', label: t('cat_fish') },
+        { key: 'crustaceans', label: t('cat_crustaceans') },
+        { key: 'molluscs', label: t('cat_molluscs') }
+      ];
       const cartCount = getCartCount();
 
       const filteredProducts = PRODUCTS.filter(p => {
-        const matchesCat = appState.storeCategory === 'الكل' || p.category === appState.storeCategory;
+        const matchesCat = appState.storeCategory === 'all' || p.categoryKey === appState.storeCategory;
         const q = appState.storeSearch.trim().toLowerCase();
-        const matchesSearch = !q || p.name.toLowerCase().includes(q) || p.origin.toLowerCase().includes(q);
+        const nameStr = loc(p.name).toLowerCase();
+        const originStr = loc(p.origin).toLowerCase();
+        const matchesSearch = !q || nameStr.includes(q) || originStr.includes(q);
         return matchesCat && matchesSearch;
       });
 
       return `
-        <div class="px-4 pt-2 pb-6 space-y-4 animate-fade-in">
-          <!-- Top Bar: Brand & Location on Right, Cart Bag on Left -->
-          <div class="flex items-center justify-between">
+        <div class="px-4 pt-1 pb-6 space-y-3.5 animate-fade-in">
+          <!-- Top Bar -->
+          <div class="flex items-center justify-between gap-2">
             <div>
-              <h1 class="text-[24px] font-extrabold text-[#0E6251] leading-none">بحرنا</h1>
-              <button onclick="openWilayaPicker()" class="mt-1.5 flex items-center gap-1 text-right group">
-                <span class="text-[11px] text-[#7A8682]">التوصيل إلى:</span>
-                <span class="text-xs font-bold text-[#1A2421] group-hover:text-[#0E6251] transition-colors">${appState.user.wilaya}</span>
-                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-[#0E6251]"></i>
+              <h1 class="text-[24px] font-extrabold text-[#0E7C5B] dark:text-[#34D399] leading-none">${t('brand')}</h1>
+              <button onclick="openWilayaPicker()" class="mt-1.5 flex items-center gap-1 text-start group">
+                <span class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8]">${t('deliver_to')}</span>
+                <span class="text-xs font-bold text-[#1A2421] dark:text-[#ECFDF5] group-hover:text-[#0E7C5B] transition-colors">${getWilayaDisplay(appState.user.wilayaCode)}</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-[#0E7C5B] dark:text-[#34D399]"></i>
               </button>
             </div>
 
-            <!-- Cart Bag Button -->
-            <button
-              onclick="openCartModal()"
-              class="relative w-11 h-11 rounded-2xl bg-white border border-[#ECEBE6] shadow-card flex items-center justify-center text-[#1A2421] hover:border-[#0E6251] transition-all active:scale-95"
-              aria-label="سلة المشتريات"
-            >
-              <i data-lucide="shopping-bag" class="w-5 h-5 text-[#1A2421]"></i>
-              ${cartCount > 0 ? `
-                <span class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-[#0E6251] text-white text-[11px] font-bold flex items-center justify-center shadow-sm">
-                  ${cartCount}
-                </span>
-              ` : ''}
-            </button>
+            <div class="flex items-center gap-2">
+              <button
+                onclick="toggleDarkMode()"
+                class="w-10 h-10 rounded-2xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] flex items-center justify-center text-[#1A2421] dark:text-[#ECFDF5]"
+                aria-label="${t('dark_mode_label')}"
+              >
+                <i data-lucide="${appState.darkMode ? 'sun' : 'moon'}" class="w-4 h-4 text-[#0E7C5B] dark:text-[#34D399]"></i>
+              </button>
+
+              <button
+                onclick="openCartModal()"
+                class="relative w-11 h-11 rounded-2xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] shadow-card flex items-center justify-center text-[#1A2421] dark:text-[#ECFDF5] hover:border-[#0E7C5B] transition-all active:scale-95"
+                aria-label="${t('cart_title')}"
+              >
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                ${cartCount > 0 ? `
+                  <span class="absolute -top-1.5 -end-1.5 min-w-[20px] h-5 px-1 rounded-full bg-[#0E7C5B] text-white text-[11px] font-bold flex items-center justify-center shadow-sm">
+                    ${cartCount}
+                  </span>
+                ` : ''}
+              </button>
+            </div>
           </div>
 
           <!-- Search Bar -->
@@ -623,111 +1069,105 @@
               type="text"
               value="${appState.storeSearch}"
               oninput="handleStoreSearch(this.value)"
-              placeholder="واش حاب تطلب اليوم؟"
-              class="w-full h-11 pr-4 pl-11 rounded-2xl bg-white border border-[#ECEBE6] text-xs font-medium text-[#1A2421] placeholder-[#7A8682] focus:outline-none focus:border-[#0E6251] shadow-card transition-all"
+              placeholder="${t('search_store_ph')}"
+              class="w-full h-11 px-4 rounded-2xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] text-xs font-medium text-[#1A2421] dark:text-[#ECFDF5] placeholder-[#7A8682] focus:outline-none focus:border-[#0E7C5B] shadow-card transition-all"
             />
-            <i data-lucide="search" class="w-4 h-4 text-[#7A8682] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <i data-lucide="search" class="w-4 h-4 text-[#7A8682] absolute end-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           </div>
 
           <!-- Category Pills -->
           <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
             ${categories.map(cat => {
-              const active = appState.storeCategory === cat;
+              const active = appState.storeCategory === cat.key;
               return `
                 <button
-                  onclick="selectStoreCategory('${cat}')"
+                  onclick="selectStoreCategory('${cat.key}')"
                   class="shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-all ${
                     active
-                      ? 'bg-[#0E6251] text-white shadow-sm'
-                      : 'bg-[#EFECE6]/80 text-[#7A8682] hover:bg-[#E6F4F1] hover:text-[#0E6251]'
+                      ? 'bg-[#0E7C5B] text-white shadow-sm'
+                      : 'bg-[#EFECE6]/85 dark:bg-[#162822] text-[#7A8682] dark:text-[#9BB0A8] hover:text-[#0E7C5B]'
                   }"
                 >
-                  ${cat}
+                  ${cat.label}
                 </button>
               `;
             }).join('')}
           </div>
 
-          <!-- Promotional Hero Banner -->
-          <div class="rounded-[22px] bg-gradient-to-l from-[#0A473A] via-[#0E6251] to-[#136F5E] p-4 text-white shadow-md flex items-center justify-between gap-3 relative overflow-hidden">
-            <!-- Subtle decorative circle -->
+          <!-- Hero Banner -->
+          <div class="rounded-[22px] bg-gradient-to-br from-[#0A4E3A] via-[#0E7C5B] to-[#12926C] p-4 text-white shadow-md flex items-center justify-between gap-3 relative overflow-hidden">
             <div class="absolute -left-8 -bottom-8 w-32 h-32 rounded-full bg-white/5 pointer-events-none"></div>
-
             <div class="flex-1 z-10">
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-bold text-[#E6F4F1] mb-1.5">
-                من بحرنا لدارك
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-bold text-[#E6F5F0] mb-1.5">
+                ${t('hero_tag')}
               </span>
-              <h2 class="text-[19px] font-extrabold leading-snug">
-                صيد اليوم،<br/>يوصلك طازج.
-              </h2>
-              <p class="text-[11px] text-[#D0EBE5] mt-1.5 font-medium">
-                توصيل مبرد • دفع عند الاستلام
-              </p>
+              <h2 class="text-[18px] font-extrabold leading-snug whitespace-pre-line">${t('hero_title')}</h2>
+              <p class="text-[11px] text-[#D0EBE5] mt-1.5 font-medium">${t('hero_sub')}</p>
             </div>
-
             <div class="w-28 h-24 rounded-2xl overflow-hidden shrink-0 border-2 border-white/15 shadow-lg z-10">
               <img
                 src="https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=400&q=80"
-                onerror="this.src='https://placehold.co/300x300/136F5E/FFFFFF?text=صيد+اليوم'"
-                alt="صيد اليوم طازج"
+                onerror="this.src='https://placehold.co/300x300/12926C/FFFFFF?text=Fresh'"
+                alt="${t('fresh_today')}"
                 class="w-full h-full object-cover"
               />
             </div>
           </div>
 
           <!-- Section Header -->
-          <div class="flex items-center justify-between pt-1">
-            <h3 class="text-[16px] font-extrabold text-[#1A2421]">الطازج اليوم</h3>
-            <button onclick="selectStoreCategory('الكل')" class="text-xs font-bold text-[#0E6251] hover:underline">
-              عرض الكل
+          <div class="flex items-center justify-between pt-0.5">
+            <h3 class="text-[16px] font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${t('fresh_today')}</h3>
+            <button onclick="selectStoreCategory('all')" class="text-xs font-bold text-[#0E7C5B] dark:text-[#34D399] hover:underline">
+              ${t('view_all')}
             </button>
           </div>
 
-          <!-- Product Grid (2 Columns) -->
+          <!-- Products Grid -->
           ${filteredProducts.length === 0 ? `
-            <div class="bg-white rounded-3xl p-8 text-center border border-[#ECEBE6]">
-              <p class="text-sm font-bold text-[#1A2421]">ما لقيناش نتائج مطابقة لبحثك</p>
-              <p class="text-xs text-[#7A8682] mt-1">جرب كلمة أخرى أو تصفح جميع الأصناف</p>
-              <button onclick="resetStoreFilters()" class="mt-3 px-4 py-2 rounded-xl bg-[#0E6251] text-white text-xs font-bold">إظهار الكل</button>
+            <div class="bg-white dark:bg-[#162822] rounded-3xl p-8 text-center border border-[#ECEBE6] dark:border-[#243B32]">
+              <p class="text-sm font-bold text-[#1A2421] dark:text-[#ECFDF5]">${t('no_results')}</p>
+              <p class="text-xs text-[#7A8682] dark:text-[#9BB0A8] mt-1">${t('try_another')}</p>
+              <button onclick="resetStoreFilters()" class="mt-3 px-4 py-2 rounded-xl bg-[#0E7C5B] text-white text-xs font-bold">${t('show_all')}</button>
             </div>
           ` : `
             <div class="grid grid-cols-2 gap-3">
               ${filteredProducts.map(product => {
                 const inCart = appState.cart.find(c => c.productId === product.id);
+                const badgeText = loc(product.badge);
                 return `
-                  <div class="bg-white rounded-[20px] p-2.5 border border-[#ECEBE6] shadow-card flex flex-col justify-between transition-transform hover:-translate-y-0.5">
-                    <div>
-                      <div class="relative h-28 rounded-[14px] overflow-hidden bg-[#F4F5F2] mb-2.5">
+                  <div class="bg-white dark:bg-[#162822] rounded-[20px] p-2.5 border border-[#ECEBE6] dark:border-[#243B32] shadow-card flex flex-col justify-between transition-transform hover:-translate-y-0.5">
+                    <div onclick="openProductOptionsModal('${product.id}')" class="cursor-pointer">
+                      <div class="relative h-28 rounded-[14px] overflow-hidden bg-[#F4F5F2] dark:bg-[#1D342C] mb-2.5">
                         <img
                           src="${product.image}"
                           onerror="this.src='${product.fallback}'"
-                          alt="${product.name}"
+                          alt="${loc(product.name)}"
                           class="w-full h-full object-cover"
                         />
-                        ${product.badge ? `
-                          <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-sm text-[9px] font-extrabold text-[#0E6251]">
-                            ${product.badge}
+                        ${badgeText ? `
+                          <span class="absolute top-2 start-2 px-2 py-0.5 rounded-full bg-white/95 dark:bg-[#13221D]/95 backdrop-blur-sm text-[9px] font-extrabold text-[#0E7C5B] dark:text-[#34D399]">
+                            ${badgeText}
                           </span>
                         ` : ''}
                       </div>
-                      <h4 class="text-sm font-extrabold text-[#1A2421] leading-tight">${product.name}</h4>
-                      <p class="text-[11px] text-[#7A8682] mt-0.5 truncate">${product.origin}</p>
+                      <h4 class="text-sm font-extrabold text-[#1A2421] dark:text-[#ECFDF5] leading-tight">${loc(product.name)}</h4>
+                      <p class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8] mt-0.5 truncate">${loc(product.origin)}</p>
                     </div>
 
                     <div class="flex items-end justify-between mt-3 pt-1">
                       <div>
-                        <span class="block text-[14px] font-extrabold text-[#0E6251] leading-none">${formatPrice(product.price)}</span>
-                        <span class="text-[10px] text-[#7A8682]">${product.unit}</span>
+                        <span class="block text-[13px] font-extrabold text-[#0E7C5B] dark:text-[#34D399] leading-none">${formatPrice(product.price)}</span>
+                        <span class="text-[10px] text-[#7A8682] dark:text-[#9BB0A8]">${t('per_kg')}</span>
                       </div>
 
                       <button
-                        onclick="addToCart('${product.id}')"
-                        class="w-8 h-8 rounded-xl bg-[#0E6251] hover:bg-[#136F5E] active:scale-90 text-white flex items-center justify-center shadow-sm transition-all relative"
-                        aria-label="أضف ${product.name}"
+                        onclick="openProductOptionsModal('${product.id}')"
+                        class="w-8 h-8 rounded-xl bg-[#0E7C5B] hover:bg-[#12926C] active:scale-90 text-white flex items-center justify-center shadow-sm transition-all relative"
+                        aria-label="${t('add_to_cart_btn')}"
                       >
                         <i data-lucide="plus" class="w-4 h-4"></i>
                         ${inCart ? `
-                          <span class="absolute -top-1.5 -left-1.5 w-4 h-4 rounded-full bg-[#1A2421] text-white text-[9px] font-bold flex items-center justify-center border border-white">
+                          <span class="absolute -top-1.5 -end-1.5 w-4 h-4 rounded-full bg-[#1A2421] dark:bg-[#34D399] dark:text-[#0F1B17] text-white text-[9px] font-bold flex items-center justify-center border border-white dark:border-[#162822]">
                             ${inCart.qty}
                           </span>
                         ` : ''}
@@ -739,50 +1179,163 @@
             </div>
           `}
 
-          <!-- Bottom Trust Tagline -->
-          <p class="text-center text-[11px] text-[#7A8682] pt-2">
-            طازج كل يوم، من صيادين محليين 🌊
-          </p>
+          <p class="text-center text-[11px] text-[#7A8682] dark:text-[#9BB0A8] pt-2">${t('bottom_trust')}</p>
         </div>
       `;
     }
 
     function handleStoreSearch(val) {
       appState.storeSearch = val;
-      renderApp(true); // preserve input focus
+      saveState();
+      renderApp(true);
     }
 
     function selectStoreCategory(cat) {
       appState.storeCategory = cat;
+      saveState();
       renderApp();
     }
 
     function resetStoreFilters() {
       appState.storeSearch = '';
-      appState.storeCategory = 'الكل';
+      appState.storeCategory = 'all';
+      saveState();
       renderApp();
     }
 
-    function addToCart(productId, qty = 1) {
+    function openProductOptionsModal(productId) {
       const product = PRODUCTS.find(p => p.id === productId);
       if (!product) return;
       const existing = appState.cart.find(item => item.productId === productId);
-      if (existing) {
-        existing.qty += qty;
-      } else {
-        appState.cart.push({ productId, qty });
+      const selectedQty = existing ? existing.qty : 1;
+      const selectedPrep = existing ? (existing.prep || 'gutted') : 'gutted';
+
+      const preps = [
+        { id: 'gutted', label: t('clean_gutted') },
+        { id: 'raw', label: t('clean_raw') },
+        { id: 'fillet', label: t('clean_fillet') }
+      ];
+
+      openModal(`
+        <div class="p-5 space-y-4">
+          <div class="w-10 h-1 bg-[#ECEBE6] dark:bg-[#243B32] rounded-full mx-auto"></div>
+          <div class="flex items-center gap-3.5">
+            <img src="${product.image}" onerror="this.src='${product.fallback}'" class="w-16 h-16 rounded-2xl object-cover border border-[#ECEBE6] dark:border-[#243B32]" />
+            <div class="flex-1">
+              <h3 class="text-base font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${loc(product.name)}</h3>
+              <p class="text-xs text-[#7A8682] dark:text-[#9BB0A8]">${loc(product.origin)}</p>
+              <p class="text-sm font-extrabold text-[#0E7C5B] dark:text-[#34D399] mt-0.5">${formatPrice(product.price)} / ${t('kg_short')}</p>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-[#1A2421] dark:text-[#ECFDF5] mb-2">${t('weight_label')}</label>
+            <div class="grid grid-cols-4 gap-2">
+              ${[0.5, 1, 2, 3].map(w => `
+                <button
+                  type="button"
+                  onclick="selectModalWeight(this, ${w}, ${product.price})"
+                  data-weight="${w}"
+                  class="modal-weight-btn py-2 rounded-xl border text-xs font-extrabold transition-all ${
+                    selectedQty === w
+                      ? 'bg-[#0E7C5B] text-white border-[#0E7C5B]'
+                      : 'bg-white dark:bg-[#162822] text-[#1A2421] dark:text-[#ECFDF5] border-[#ECEBE6] dark:border-[#243B32]'
+                  }"
+                >
+                  ${w} ${t('kg_short')}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-[#1A2421] dark:text-[#ECFDF5] mb-2">${t('cleaning_label')}</label>
+            <div class="space-y-2">
+              ${preps.map(pr => `
+                <button
+                  type="button"
+                  onclick="selectModalPrep(this, '${pr.id}')"
+                  data-prep="${pr.id}"
+                  class="modal-prep-btn w-full p-3 rounded-2xl border text-start text-xs font-bold flex items-center justify-between transition-all ${
+                    selectedPrep === pr.id
+                      ? 'bg-[#E6F5F0] dark:bg-[#162E26] border-[#0E7C5B] text-[#0E7C5B] dark:text-[#34D399]'
+                      : 'bg-white dark:bg-[#162822] border-[#ECEBE6] dark:border-[#243B32] text-[#1A2421] dark:text-[#ECFDF5]'
+                  }"
+                >
+                  <span>${pr.label}</span>
+                  ${selectedPrep === pr.id ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="confirmAddProductWithOptions('${product.id}', ${product.price})"
+            id="modal-add-confirm-btn"
+            data-qty="${selectedQty}"
+            data-prep="${selectedPrep}"
+            class="w-full h-12 rounded-2xl bg-[#0E7C5B] hover:bg-[#12926C] text-white font-bold text-sm shadow-md shadow-[#0E7C5B]/20 transition-all"
+          >
+            ${t('add_to_cart_btn')} • ${formatPrice(Math.round(product.price * selectedQty))}
+          </button>
+        </div>
+      `);
+    }
+
+    function selectModalWeight(btn, weight, unitPrice) {
+      document.querySelectorAll('.modal-weight-btn').forEach(b => {
+        b.className = 'modal-weight-btn py-2 rounded-xl border text-xs font-extrabold transition-all bg-white dark:bg-[#162822] text-[#1A2421] dark:text-[#ECFDF5] border-[#ECEBE6] dark:border-[#243B32]';
+      });
+      btn.className = 'modal-weight-btn py-2 rounded-xl border text-xs font-extrabold transition-all bg-[#0E7C5B] text-white border-[#0E7C5B]';
+      const confirmBtn = document.getElementById('modal-add-confirm-btn');
+      if (confirmBtn) {
+        confirmBtn.dataset.qty = weight;
+        confirmBtn.textContent = `${t('add_to_cart_btn')} • ${formatPrice(Math.round(unitPrice * weight))}`;
       }
-      showToast(`تمت إضافة ${product.name} (${qty} كغ) للسلة`);
+    }
+
+    function selectModalPrep(btn, prepId) {
+      document.querySelectorAll('.modal-prep-btn').forEach(b => {
+        b.className = 'modal-prep-btn w-full p-3 rounded-2xl border text-start text-xs font-bold flex items-center justify-between transition-all bg-white dark:bg-[#162822] border-[#ECEBE6] dark:border-[#243B32] text-[#1A2421] dark:text-[#ECFDF5]';
+        b.innerHTML = `<span>${b.querySelector('span').textContent}</span>`;
+      });
+      btn.className = 'modal-prep-btn w-full p-3 rounded-2xl border text-start text-xs font-bold flex items-center justify-between transition-all bg-[#E6F5F0] dark:bg-[#162E26] border-[#0E7C5B] text-[#0E7C5B] dark:text-[#34D399]';
+      btn.innerHTML = `<span>${btn.querySelector('span').textContent}</span><i data-lucide="check" class="w-4 h-4"></i>`;
+      const confirmBtn = document.getElementById('modal-add-confirm-btn');
+      if (confirmBtn) confirmBtn.dataset.prep = prepId;
+      lucide.createIcons();
+    }
+
+    function confirmAddProductWithOptions(productId, unitPrice) {
+      const confirmBtn = document.getElementById('modal-add-confirm-btn');
+      const qty = parseFloat(confirmBtn ? confirmBtn.dataset.qty : 1) || 1;
+      const prep = confirmBtn ? confirmBtn.dataset.prep : 'gutted';
+      const product = PRODUCTS.find(p => p.id === productId);
+
+      const idx = appState.cart.findIndex(item => item.productId === productId);
+      if (idx > -1) {
+        appState.cart[idx].qty = qty;
+        appState.cart[idx].prep = prep;
+      } else {
+        appState.cart.push({ productId, qty, prep });
+      }
+      saveState();
+      closeModal();
+      showToast(`${loc(product.name)} (${qty} ${t('kg_short')}) • ${formatPrice(Math.round(unitPrice * qty))}`);
       renderApp();
     }
 
     function updateCartQty(productId, delta) {
       const idx = appState.cart.findIndex(item => item.productId === productId);
       if (idx === -1) return;
-      appState.cart[idx].qty += delta;
-      if (appState.cart[idx].qty <= 0) {
+      const nextVal = Math.round((appState.cart[idx].qty + delta) * 10) / 10;
+      if (nextVal <= 0) {
         appState.cart.splice(idx, 1);
+      } else {
+        appState.cart[idx].qty = nextVal;
       }
+      saveState();
       openCartModal();
       renderApp();
     }
@@ -790,125 +1343,173 @@
     function openWilayaPicker() {
       openModal(`
         <div class="p-5">
-          <div class="w-10 h-1 bg-[#ECEBE6] rounded-full mx-auto mb-4"></div>
-          <h3 class="text-base font-extrabold text-[#1A2421] mb-1">اختر ولاية التوصيل</h3>
-          <p class="text-xs text-[#7A8682] mb-4">نوصلولك صيد اليوم مبرد لباب دارك</p>
-          <div class="space-y-2 max-h-72 overflow-y-auto custom-scroll">
-            ${WILAYAS.map(w => `
-              <button
-                onclick="selectWilaya('${w}')"
-                class="w-full p-3.5 rounded-2xl border text-right flex items-center justify-between transition-all ${
-                  appState.user.wilaya === w
-                    ? 'bg-[#E6F4F1] border-[#0E6251] text-[#0E6251] font-bold'
-                    : 'bg-white border-[#ECEBE6] text-[#1A2421] hover:border-[#0E6251]/40'
-                }"
-              >
-                <span class="text-xs">${w}</span>
-                ${appState.user.wilaya === w ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-[#0E6251]"></i>' : ''}
-              </button>
-            `).join('')}
+          <div class="w-10 h-1 bg-[#ECEBE6] dark:bg-[#243B32] rounded-full mx-auto mb-3"></div>
+          <h3 class="text-base font-extrabold text-[#1A2421] dark:text-[#ECFDF5] mb-0.5">${t('choose_delivery_wilaya')}</h3>
+          <p class="text-xs text-[#7A8682] dark:text-[#9BB0A8] mb-3">${t('cold_delivery_sub')}</p>
+          <div class="space-y-1.5 max-h-72 overflow-y-auto custom-scroll pe-1">
+            ${WILAYAS_69.map(w => {
+              const selected = appState.user.wilayaCode === w.code;
+              const label = appState.lang === 'en' ? `${w.code} - ${w.en}` : `${w.code} - ${w.ar}`;
+              return `
+                <button
+                  onclick="selectWilaya('${w.code}')"
+                  class="w-full p-3 rounded-2xl border text-start flex items-center justify-between transition-all ${
+                    selected
+                      ? 'bg-[#E6F5F0] dark:bg-[#162E26] border-[#0E7C5B] text-[#0E7C5B] dark:text-[#34D399] font-extrabold'
+                      : 'bg-white dark:bg-[#162822] border-[#ECEBE6] dark:border-[#243B32] text-[#1A2421] dark:text-[#ECFDF5] hover:border-[#0E7C5B]/50'
+                  }"
+                >
+                  <span class="text-xs">${label}</span>
+                  <span class="text-[11px] font-bold text-[#0E7C5B] dark:text-[#34D399]">${formatPrice(w.fee)}</span>
+                </button>
+              `;
+            }).join('')}
           </div>
         </div>
       `);
     }
 
-    function selectWilaya(wilaya) {
-      appState.user.wilaya = wilaya;
+    function selectWilaya(code) {
+      appState.user.wilayaCode = code;
+      const acc = appState.accounts.find(a => normalizePhone(a.phone) === normalizePhone(appState.user.phone));
+      if (acc) acc.wilayaCode = code;
+      saveState();
       closeModal();
-      showToast(`تم تغيير عنوان التوصيل إلى ${wilaya}`);
+      showToast(`${t('deliver_to')} ${getWilayaDisplay(code)}`);
       renderApp();
     }
 
+    function applyPromoCode() {
+      const input = document.getElementById('promo-code-input');
+      if (!input) return;
+      const code = input.value.trim().toUpperCase();
+      if (code === 'BAHR10') {
+        appState.promoCode = 'BAHR10';
+        appState.promoDiscountRate = 0.1;
+        saveState();
+        showToast(t('promo_applied'));
+        openCartModal();
+      } else {
+        showToast(t('promo_invalid'));
+      }
+    }
+
     function openCartModal() {
-      const deliveryFee = appState.cart.length > 0 ? 300 : 0;
+      const wilayaObj = getWilayaByCode(appState.user.wilayaCode);
+      const deliveryFee = appState.cart.length > 0 ? wilayaObj.fee : 0;
       const subtotal = appState.cart.reduce((sum, item) => {
         const prod = PRODUCTS.find(p => p.id === item.productId);
-        return sum + (prod ? prod.price * item.qty : 0);
+        return sum + (prod ? Math.round(prod.price * item.qty) : 0);
       }, 0);
-      const total = subtotal + deliveryFee;
+      const discountAmount = appState.cart.length > 0 ? Math.round(subtotal * appState.promoDiscountRate) : 0;
+      const total = Math.max(0, subtotal - discountAmount + deliveryFee);
 
       openModal(`
-        <div class="p-5 flex flex-col max-h-[82vh]">
-          <div class="w-10 h-1 bg-[#ECEBE6] rounded-full mx-auto mb-3 shrink-0"></div>
-          <div class="flex items-center justify-between mb-4 shrink-0">
+        <div class="p-5 flex flex-col max-h-[85vh]">
+          <div class="w-10 h-1 bg-[#ECEBE6] dark:bg-[#243B32] rounded-full mx-auto mb-3 shrink-0"></div>
+          <div class="flex items-center justify-between mb-3 shrink-0">
             <div>
-              <h3 class="text-lg font-extrabold text-[#1A2421]">سلة المشتريات</h3>
-              <p class="text-[11px] text-[#7A8682]">التوصيل إلى: ${appState.user.wilaya}</p>
+              <h3 class="text-lg font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${t('cart_title')}</h3>
+              <p class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8]">${t('deliver_to')} ${getWilayaDisplay(appState.user.wilayaCode)}</p>
             </div>
-            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white border border-[#ECEBE6] flex items-center justify-center text-[#7A8682]">
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] flex items-center justify-center text-[#7A8682]">
               <i data-lucide="x" class="w-4 h-4"></i>
             </button>
           </div>
 
           ${appState.cart.length === 0 ? `
             <div class="py-10 text-center">
-              <div class="w-14 h-14 rounded-full bg-[#E6F4F1] text-[#0E6251] flex items-center justify-center mx-auto mb-3">
+              <div class="w-14 h-14 rounded-full bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] flex items-center justify-center mx-auto mb-3">
                 <i data-lucide="shopping-bag" class="w-6 h-6"></i>
               </div>
-              <p class="text-sm font-bold text-[#1A2421]">سلتك فارغة حالياً</p>
-              <p class="text-xs text-[#7A8682] mt-1">اختر من أجود الأسماك وفواكه البحر الطازجة</p>
-              <button onclick="closeModal()" class="mt-4 px-5 py-2.5 rounded-2xl bg-[#0E6251] text-white text-xs font-bold">
-                تصفح المتجر
-              </button>
+              <p class="text-sm font-bold text-[#1A2421] dark:text-[#ECFDF5]">${t('cart_empty')}</p>
+              <p class="text-xs text-[#7A8682] dark:text-[#9BB0A8] mt-1">${t('cart_empty_sub')}</p>
+              <button onclick="closeModal()" class="mt-4 px-5 py-2.5 rounded-2xl bg-[#0E7C5B] text-white text-xs font-bold">${t('browse_store')}</button>
             </div>
           ` : `
-            <div class="space-y-2.5 overflow-y-auto custom-scroll flex-1 pl-1">
+            <div class="space-y-2.5 overflow-y-auto custom-scroll flex-1 pe-1">
               ${appState.cart.map(item => {
                 const prod = PRODUCTS.find(p => p.id === item.productId);
                 if (!prod) return '';
+                const lineTotal = Math.round(prod.price * item.qty);
+                const prepLabel = item.prep === 'raw' ? t('clean_raw') : item.prep === 'fillet' ? t('clean_fillet') : t('clean_gutted');
                 return `
-                  <div class="bg-white p-3 rounded-2xl border border-[#ECEBE6] flex items-center justify-between gap-3">
+                  <div class="bg-white dark:bg-[#162822] p-3 rounded-2xl border border-[#ECEBE6] dark:border-[#243B32] flex items-center justify-between gap-3">
                     <img src="${prod.image}" onerror="this.src='${prod.fallback}'" class="w-14 h-14 rounded-xl object-cover shrink-0" />
                     <div class="flex-1 min-w-0">
-                      <h4 class="text-xs font-extrabold text-[#1A2421] truncate">${prod.name}</h4>
-                      <p class="text-[11px] text-[#7A8682]">${formatPrice(prod.price)} / كغ</p>
-                      <p class="text-xs font-bold text-[#0E6251] mt-0.5">${formatPrice(prod.price * item.qty)}</p>
+                      <h4 class="text-xs font-extrabold text-[#1A2421] dark:text-[#ECFDF5] truncate">${loc(prod.name)}</h4>
+                      <p class="text-[10px] text-[#7A8682] dark:text-[#9BB0A8] truncate">${prepLabel}</p>
+                      <p class="text-xs font-bold text-[#0E7C5B] dark:text-[#34D399] mt-0.5">${formatPrice(lineTotal)}</p>
                     </div>
-                    <div class="flex items-center gap-2 bg-[#FAF9F6] p-1 rounded-xl border border-[#ECEBE6]">
-                      <button onclick="updateCartQty('${prod.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-[#1A2421] font-bold flex items-center justify-center shadow-xs">-</button>
-                      <span class="text-xs font-extrabold w-8 text-center">${item.qty} كغ</span>
-                      <button onclick="updateCartQty('${prod.id}', 1)" class="w-7 h-7 rounded-lg bg-[#0E6251] text-white font-bold flex items-center justify-center shadow-xs">+</button>
+                    <div class="flex items-center gap-1.5 bg-[#FAF9F6] dark:bg-[#0F1B17] p-1 rounded-xl border border-[#ECEBE6] dark:border-[#243B32]">
+                      <button onclick="updateCartQty('${prod.id}', -0.5)" class="w-7 h-7 rounded-lg bg-white dark:bg-[#162822] text-[#1A2421] dark:text-[#ECFDF5] font-bold flex items-center justify-center shadow-xs">-</button>
+                      <span class="text-[11px] font-extrabold min-w-[42px] text-center">${item.qty} ${t('kg_short')}</span>
+                      <button onclick="updateCartQty('${prod.id}', 0.5)" class="w-7 h-7 rounded-lg bg-[#0E7C5B] text-white font-bold flex items-center justify-center shadow-xs">+</button>
                     </div>
                   </div>
                 `;
               }).join('')}
             </div>
 
-            <!-- Payment Method Badge -->
-            <div class="mt-4 p-3 rounded-2xl bg-[#E6F4F1]/70 border border-[#0E6251]/15 flex items-center justify-between shrink-0">
+            <!-- Promo Code Input -->
+            <div class="mt-3 flex items-center gap-2 shrink-0">
+              <input
+                type="text"
+                id="promo-code-input"
+                value="${appState.promoCode}"
+                placeholder="${t('promo_ph')}"
+                class="flex-1 h-10 px-3.5 rounded-xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] text-xs font-bold uppercase focus:outline-none focus:border-[#0E7C5B]"
+              />
+              <button
+                type="button"
+                onclick="applyPromoCode()"
+                class="h-10 px-4 rounded-xl bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] text-xs font-extrabold hover:bg-[#0E7C5B] hover:text-white transition-colors"
+              >
+                ${t('apply_btn')}
+              </button>
+            </div>
+
+            <!-- COD Badge -->
+            <div class="mt-2.5 p-3 rounded-2xl bg-[#E6F5F0]/75 dark:bg-[#162E26] border border-[#0E7C5B]/15 flex items-center justify-between shrink-0">
               <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-xl bg-[#0E6251] text-white flex items-center justify-center">
+                <div class="w-8 h-8 rounded-xl bg-[#0E7C5B] text-white flex items-center justify-center">
                   <i data-lucide="banknote" class="w-4 h-4"></i>
                 </div>
                 <div>
-                  <p class="text-xs font-bold text-[#1A2421]">الدفع عند الاستلام</p>
-                  <p class="text-[10px] text-[#7A8682]">توصيل مبرد ومضمون 100%</p>
+                  <p class="text-xs font-bold text-[#1A2421] dark:text-[#ECFDF5]">${t('cod_title')}</p>
+                  <p class="text-[10px] text-[#7A8682] dark:text-[#9BB0A8]">${t('cod_sub')}</p>
                 </div>
               </div>
-              <span class="text-[11px] font-bold text-[#0E6251]">نقداً</span>
+              <span class="text-[11px] font-bold text-[#0E7C5B] dark:text-[#34D399]">${t('cash_label')}</span>
             </div>
 
             <!-- Totals -->
-            <div class="mt-3 pt-3 border-t border-[#ECEBE6] space-y-1.5 text-xs shrink-0">
-              <div class="flex justify-between text-[#7A8682]">
-                <span>المجموع الفرعي</span>
-                <span class="font-bold text-[#1A2421]">${formatPrice(subtotal)}</span>
+            <div class="mt-3 pt-3 border-t border-[#ECEBE6] dark:border-[#243B32] space-y-1 text-xs shrink-0">
+              <div class="flex justify-between text-[#7A8682] dark:text-[#9BB0A8]">
+                <span>${t('subtotal')}</span>
+                <span class="font-bold text-[#1A2421] dark:text-[#ECFDF5]">${formatPrice(subtotal)}</span>
               </div>
-              <div class="flex justify-between text-[#7A8682]">
-                <span>رسوم التوصيل المبرد</span>
-                <span class="font-bold text-[#1A2421]">${formatPrice(deliveryFee)}</span>
+              ${discountAmount > 0 ? `
+                <div class="flex justify-between text-[#0E7C5B] dark:text-[#34D399] font-bold">
+                  <span>${t('discount_label')}</span>
+                  <span>- ${formatPrice(discountAmount)}</span>
+                </div>
+              ` : ''}
+              <div class="flex justify-between text-[#7A8682] dark:text-[#9BB0A8]">
+                <span>${t('delivery_fee')}</span>
+                <span class="font-bold text-[#1A2421] dark:text-[#ECFDF5]">${formatPrice(deliveryFee)}</span>
               </div>
-              <div class="flex justify-between text-sm font-extrabold text-[#1A2421] pt-1">
-                <span>المجموع الكلي</span>
-                <span class="text-[#0E6251]">${formatPrice(total)}</span>
+              <div class="flex justify-between text-sm font-extrabold text-[#1A2421] dark:text-[#ECFDF5] pt-1">
+                <span>${t('total_label')}</span>
+                <span class="text-[#0E7C5B] dark:text-[#34D399]">${formatPrice(total)}</span>
               </div>
             </div>
 
             <button
               onclick="placeNewOrder(${total})"
-              class="w-full h-12 mt-4 rounded-2xl bg-[#0E6251] hover:bg-[#136F5E] text-white font-bold text-sm shadow-md shadow-[#0E6251]/20 transition-all shrink-0"
+              class="w-full h-12 mt-3.5 rounded-2xl bg-[#0E7C5B] hover:bg-[#12926C] text-white font-bold text-sm shadow-md shadow-[#0E7C5B]/20 transition-all shrink-0"
             >
-              تأكيد الطلب الآن • ${formatPrice(total)}
+              ${t('confirm_order')} • ${formatPrice(total)}
             </button>
           `}
         </div>
@@ -920,45 +1521,57 @@
       const firstProd = PRODUCTS.find(p => p.id === appState.cart[0].productId);
       const totalKg = appState.cart.reduce((s, i) => s + i.qty, 0);
       const newOrderNum = 'DZ-' + (Math.floor(1043 + Math.random() * 90));
+      const wObj = getWilayaByCode(appState.user.wilayaCode);
 
-      const summaryTitle = appState.cart.length > 1
-        ? `${firstProd.name} و ${appState.cart.length - 1} أصناف أخرى`
-        : firstProd.name;
+      const itemNameAr = appState.cart.length > 1
+        ? `${firstProd.name.ar} و ${appState.cart.length - 1} أصناف أخرى`
+        : firstProd.name.ar;
+      const itemNameEn = appState.cart.length > 1
+        ? `${firstProd.name.en} + ${appState.cart.length - 1} more`
+        : firstProd.name.en;
 
       appState.orders.unshift({
         id: newOrderNum,
-        date: '27 نوفمبر 2026 • الآن',
-        status: 'في الطريق',
+        date: { ar: '27 نوفمبر 2026 • الآن', en: 'Nov 27, 2026 • Now' },
+        statusKey: 'on_way',
         statusType: 'active',
-        itemName: summaryTitle,
-        itemDetails: `${totalKg} كغ • ${appState.user.wilaya.split('،')[0]}`,
+        itemName: { ar: itemNameAr, en: itemNameEn },
+        itemDetails: { ar: `${totalKg} كغ • ${wObj.ar}`, en: `${totalKg} kg • ${wObj.en}` },
         productId: firstProd.id,
         qty: totalKg,
         totalPrice: totalAmount,
-        eta: 'يوصلك خلال 35 - 45 دقيقة',
+        eta: { ar: 'يوصلك خلال 35 - 45 دقيقة', en: 'Arrives in 35 - 45 mins' },
         image: firstProd.image,
-        driverName: 'سفيان بلقاسم',
-        driverPhone: '0661 45 90 11',
-        vehicle: 'مركبة تبريد بحرنا • 16-8812'
+        driverName: { ar: 'سفيان بلقاسم', en: 'Sofiane Belkacem' },
+        vehicle: { ar: 'مركبة تبريد بحرنا • 16-8812', en: 'Bahrna Chilled Van • 16-8812' }
       });
 
-      // Add automated confirmation message in Inbox
       appState.conversations.unshift({
         id: 'order-' + newOrderNum,
-        sender: 'التوصيل • بحرنا',
-        time: 'الآن',
-        preview: `تم استلام طلبك #${newOrderNum} وجاري تحضيره مبرداً`,
-        tag: `بخصوص الطلب #${newOrderNum}`,
+        sender: { ar: 'التوصيل • بحرنا', en: 'Delivery • Bahrna' },
+        time: { ar: 'الآن', en: 'Now' },
+        preview: { ar: `تم استلام طلبك #${newOrderNum} وجاري تحضيره مبرداً`, en: `Order #${newOrderNum} received & chilled` },
+        tag: { ar: `بخصوص الطلب #${newOrderNum}`, en: `Order #${newOrderNum}` },
         unread: 1,
         icon: 'truck',
         messages: [
-          { from: 'them', text: `مرحبا ${appState.user.name}! تم تأكيد طلبك #${newOrderNum} بقيمة ${formatPrice(totalAmount)} (الدفع عند الاستلام).`, time: 'الآن' }
+          {
+            from: 'them',
+            text: {
+              ar: `مرحبا ${appState.user.name}! تم تأكيد طلبك #${newOrderNum} بقيمة ${formatPrice(totalAmount)} (الدفع عند الاستلام).`,
+              en: `Hello ${appState.user.name}! Order #${newOrderNum} (${formatPrice(totalAmount)}) is confirmed via Cash on Delivery.`
+            },
+            time: 'Now'
+          }
         ]
       });
 
       appState.cart = [];
+      appState.promoCode = '';
+      appState.promoDiscountRate = 0;
+      saveState();
       closeModal();
-      showToast(`تم تأكيد طلبك #${newOrderNum} بنجاح!`);
+      showToast(`${t('order_confirmed')} #${newOrderNum}`);
       navigateTo('orders');
     }
 
@@ -966,97 +1579,96 @@
     // 5. SCREEN 3: MY ORDERS (طلباتي)
     // ==========================================
     function renderOrders() {
-      const filters = ['الكل', 'الجارية', 'السابقة'];
+      const filters = [
+        { key: 'all', label: t('filter_all') },
+        { key: 'active', label: t('filter_active') },
+        { key: 'past', label: t('filter_past') }
+      ];
       const activeOrders = appState.orders.filter(o => o.statusType === 'active');
       const pastOrders = appState.orders.filter(o => o.statusType === 'past');
 
-      const showActive = appState.ordersFilter === 'الكل' || appState.ordersFilter === 'الجارية';
-      const showPast = appState.ordersFilter === 'الكل' || appState.ordersFilter === 'السابقة';
+      const showActive = appState.ordersFilter === 'all' || appState.ordersFilter === 'active';
+      const showPast = appState.ordersFilter === 'all' || appState.ordersFilter === 'past';
 
       return `
-        <div class="px-4 pt-2 pb-6 space-y-4 animate-fade-in">
-          <!-- Header -->
-          <div class="text-right">
-            <h1 class="text-[24px] font-extrabold text-[#1A2421]">طلباتي</h1>
-            <p class="text-xs text-[#7A8682] mt-0.5">من لحظة الطلب حتى يوصلك لباب الدار</p>
+        <div class="px-4 pt-1 pb-6 space-y-4 animate-fade-in">
+          <div class="text-start">
+            <h1 class="text-[24px] font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${t('orders_title')}</h1>
+            <p class="text-xs text-[#7A8682] dark:text-[#9BB0A8] mt-0.5">${t('orders_sub')}</p>
           </div>
 
-          <!-- Segmented Filter Tabs -->
-          <div class="bg-[#EFECE6] p-1 rounded-2xl grid grid-cols-3 gap-1">
+          <!-- Segmented Filter -->
+          <div class="bg-[#EFECE6] dark:bg-[#162822] p-1 rounded-2xl grid grid-cols-3 gap-1">
             ${filters.map(f => {
-              const isSelected = appState.ordersFilter === f;
+              const isSelected = appState.ordersFilter === f.key;
               return `
                 <button
-                  onclick="setOrdersFilter('${f}')"
+                  onclick="setOrdersFilter('${f.key}')"
                   class="py-2 rounded-xl text-xs font-bold transition-all ${
                     isSelected
-                      ? 'bg-white text-[#1A2421] shadow-xs'
-                      : 'text-[#7A8682] hover:text-[#1A2421]'
+                      ? 'bg-white dark:bg-[#1F382F] text-[#1A2421] dark:text-[#ECFDF5] shadow-xs'
+                      : 'text-[#7A8682] dark:text-[#9BB0A8]'
                   }"
                 >
-                  ${f}
+                  ${f.label}
                 </button>
               `;
             }).join('')}
           </div>
 
-          <!-- Active Orders List -->
+          <!-- Active Orders -->
           ${showActive && activeOrders.length > 0 ? `
             <div class="space-y-3">
               ${activeOrders.map(order => `
-                <div class="bg-white rounded-[22px] p-4 border border-[#ECEBE6] shadow-card space-y-3.5">
-                  <!-- Card Top Row -->
+                <div class="bg-white dark:bg-[#162822] rounded-[22px] p-4 border border-[#ECEBE6] dark:border-[#243B32] shadow-card space-y-3.5">
                   <div class="flex items-start justify-between">
                     <div>
-                      <h3 class="text-sm font-extrabold text-[#1A2421]" dir="ltr">طلب #${order.id}</h3>
-                      <p class="text-[11px] text-[#7A8682] mt-0.5">${order.date}</p>
+                      <h3 class="text-sm font-extrabold text-[#1A2421] dark:text-[#ECFDF5]" dir="ltr">#${order.id}</h3>
+                      <p class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8] mt-0.5">${loc(order.date)}</p>
                     </div>
-                    <span class="px-3 py-1 rounded-full bg-[#E6F4F1] text-[#0E6251] text-[11px] font-extrabold flex items-center gap-1.5">
-                      <span class="w-1.5 h-1.5 rounded-full bg-[#0E6251] pulse-dot"></span>
-                      ${order.status}
+                    <span class="px-3 py-1 rounded-full bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] text-[11px] font-extrabold flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#0E7C5B] dark:bg-[#34D399] pulse-dot"></span>
+                      ${t('status_on_way')}
                     </span>
                   </div>
 
-                  <!-- Product & Price Row -->
                   <div class="flex items-center justify-between gap-3 py-1">
                     <div class="flex items-center gap-3">
                       <img
                         src="${order.image}"
-                        onerror="this.src='https://placehold.co/200x200/0E6251/FFFFFF?text=بحرنا'"
-                        alt="${order.itemName}"
-                        class="w-14 h-14 rounded-2xl object-cover border border-[#ECEBE6]"
+                        onerror="this.src='https://placehold.co/200x200/0E7C5B/FFFFFF?text=Bahrna'"
+                        alt="${loc(order.itemName)}"
+                        class="w-14 h-14 rounded-2xl object-cover border border-[#ECEBE6] dark:border-[#243B32]"
                       />
                       <div>
-                        <h4 class="text-sm font-extrabold text-[#1A2421]">${order.itemName}</h4>
-                        <p class="text-[11px] text-[#7A8682] mt-0.5">${order.itemDetails}</p>
+                        <h4 class="text-sm font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${loc(order.itemName)}</h4>
+                        <p class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8] mt-0.5">${loc(order.itemDetails)}</p>
                       </div>
                     </div>
-                    <div class="text-left">
-                      <span class="block text-sm font-extrabold text-[#0E6251]">${formatPrice(order.totalPrice)}</span>
-                      <span class="text-[10px] text-[#7A8682]">شامل التوصيل</span>
+                    <div class="text-end">
+                      <span class="block text-sm font-extrabold text-[#0E7C5B] dark:text-[#34D399]">${formatPrice(order.totalPrice)}</span>
+                      <span class="text-[10px] text-[#7A8682] dark:text-[#9BB0A8]">${t('inc_delivery')}</span>
                     </div>
                   </div>
 
-                  <!-- Delivery ETA Strip -->
-                  <div class="bg-[#E6F4F1]/75 rounded-2xl px-3.5 py-2.5 flex items-center justify-center gap-2 text-[#0E6251]">
+                  <div class="bg-[#E6F5F0]/80 dark:bg-[#162E26] rounded-2xl px-3.5 py-2.5 flex items-center justify-center gap-2 text-[#0E7C5B] dark:text-[#34D399]">
                     <i data-lucide="truck" class="w-4 h-4 shrink-0"></i>
-                    <span class="text-xs font-bold">${order.eta}</span>
+                    <span class="text-xs font-bold">${loc(order.eta)}</span>
                   </div>
 
-                  <!-- Action Links -->
-                  <div class="flex items-center justify-between pt-1 border-t border-[#ECEBE6]/70">
+                  <div class="flex items-center justify-between pt-1 border-t border-[#ECEBE6]/70 dark:border-[#243B32]">
                     <button
                       onclick="openTrackingModal('${order.id}')"
-                      class="text-xs font-extrabold text-[#0E6251] hover:underline flex items-center gap-1 py-1"
+                      class="text-xs font-extrabold text-[#0E7C5B] dark:text-[#34D399] hover:underline flex items-center gap-1 py-1"
                     >
-                      <span>تتبع الطلب</span>
+                      <span>${t('track_order')}</span>
                       <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
                     </button>
                     <button
                       onclick="contactDriverFromOrder('${order.id}')"
-                      class="text-xs font-bold text-[#7A8682] hover:text-[#1A2421] py-1"
+                      class="text-xs font-bold text-[#7A8682] dark:text-[#9BB0A8] hover:text-[#1A2421] dark:hover:text-white py-1"
                     >
-                      تواصل مع الموصل
+                      ${t('contact_driver')}
                     </button>
                   </div>
                 </div>
@@ -1064,29 +1676,30 @@
             </div>
           ` : ''}
 
-          <!-- Past Orders Section -->
+          <!-- Past Orders -->
           ${showPast ? `
             <div class="space-y-3 pt-1">
               <div class="flex items-center justify-between">
-                <h3 class="text-[15px] font-extrabold text-[#1A2421]">طلباتك السابقة</h3>
-                <span class="text-[11px] text-[#7A8682]">طلبان</span>
+                <h3 class="text-[15px] font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${t('past_orders_title')}</h3>
+                <span class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8]">${pastOrders.length}</span>
               </div>
 
               ${pastOrders.map(order => {
-                const isCancelled = order.status === 'ملغي';
+                const isCancelled = order.statusKey === 'cancelled';
+                const statusLabel = order.statusKey === 'delivered' ? t('status_delivered') : t('status_cancelled');
                 return `
-                  <div class="bg-white rounded-[20px] p-4 border border-[#ECEBE6] shadow-card space-y-3">
+                  <div class="bg-white dark:bg-[#162822] rounded-[20px] p-4 border border-[#ECEBE6] dark:border-[#243B32] shadow-card space-y-3">
                     <div class="flex items-start justify-between">
                       <div>
-                        <h4 class="text-xs font-extrabold text-[#1A2421]" dir="ltr">طلب #${order.id}</h4>
-                        <p class="text-[11px] text-[#7A8682] mt-0.5">${order.date}</p>
+                        <h4 class="text-xs font-extrabold text-[#1A2421] dark:text-[#ECFDF5]" dir="ltr">#${order.id}</h4>
+                        <p class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8] mt-0.5">${loc(order.date)}</p>
                       </div>
                       <span class="px-3 py-1 rounded-full text-[11px] font-bold ${
                         isCancelled
-                          ? 'bg-[#F5EBE9] text-[#A85A52]'
-                          : 'bg-[#E6F4F1] text-[#0E6251]'
+                          ? 'bg-[#F5EBE9] dark:bg-[#331B18] text-[#A85A52] dark:text-[#F87171]'
+                          : 'bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399]'
                       }">
-                        ${order.status}
+                        ${statusLabel}
                       </span>
                     </div>
 
@@ -1095,29 +1708,29 @@
                         <div class="flex items-center gap-3">
                           <img
                             src="${order.image}"
-                            onerror="this.src='https://placehold.co/200x200/0E6251/FFFFFF?text=بحرنا'"
-                            class="w-12 h-12 rounded-xl object-cover border border-[#ECEBE6]"
+                            onerror="this.src='https://placehold.co/200x200/0E7C5B/FFFFFF?text=Bahrna'"
+                            class="w-12 h-12 rounded-xl object-cover border border-[#ECEBE6] dark:border-[#243B32]"
                           />
                           <div>
-                            <p class="text-xs font-extrabold text-[#1A2421]">${order.itemName}</p>
-                            <p class="text-[11px] text-[#7A8682] mt-0.5">${order.itemDetails}</p>
+                            <p class="text-xs font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${loc(order.itemName)}</p>
+                            <p class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8] mt-0.5">${loc(order.itemDetails)}</p>
                           </div>
                         </div>
                         <button
                           onclick="reorderItem('${order.productId}', ${order.qty})"
-                          class="px-3 py-1.5 rounded-xl bg-[#E6F4F1] hover:bg-[#0E6251] text-[#0E6251] hover:text-white text-xs font-extrabold transition-colors shrink-0"
+                          class="px-3 py-1.5 rounded-xl bg-[#E6F5F0] dark:bg-[#162E26] hover:bg-[#0E7C5B] text-[#0E7C5B] dark:text-[#34D399] hover:text-white text-xs font-extrabold transition-colors shrink-0"
                         >
-                          اطلب مجدداً
+                          ${t('reorder_btn')}
                         </button>
                       </div>
                     ` : `
                       <div class="flex items-center justify-between pt-1">
-                        <span class="text-[11px] text-[#7A8682]">${order.itemName}</span>
+                        <span class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8]">${loc(order.itemName)}</span>
                         <button
                           onclick="openOrderDetailsModal('${order.id}')"
-                          class="text-xs font-bold text-[#7A8682] hover:text-[#1A2421]"
+                          class="text-xs font-bold text-[#7A8682] dark:text-[#9BB0A8] hover:text-[#1A2421]"
                         >
-                          عرض التفاصيل
+                          ${t('view_details')}
                         </button>
                       </div>
                     `}
@@ -1132,21 +1745,29 @@
 
     function setOrdersFilter(filter) {
       appState.ordersFilter = filter;
+      saveState();
       renderApp();
     }
 
     function reorderItem(productId, qty) {
-      addToCart(productId, qty || 1);
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (!prod) return;
+      const existing = appState.cart.find(c => c.productId === productId);
+      if (existing) existing.qty += qty;
+      else appState.cart.push({ productId, qty: qty || 1, prep: 'gutted' });
+      saveState();
       openCartModal();
+      renderApp();
     }
 
     function contactDriverFromOrder(orderId) {
       appState.currentScreen = 'inbox';
-      const conv = appState.conversations.find(c => c.tag.includes(orderId)) || appState.conversations[0];
+      const conv = appState.conversations.find(c => loc(c.tag).includes(orderId)) || appState.conversations[0];
       if (conv) {
         conv.unread = 0;
         appState.activeChatId = conv.id;
       }
+      saveState();
       renderApp();
     }
 
@@ -1154,60 +1775,57 @@
       const order = appState.orders.find(o => o.id === orderId) || appState.orders[0];
       openModal(`
         <div class="p-5 space-y-4">
-          <div class="w-10 h-1 bg-[#ECEBE6] rounded-full mx-auto"></div>
+          <div class="w-10 h-1 bg-[#ECEBE6] dark:bg-[#243B32] rounded-full mx-auto"></div>
           <div class="flex items-center justify-between">
             <div>
-              <span class="text-[11px] font-bold text-[#0E6251]">تتبع مباشر</span>
-              <h3 class="text-base font-extrabold text-[#1A2421]">الطلب #${order.id}</h3>
+              <span class="text-[11px] font-bold text-[#0E7C5B] dark:text-[#34D399]">${t('live_tracking')}</span>
+              <h3 class="text-base font-extrabold text-[#1A2421] dark:text-[#ECFDF5]" dir="ltr">#${order.id}</h3>
             </div>
-            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white border border-[#ECEBE6] flex items-center justify-center">
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] flex items-center justify-center">
               <i data-lucide="x" class="w-4 h-4"></i>
             </button>
           </div>
 
-          <!-- Simulated Live Route Card -->
-          <div class="rounded-2xl bg-[#E6F4F1] p-4 border border-[#0E6251]/15 relative overflow-hidden">
+          <div class="rounded-2xl bg-[#E6F5F0] dark:bg-[#162E26] p-4 border border-[#0E7C5B]/20">
             <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-extrabold text-[#0E6251]">${order.eta}</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-white text-[10px] font-bold text-[#0E6251]">تبريد نشط 2°C</span>
+              <span class="text-xs font-extrabold text-[#0E7C5B] dark:text-[#34D399]">${loc(order.eta)}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white dark:bg-[#0F1B17] text-[10px] font-bold text-[#0E7C5B] dark:text-[#34D399]">${t('active_cooling')}</span>
             </div>
-            <!-- Progress Steps -->
-            <div class="space-y-3 relative pr-4 border-r-2 border-[#0E6251]">
+            <div class="space-y-3 relative ps-4 border-s-2 border-[#0E7C5B] dark:border-[#34D399]">
               <div class="relative">
-                <span class="w-3 h-3 rounded-full bg-[#0E6251] absolute -right-[23px] top-1"></span>
-                <p class="text-xs font-bold text-[#1A2421]">تم الصيد والتجهيز المبرد</p>
-                <p class="text-[10px] text-[#7A8682]">ميناء بوهارون • 11:22</p>
+                <span class="w-3 h-3 rounded-full bg-[#0E7C5B] dark:bg-[#34D399] absolute -start-[23px] top-1"></span>
+                <p class="text-xs font-bold text-[#1A2421] dark:text-[#ECFDF5]">${t('step1')}</p>
+                <p class="text-[10px] text-[#7A8682] dark:text-[#9BB0A8]">${t('step1_sub')}</p>
               </div>
               <div class="relative">
-                <span class="w-3 h-3 rounded-full bg-[#0E6251] absolute -right-[23px] top-1 pulse-dot"></span>
-                <p class="text-xs font-bold text-[#0E6251]">الموصل في الطريق إليك</p>
-                <p class="text-[10px] text-[#7A8682]">يقترب من ${appState.user.wilaya}</p>
+                <span class="w-3 h-3 rounded-full bg-[#0E7C5B] dark:bg-[#34D399] absolute -start-[23px] top-1 pulse-dot"></span>
+                <p class="text-xs font-bold text-[#0E7C5B] dark:text-[#34D399]">${t('step2')}</p>
+                <p class="text-[10px] text-[#7A8682] dark:text-[#9BB0A8]">${getWilayaDisplay(appState.user.wilayaCode)}</p>
               </div>
-              <div class="relative opacity-50">
-                <span class="w-3 h-3 rounded-full bg-[#7A8682] absolute -right-[23px] top-1"></span>
-                <p class="text-xs font-bold text-[#1A2421]">التسليم لباب الدار</p>
-                <p class="text-[10px] text-[#7A8682]">الدفع عند الاستلام (${formatPrice(order.totalPrice)})</p>
+              <div class="relative opacity-60">
+                <span class="w-3 h-3 rounded-full bg-[#7A8682] absolute -start-[23px] top-1"></span>
+                <p class="text-xs font-bold text-[#1A2421] dark:text-[#ECFDF5]">${t('step3')}</p>
+                <p class="text-[10px] text-[#7A8682] dark:text-[#9BB0A8]">${t('cod_title')} (${formatPrice(order.totalPrice)})</p>
               </div>
             </div>
           </div>
 
-          <!-- Driver Card -->
-          <div class="bg-white p-3.5 rounded-2xl border border-[#ECEBE6] flex items-center justify-between">
+          <div class="bg-white dark:bg-[#162822] p-3.5 rounded-2xl border border-[#ECEBE6] dark:border-[#243B32] flex items-center justify-between">
             <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-2xl bg-[#0E6251] text-white flex items-center justify-center font-extrabold text-sm">
-                ${(order.driverName || 'ك م').slice(0, 2)}
+              <div class="w-11 h-11 rounded-2xl bg-[#0E7C5B] text-white flex items-center justify-center font-extrabold text-sm">
+                ${loc(order.driverName).slice(0, 2)}
               </div>
               <div>
-                <h4 class="text-xs font-extrabold text-[#1A2421]">${order.driverName || 'كريم منصوري'}</h4>
-                <p class="text-[10px] text-[#7A8682]">${order.vehicle || 'شاحنة مبردة بحرنا'}</p>
+                <h4 class="text-xs font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${loc(order.driverName)}</h4>
+                <p class="text-[10px] text-[#7A8682] dark:text-[#9BB0A8]">${loc(order.vehicle)}</p>
               </div>
             </div>
             <button
               onclick="closeModal(); contactDriverFromOrder('${order.id}')"
-              class="px-3.5 py-2 rounded-xl bg-[#0E6251] text-white text-xs font-bold flex items-center gap-1.5"
+              class="px-3.5 py-2 rounded-xl bg-[#0E7C5B] text-white text-xs font-bold flex items-center gap-1.5"
             >
               <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-              <span>مراسلة</span>
+              <span>${t('message_btn')}</span>
             </button>
           </div>
         </div>
@@ -1219,21 +1837,20 @@
       if (!order) return;
       openModal(`
         <div class="p-5 space-y-4">
-          <div class="w-10 h-1 bg-[#ECEBE6] rounded-full mx-auto"></div>
+          <div class="w-10 h-1 bg-[#ECEBE6] dark:bg-[#243B32] rounded-full mx-auto"></div>
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-[#1A2421]">تفاصيل الطلب #${order.id}</h3>
-            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white border border-[#ECEBE6] flex items-center justify-center">
+            <h3 class="text-base font-extrabold text-[#1A2421] dark:text-[#ECFDF5]" dir="ltr">#${order.id}</h3>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] flex items-center justify-center">
               <i data-lucide="x" class="w-4 h-4"></i>
             </button>
           </div>
-          <div class="bg-white p-4 rounded-2xl border border-[#ECEBE6] space-y-2 text-xs">
-            <div class="flex justify-between"><span class="text-[#7A8682]">التاريخ:</span><span class="font-bold">${order.date}</span></div>
-            <div class="flex justify-between"><span class="text-[#7A8682]">الحالة:</span><span class="font-bold text-[#A85A52]">${order.status}</span></div>
-            <div class="flex justify-between"><span class="text-[#7A8682]">الأصناف:</span><span class="font-bold">${order.itemName}</span></div>
-            <div class="flex justify-between"><span class="text-[#7A8682]">ملاحظة:</span><span class="font-medium">${order.itemDetails}</span></div>
+          <div class="bg-white dark:bg-[#162822] p-4 rounded-2xl border border-[#ECEBE6] dark:border-[#243B32] space-y-2 text-xs">
+            <div class="flex justify-between"><span class="text-[#7A8682]">${loc(order.date)}</span><span class="font-bold text-[#A85A52]">${t('status_cancelled')}</span></div>
+            <div class="pt-1 font-bold">${loc(order.itemName)}</div>
+            <div class="text-[#7A8682] dark:text-[#9BB0A8]">${loc(order.itemDetails)}</div>
           </div>
-          <button onclick="closeModal(); reorderItem('${order.productId}', 1)" class="w-full h-11 rounded-2xl bg-[#0E6251] text-white text-xs font-bold">
-            إعادة طلب نفس الصنف
+          <button onclick="closeModal(); reorderItem('${order.productId}', 1)" class="w-full h-11 rounded-2xl bg-[#0E7C5B] text-white text-xs font-bold">
+            ${t('reorder_btn')}
           </button>
         </div>
       `);
@@ -1243,7 +1860,6 @@
     // 6. SCREEN 4: INBOX / MESSAGES (البريد)
     // ==========================================
     function renderInbox() {
-      // If a conversation thread is open, show Chat View
       if (appState.activeChatId) {
         const chat = appState.conversations.find(c => c.id === appState.activeChatId);
         if (chat) return renderChatThread(chat);
@@ -1251,57 +1867,53 @@
 
       const unreadTotal = getUnreadCount();
       const filters = [
-        { id: 'الكل', label: 'الكل' },
-        { id: 'غير مقروءة', label: `غير مقروءة (${unreadTotal})` }
+        { key: 'all', label: t('filter_all') },
+        { key: 'unread', label: `${t('unread_filter')} (${unreadTotal})` }
       ];
 
       const filteredConvs = appState.conversations.filter(c => {
-        const matchesFilter = appState.inboxFilter === 'الكل' || c.unread > 0;
+        const matchesFilter = appState.inboxFilter === 'all' || c.unread > 0;
         const q = appState.inboxSearch.trim().toLowerCase();
-        const matchesSearch = !q || c.sender.toLowerCase().includes(q) || c.preview.toLowerCase().includes(q);
+        const matchesSearch = !q || loc(c.sender).toLowerCase().includes(q) || loc(c.preview).toLowerCase().includes(q);
         return matchesFilter && matchesSearch;
       });
 
       return `
-        <div class="px-4 pt-2 pb-6 space-y-4 animate-fade-in">
-          <!-- Header -->
+        <div class="px-4 pt-1 pb-6 space-y-3.5 animate-fade-in">
           <div class="flex items-center justify-between">
             <div>
-              <h1 class="text-[24px] font-extrabold text-[#1A2421]">البريد</h1>
-              <p class="text-xs text-[#7A8682] mt-0.5">كل محادثاتك في صفحة واحدة.</p>
+              <h1 class="text-[24px] font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${t('inbox_title')}</h1>
+              <p class="text-xs text-[#7A8682] dark:text-[#9BB0A8] mt-0.5">${t('inbox_sub')}</p>
             </div>
             <button
               onclick="openChat('support')"
-              class="w-10 h-10 rounded-2xl bg-[#E6F4F1] text-[#0E6251] flex items-center justify-center hover:bg-[#0E6251] hover:text-white transition-colors"
-              title="محادثة جديدة"
+              class="w-10 h-10 rounded-2xl bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] flex items-center justify-center hover:bg-[#0E7C5B] hover:text-white transition-colors"
             >
               <i data-lucide="square-pen" class="w-4 h-4"></i>
             </button>
           </div>
 
-          <!-- Search Conversations -->
           <div class="relative">
             <input
               type="text"
               value="${appState.inboxSearch}"
               oninput="handleInboxSearch(this.value)"
-              placeholder="ابحث في محادثاتك"
-              class="w-full h-11 pr-4 pl-11 rounded-2xl bg-white border border-[#ECEBE6] text-xs font-medium text-[#1A2421] placeholder-[#7A8682] focus:outline-none focus:border-[#0E6251] shadow-card"
+              placeholder="${t('search_inbox_ph')}"
+              class="w-full h-11 px-4 rounded-2xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] text-xs font-medium text-[#1A2421] dark:text-[#ECFDF5] placeholder-[#7A8682] focus:outline-none focus:border-[#0E7C5B] shadow-card"
             />
-            <i data-lucide="search" class="w-4 h-4 text-[#7A8682] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <i data-lucide="search" class="w-4 h-4 text-[#7A8682] absolute end-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           </div>
 
-          <!-- Filter Pills -->
           <div class="flex items-center gap-2">
             ${filters.map(f => {
-              const active = appState.inboxFilter === f.id;
+              const active = appState.inboxFilter === f.key;
               return `
                 <button
-                  onclick="setInboxFilter('${f.id}')"
+                  onclick="setInboxFilter('${f.key}')"
                   class="px-4 py-2 rounded-full text-xs font-bold transition-all ${
                     active
-                      ? 'bg-[#0E6251] text-white shadow-xs'
-                      : 'bg-[#EFECE6] text-[#7A8682] hover:text-[#1A2421]'
+                      ? 'bg-[#0E7C5B] text-white shadow-xs'
+                      : 'bg-[#EFECE6] dark:bg-[#162822] text-[#7A8682] dark:text-[#9BB0A8]'
                   }"
                 >
                   ${f.label}
@@ -1310,39 +1922,35 @@
             }).join('')}
           </div>
 
-          <!-- Dark Emerald Status Banner Card -->
           <div
             onclick="openChat('delivery-1042')"
-            class="cursor-pointer rounded-[20px] bg-gradient-to-l from-[#0A473A] to-[#0E6251] p-4 text-white shadow-md hover:opacity-95 transition-opacity"
+            class="cursor-pointer rounded-[20px] bg-gradient-to-br from-[#0A4E3A] to-[#0E7C5B] p-4 text-white shadow-md hover:opacity-95 transition-opacity"
           >
-            <h3 class="text-sm font-extrabold">طلبك راه في الطريق!</h3>
-            <p class="text-[11px] text-[#D0EBE5] mt-1">خليك قريب من هاتفك، الموصل يتواصل معاك.</p>
+            <h3 class="text-sm font-extrabold">${t('banner_on_way_title')}</h3>
+            <p class="text-[11px] text-[#D0EBE5] mt-1">${t('banner_on_way_sub')}</p>
           </div>
 
-          <!-- Conversation Threads -->
           <div class="space-y-2.5">
             ${filteredConvs.map(conv => `
               <button
                 onclick="openChat('${conv.id}')"
-                class="w-full text-right bg-white hover:bg-[#FDFDFB] p-3.5 rounded-[20px] border border-[#ECEBE6] shadow-card flex items-center justify-between gap-3 transition-all active:scale-[0.99]"
+                class="w-full text-start bg-white dark:bg-[#162822] p-3.5 rounded-[20px] border border-[#ECEBE6] dark:border-[#243B32] shadow-card flex items-center justify-between gap-3 transition-all active:scale-[0.99]"
               >
                 <div class="flex items-center gap-3 min-w-0 flex-1">
-                  <div class="w-12 h-12 rounded-2xl bg-[#E6F4F1] text-[#0E6251] flex items-center justify-center shrink-0">
+                  <div class="w-12 h-12 rounded-2xl bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] flex items-center justify-center shrink-0">
                     <i data-lucide="${conv.icon}" class="w-5 h-5"></i>
                   </div>
                   <div class="min-w-0 flex-1">
-                    <div class="flex items-center justify-between">
-                      <h4 class="text-xs font-extrabold text-[#1A2421] truncate">${conv.sender}</h4>
-                    </div>
-                    <p class="text-[11px] font-semibold text-[#1A2421]/85 truncate mt-0.5">${conv.preview}</p>
-                    <p class="text-[10px] text-[#7A8682] mt-0.5">${conv.tag}</p>
+                    <h4 class="text-xs font-extrabold text-[#1A2421] dark:text-[#ECFDF5] truncate">${loc(conv.sender)}</h4>
+                    <p class="text-[11px] font-semibold text-[#1A2421]/85 dark:text-[#ECFDF5]/85 truncate mt-0.5">${loc(conv.preview)}</p>
+                    <p class="text-[10px] text-[#7A8682] dark:text-[#9BB0A8] mt-0.5">${loc(conv.tag)}</p>
                   </div>
                 </div>
 
                 <div class="flex flex-col items-end justify-between self-stretch shrink-0">
-                  <span class="text-[10px] font-medium text-[#7A8682]">${conv.time}</span>
+                  <span class="text-[10px] font-medium text-[#7A8682] dark:text-[#9BB0A8]">${loc(conv.time)}</span>
                   ${conv.unread > 0 ? `
-                    <span class="w-5 h-5 rounded-full bg-[#0E6251] text-white text-[10px] font-bold flex items-center justify-center mt-1">
+                    <span class="w-5 h-5 rounded-full bg-[#0E7C5B] text-white text-[10px] font-bold flex items-center justify-center mt-1">
                       ${conv.unread}
                     </span>
                   ` : '<span class="h-5"></span>'}
@@ -1351,10 +1959,9 @@
             `).join('')}
           </div>
 
-          <!-- Help Footer Prompt -->
-          <div class="text-center pt-3">
-            <button onclick="openChat('support')" class="text-xs font-bold text-[#0E6251] hover:underline">
-              تحتاج مساعدة؟ فريق بحرنا هنا ليك.
+          <div class="text-center pt-2">
+            <button onclick="openChat('support')" class="text-xs font-bold text-[#0E7C5B] dark:text-[#34D399] hover:underline">
+              ${t('help_footer')}
             </button>
           </div>
         </div>
@@ -1362,60 +1969,58 @@
     }
 
     function renderChatThread(chat) {
+      const backIcon = appState.lang === 'ar' ? 'arrow-right' : 'arrow-left';
       return `
-        <div class="h-full flex flex-col bg-[#FAF9F6] animate-fade-in">
-          <!-- Chat Top Header -->
-          <div class="px-4 py-3 bg-white border-b border-[#ECEBE6] flex items-center justify-between shrink-0">
+        <div class="h-full flex flex-col bg-[#FAF9F6] dark:bg-[#0F1B17] animate-fade-in">
+          <div class="px-4 py-3 bg-white dark:bg-[#162822] border-b border-[#ECEBE6] dark:border-[#243B32] flex items-center justify-between shrink-0">
             <div class="flex items-center gap-2.5">
-              <button onclick="closeChat()" class="w-9 h-9 rounded-xl bg-[#FAF9F6] flex items-center justify-center text-[#1A2421]">
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              <button onclick="closeChat()" class="w-9 h-9 rounded-xl bg-[#FAF9F6] dark:bg-[#0F1B17] flex items-center justify-center text-[#1A2421] dark:text-[#ECFDF5]">
+                <i data-lucide="${backIcon}" class="w-4 h-4"></i>
               </button>
-              <div class="w-10 h-10 rounded-xl bg-[#E6F4F1] text-[#0E6251] flex items-center justify-center">
+              <div class="w-10 h-10 rounded-xl bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] flex items-center justify-center">
                 <i data-lucide="${chat.icon}" class="w-5 h-5"></i>
               </div>
               <div>
-                <h3 class="text-xs font-extrabold text-[#1A2421]">${chat.sender}</h3>
-                <p class="text-[10px] text-[#0E6251] font-semibold">${chat.tag}</p>
+                <h3 class="text-xs font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${loc(chat.sender)}</h3>
+                <p class="text-[10px] text-[#0E7C5B] dark:text-[#34D399] font-semibold">${loc(chat.tag)}</p>
               </div>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-[#E6F4F1] text-[#0E6251] text-[10px] font-bold">متصل</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] text-[10px] font-bold">${t('online_badge')}</span>
           </div>
 
-          <!-- Messages Area -->
           <div id="chat-messages-box" class="flex-1 overflow-y-auto p-4 space-y-3 custom-scroll">
             ${chat.messages.map(m => `
-              <div class="flex flex-col ${m.from === 'me' ? 'items-start' : 'items-end'}">
+              <div class="flex flex-col ${m.from === 'me' ? 'items-end' : 'items-start'}">
                 <div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed ${
                   m.from === 'me'
-                    ? 'bg-[#0E6251] text-white rounded-br-sm'
-                    : 'bg-white border border-[#ECEBE6] text-[#1A2421] rounded-bl-sm shadow-xs'
+                    ? 'bg-[#0E7C5B] text-white'
+                    : 'bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] text-[#1A2421] dark:text-[#ECFDF5] shadow-xs'
                 }">
-                  ${m.text}
+                  ${loc(m.text)}
                 </div>
-                <span class="text-[9px] text-[#7A8682] mt-1 px-1">${m.time}</span>
+                <span class="text-[9px] text-[#7A8682] dark:text-[#9BB0A8] mt-1 px-1">${m.time}</span>
               </div>
             `).join('')}
           </div>
 
-          <!-- Quick Replies & Input -->
-          <div class="p-3 bg-white border-t border-[#ECEBE6] shrink-0 space-y-2">
+          <div class="p-3 bg-white dark:bg-[#162822] border-t border-[#ECEBE6] dark:border-[#243B32] shrink-0 space-y-2">
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              <button onclick="sendQuickReply('راني نستنى عند الباب، يعطيك الصحة')" class="shrink-0 px-2.5 py-1 rounded-full bg-[#E6F4F1] text-[#0E6251] text-[10px] font-bold">
-                راني نستنى عند الباب
+              <button onclick="sendQuickReply('${t('quick_1')}')" class="shrink-0 px-2.5 py-1 rounded-full bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] text-[10px] font-bold">
+                ${t('quick_1')}
               </button>
-              <button onclick="sendQuickReply('شحال مزال وتوصل؟')" class="shrink-0 px-2.5 py-1 rounded-full bg-[#E6F4F1] text-[#0E6251] text-[10px] font-bold">
-                شحال مزال وتوصل؟
+              <button onclick="sendQuickReply('${t('quick_2')}')" class="shrink-0 px-2.5 py-1 rounded-full bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] text-[10px] font-bold">
+                ${t('quick_2')}
               </button>
             </div>
             <form onsubmit="handleSendMessage(event)" class="flex items-center gap-2">
               <input
                 type="text"
                 id="chat-input"
-                placeholder="اكتب رسالتك هنا..."
-                class="flex-1 h-10 px-3.5 rounded-xl bg-[#FAF9F6] border border-[#ECEBE6] text-xs focus:outline-none focus:border-[#0E6251]"
+                placeholder="${t('write_message_ph')}"
+                class="flex-1 h-10 px-3.5 rounded-xl bg-[#FAF9F6] dark:bg-[#0F1B17] border border-[#ECEBE6] dark:border-[#243B32] text-xs focus:outline-none focus:border-[#0E7C5B]"
               />
-              <button type="submit" class="w-10 h-10 rounded-xl bg-[#0E6251] text-white flex items-center justify-center shrink-0">
-                <i data-lucide="send" class="w-4 h-4 rotate-180"></i>
+              <button type="submit" class="w-10 h-10 rounded-xl bg-[#0E7C5B] text-white flex items-center justify-center shrink-0">
+                <i data-lucide="send" class="w-4 h-4 ${appState.lang === 'ar' ? 'rotate-180' : ''}"></i>
               </button>
             </form>
           </div>
@@ -1425,11 +2030,13 @@
 
     function handleInboxSearch(val) {
       appState.inboxSearch = val;
+      saveState();
       renderApp(true);
     }
 
     function setInboxFilter(filter) {
       appState.inboxFilter = filter;
+      saveState();
       renderApp();
     }
 
@@ -1438,12 +2045,14 @@
       if (chat) {
         chat.unread = 0;
         appState.activeChatId = chatId;
+        saveState();
         renderApp();
       }
     }
 
     function closeChat() {
       appState.activeChatId = null;
+      saveState();
       renderApp();
     }
 
@@ -1462,100 +2071,144 @@
     function pushChatMessage(text) {
       const chat = appState.conversations.find(c => c.id === appState.activeChatId);
       if (!chat) return;
-      chat.messages.push({ from: 'me', text, time: 'الآن' });
-      chat.preview = text;
-      chat.time = 'الآن';
+      const nowLabel = appState.lang === 'ar' ? 'الآن' : 'Now';
+      chat.messages.push({ from: 'me', text, time: nowLabel });
+      chat.preview = { ar: text, en: text };
+      chat.time = { ar: 'الآن', en: 'Now' };
+      saveState();
       renderApp();
 
-      // Simulated helpful reply
       setTimeout(() => {
         if (appState.activeChatId === chat.id) {
-          chat.messages.push({
-            from: 'them',
-            text: 'وصلت رسالتك خويا! رانا في الخدمة ديما باش يوصلك الحوت طازج لباب الدار.',
-            time: 'الآن'
-          });
-          chat.preview = 'وصلت رسالتك خويا! رانا في الخدمة ديما...';
+          const replyObj = {
+            ar: 'وصلت رسالتك! رانا في الخدمة ديما باش يوصلك الحوت طازج لباب الدار.',
+            en: 'Got your message! We are on it to deliver fresh catch to your door.'
+          };
+          chat.messages.push({ from: 'them', text: replyObj, time: nowLabel });
+          chat.preview = replyObj;
+          saveState();
           renderApp();
         }
-      }, 900);
+      }, 850);
     }
 
     // ==========================================
-    // 7. SCREEN 5: PROFILE SCREEN (حسابي)
+    // 7. SCREEN 5: PROFILE (حسابي)
     // ==========================================
     function renderProfile() {
+      const chevronIcon = appState.lang === 'ar' ? 'chevron-left' : 'chevron-right';
       return `
-        <div class="px-4 pt-2 pb-6 space-y-4 animate-fade-in">
-          <div class="text-right">
-            <h1 class="text-[24px] font-extrabold text-[#1A2421]">حسابي</h1>
-            <p class="text-xs text-[#7A8682] mt-0.5">معلوماتك الشخصية وعناوين التوصيل</p>
+        <div class="px-4 pt-1 pb-6 space-y-4 animate-fade-in">
+          <div class="text-start">
+            <h1 class="text-[24px] font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${t('profile_title')}</h1>
+            <p class="text-xs text-[#7A8682] dark:text-[#9BB0A8] mt-0.5">${t('profile_sub')}</p>
           </div>
 
-          <!-- User Profile Card -->
-          <div class="bg-white rounded-[22px] p-4 border border-[#ECEBE6] shadow-card flex items-center gap-3.5">
-            <div class="w-14 h-14 rounded-2xl bg-[#0E6251] text-white flex items-center justify-center text-xl font-extrabold shrink-0">
+          <!-- User Card -->
+          <div class="bg-white dark:bg-[#162822] rounded-[22px] p-4 border border-[#ECEBE6] dark:border-[#243B32] shadow-card flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-2xl bg-[#0E7C5B] text-white flex items-center justify-center text-xl font-extrabold shrink-0">
               ${appState.user.name.charAt(0)}
             </div>
             <div class="flex-1 min-w-0">
-              <h2 class="text-base font-extrabold text-[#1A2421] truncate">${appState.user.name}</h2>
-              <p class="text-xs text-[#7A8682] mt-0.5" dir="ltr">+213 ${appState.user.phone}</p>
-              <span class="inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full bg-[#E6F4F1] text-[#0E6251] text-[10px] font-bold">
+              <h2 class="text-base font-extrabold text-[#1A2421] dark:text-[#ECFDF5] truncate">${appState.user.name}</h2>
+              <p class="text-xs text-[#7A8682] dark:text-[#9BB0A8] mt-0.5" dir="ltr">+213 ${appState.user.displayPhone || appState.user.phone}</p>
+              <span class="inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] text-[10px] font-bold">
                 <i data-lucide="map-pin" class="w-3 h-3"></i>
-                ${appState.user.wilaya}
+                ${getWilayaDisplay(appState.user.wilayaCode)}
               </span>
             </div>
           </div>
 
-          <!-- Account Options -->
-          <div class="bg-white rounded-[22px] border border-[#ECEBE6] shadow-card divide-y divide-[#ECEBE6]">
-            <button onclick="openWilayaPicker()" class="w-full p-4 flex items-center justify-between text-right hover:bg-[#FAF9F6] transition-colors rounded-t-[22px]">
+          <!-- Preferences & Account Options -->
+          <div class="bg-white dark:bg-[#162822] rounded-[22px] border border-[#ECEBE6] dark:border-[#243B32] shadow-card divide-y divide-[#ECEBE6] dark:divide-[#243B32]">
+            <!-- Dark Mode Toggle Row -->
+            <div class="p-4 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-[#E6F4F1] text-[#0E6251] flex items-center justify-center">
+                <div class="w-9 h-9 rounded-xl bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] flex items-center justify-center">
+                  <i data-lucide="${appState.darkMode ? 'sun' : 'moon'}" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${t('dark_mode_label')}</p>
+                  <p class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8]">${t('dark_mode_sub')}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="toggleDarkMode()"
+                class="w-12 h-7 rounded-full p-1 transition-colors ${appState.darkMode ? 'bg-[#0E7C5B]' : 'bg-[#D6DCD9]'}"
+                aria-label="${t('dark_mode_label')}"
+              >
+                <div class="w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${appState.darkMode ? (appState.lang === 'ar' ? '-translate-x-5' : 'translate-x-5') : ''}"></div>
+              </button>
+            </div>
+
+            <!-- Language Switcher Row -->
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] flex items-center justify-center">
+                  <i data-lucide="languages" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${t('language_label')}</p>
+                  <p class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8]">${t('language_sub')}</p>
+                </div>
+              </div>
+              <div class="inline-flex rounded-xl bg-[#FAF9F6] dark:bg-[#0F1B17] border border-[#ECEBE6] dark:border-[#243B32] p-0.5 text-[11px] font-bold">
+                <button onclick="toggleLanguage('ar')" class="px-2.5 py-1 rounded-lg ${appState.lang === 'ar' ? 'bg-[#0E7C5B] text-white' : 'text-[#7A8682]'}">AR</button>
+                <button onclick="toggleLanguage('en')" class="px-2.5 py-1 rounded-lg ${appState.lang === 'en' ? 'bg-[#0E7C5B] text-white' : 'text-[#7A8682]'}">EN</button>
+              </div>
+            </div>
+
+            <!-- Saved Delivery Wilaya -->
+            <button onclick="openWilayaPicker()" class="w-full p-4 flex items-center justify-between text-start hover:bg-[#FAF9F6] dark:hover:bg-[#1A3029] transition-colors">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] flex items-center justify-center">
                   <i data-lucide="map-pin" class="w-4 h-4"></i>
                 </div>
                 <div>
-                  <p class="text-xs font-extrabold text-[#1A2421]">عنوان التوصيل المحفوظ</p>
-                  <p class="text-[11px] text-[#7A8682]">${appState.user.wilaya}</p>
+                  <p class="text-xs font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${t('saved_address')}</p>
+                  <p class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8]">${getWilayaDisplay(appState.user.wilayaCode)}</p>
                 </div>
               </div>
-              <i data-lucide="chevron-left" class="w-4 h-4 text-[#7A8682]"></i>
+              <i data-lucide="${chevronIcon}" class="w-4 h-4 text-[#7A8682]"></i>
             </button>
 
-            <button onclick="navigateTo('orders')" class="w-full p-4 flex items-center justify-between text-right hover:bg-[#FAF9F6] transition-colors">
+            <!-- Orders History -->
+            <button onclick="navigateTo('orders')" class="w-full p-4 flex items-center justify-between text-start hover:bg-[#FAF9F6] dark:hover:bg-[#1A3029] transition-colors">
               <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-[#E6F4F1] text-[#0E6251] flex items-center justify-center">
+                <div class="w-9 h-9 rounded-xl bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] flex items-center justify-center">
                   <i data-lucide="package" class="w-4 h-4"></i>
                 </div>
                 <div>
-                  <p class="text-xs font-extrabold text-[#1A2421]">سجل الطلبات</p>
-                  <p class="text-[11px] text-[#7A8682]">${appState.orders.length} طلبات مسجلة</p>
+                  <p class="text-xs font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${t('orders_history')}</p>
+                  <p class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8]">${appState.orders.length} ${t('orders_count_suffix')}</p>
                 </div>
               </div>
-              <i data-lucide="chevron-left" class="w-4 h-4 text-[#7A8682]"></i>
+              <i data-lucide="${chevronIcon}" class="w-4 h-4 text-[#7A8682]"></i>
             </button>
 
-            <button onclick="openChat('support')" class="w-full p-4 flex items-center justify-between text-right hover:bg-[#FAF9F6] transition-colors rounded-b-[22px]">
+            <!-- Help & Support -->
+            <button onclick="openChat('support')" class="w-full p-4 flex items-center justify-between text-start hover:bg-[#FAF9F6] dark:hover:bg-[#1A3029] transition-colors rounded-b-[22px]">
               <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-[#E6F4F1] text-[#0E6251] flex items-center justify-center">
+                <div class="w-9 h-9 rounded-xl bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] flex items-center justify-center">
                   <i data-lucide="headphones" class="w-4 h-4"></i>
                 </div>
                 <div>
-                  <p class="text-xs font-extrabold text-[#1A2421]">مركز المساعدة والدعم</p>
-                  <p class="text-[11px] text-[#7A8682]">تواصل مباشرة مع فريق بحرنا</p>
+                  <p class="text-xs font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${t('help_center')}</p>
+                  <p class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8]">${t('help_sub')}</p>
                 </div>
               </div>
-              <i data-lucide="chevron-left" class="w-4 h-4 text-[#7A8682]"></i>
+              <i data-lucide="${chevronIcon}" class="w-4 h-4 text-[#7A8682]"></i>
             </button>
           </div>
 
-          <!-- Logout Button -->
+          <!-- Sign Out -->
           <button
             onclick="logoutUser()"
-            class="w-full h-12 rounded-2xl bg-white border border-[#F5EBE9] text-[#A85A52] hover:bg-[#F5EBE9]/50 font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+            class="w-full h-12 rounded-2xl bg-white dark:bg-[#162822] border border-[#F5EBE9] dark:border-[#3A2220] text-[#A85A52] dark:text-[#F87171] hover:bg-[#F5EBE9]/50 font-bold text-xs flex items-center justify-center gap-2 transition-colors"
           >
             <i data-lucide="log-out" class="w-4 h-4"></i>
-            <span>تسجيل الخروج</span>
+            <span>${t('logout_btn')}</span>
           </button>
         </div>
       `;
@@ -1563,7 +2216,8 @@
 
     function logoutUser() {
       appState.user.isLoggedIn = false;
-      showToast('تم تسجيل الخروج');
+      saveState();
+      showToast(t('logout_btn'));
       navigateTo('onboarding');
     }
 
@@ -1571,19 +2225,19 @@
     // 8. MASTER RENDER CONTROLLER
     // ==========================================
     function renderApp(keepFocus = false) {
+      applyThemeAndLang();
+
       const container = document.getElementById('screen-container');
       const bottomNav = document.getElementById('bottom-nav');
-      const activeElId = keepFocus && document.activeElement ? document.activeElement.tagName : null;
+      const activeTag = keepFocus && document.activeElement ? document.activeElement.tagName : null;
       const cursorPos = keepFocus && document.activeElement ? document.activeElement.selectionStart : null;
 
-      // Toggle Bottom Navigation visibility
       if (appState.currentScreen === 'onboarding') {
         bottomNav.classList.add('hidden');
       } else {
         bottomNav.classList.remove('hidden');
       }
 
-      // Render active screen HTML
       switch (appState.currentScreen) {
         case 'onboarding':
           container.innerHTML = renderOnboarding();
@@ -1602,26 +2256,29 @@
           break;
       }
 
-      // Update Bottom Navigation Active Styling
+      // Translate static bottom nav labels
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.getAttribute('data-i18n'));
+      });
+
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const tab = btn.getAttribute('data-tab');
         const iconWrap = btn.querySelector('.nav-icon-wrap');
         if (tab === appState.currentScreen) {
-          btn.classList.add('text-[#0E6251]');
-          btn.classList.remove('text-[#7A8682]');
-          iconWrap.classList.add('bg-[#E6F4F1]');
+          btn.classList.add('text-[#0E7C5B]', 'dark:text-[#34D399]');
+          btn.classList.remove('text-[#7A8682]', 'dark:text-[#9BB0A8]');
+          iconWrap.classList.add('bg-[#E6F5F0]', 'dark:bg-[#162E26]');
         } else {
-          btn.classList.remove('text-[#0E6251]');
-          btn.classList.add('text-[#7A8682]');
-          iconWrap.classList.remove('bg-[#E6F4F1]');
+          btn.classList.remove('text-[#0E7C5B]', 'dark:text-[#34D399]');
+          btn.classList.add('text-[#7A8682]', 'dark:text-[#9BB0A8]');
+          iconWrap.classList.remove('bg-[#E6F5F0]', 'dark:bg-[#162E26]');
         }
       });
 
       updateNavBadges();
       lucide.createIcons();
 
-      // Restore search input focus if typing
-      if (keepFocus && activeElId === 'INPUT') {
+      if (keepFocus && activeTag === 'INPUT') {
         const input = container.querySelector('input[type="text"]');
         if (input) {
           input.focus();
@@ -1629,14 +2286,12 @@
         }
       }
 
-      // Auto-scroll chat to bottom if active
       const chatBox = document.getElementById('chat-messages-box');
       if (chatBox) {
         chatBox.scrollTop = chatBox.scrollHeight;
       }
     }
 
-    // Initialize Application on Load
     window.addEventListener('DOMContentLoaded', () => {
       renderApp();
     });
