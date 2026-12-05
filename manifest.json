@@ -1,7 +1,7 @@
 {
   "name": "بحرنا | خيرات بحرنا لباب دارك",
   "short_name": "بحرنا",
-  "description": "اطلب الأسماك وفواكه البحر الطازجة من سواحل الجزائر وتوصيل مبرد لباب دارك.",
+  "description": "منصة وطنية لبيع وتوصيل الأسماك وفواكه البحر الطازجة في الجزائر",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -9,18 +9,18 @@
   "dir": "rtl",
   "lang": "ar",
   "background_color": "#FAF9F6",
-  "theme_color": "#0E6251",
+  "theme_color": "#0E7C5B",
   "icons": [
     {
-      "src": "./images.jpg",
+      "src": "./Premium Seafood Marketplace Icon.png",
       "sizes": "192x192",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./images.jpg",
+      "src": "./Premium Seafood Marketplace Icon.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
