@@ -9,6 +9,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0E7C5B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="./Premium Seafood Marketplace Icon.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="./Premium Seafood Marketplace Icon.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="./Premium Seafood Marketplace Icon.png" />
+<meta name="theme-color" content="#0E7C5B" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="بحرنا" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -76,10 +89,8 @@
 </head>
 <body class="min-h-screen flex items-center justify-center sm:py-5 bg-gradient-to-br from-[#DDE5E2] via-[#E8ECEA] to-[#D4DFDB] dark:from-[#070D0B] dark:via-[#0D1915] dark:to-[#09120F]">
 
-  <!-- Mobile App Container Frame (No top status bar) -->
   <div id="app-shell" class="relative w-full sm:w-[412px] h-[100dvh] sm:h-[844px] bg-[#FAF9F6] dark:bg-[#0F1B17] sm:rounded-[38px] sm:border-[8px] sm:border-[#1A2421] dark:sm:border-[#1E2E28] shadow-phone overflow-hidden flex flex-col transition-colors duration-200">
 
-    <!-- Toast Notification Banner -->
     <div id="toast-banner" class="pointer-events-none absolute top-4 left-4 right-4 z-50 flex justify-center transition-all duration-300 opacity-0 -translate-y-4">
       <div class="bg-[#0A4E3A] dark:bg-[#12926C] text-white px-4 py-2.5 rounded-2xl shadow-lg flex items-center gap-2.5 text-xs font-semibold border border-white/15">
         <span class="w-2 h-2 rounded-full bg-[#4ADE80]"></span>
@@ -87,12 +98,8 @@
       </div>
     </div>
 
-    <!-- Main Dynamic Viewport -->
-    <main id="screen-container" class="flex-1 overflow-y-auto custom-scroll relative pt-2">
-      <!-- Screens rendered here -->
-    </main>
+    <main id="screen-container" class="flex-1 overflow-y-auto custom-scroll relative pt-2"></main>
 
-    <!-- Bottom Navigation Bar -->
     <nav id="bottom-nav" class="hidden shrink-0 bg-white/95 dark:bg-[#13221D]/95 backdrop-blur-md border-t border-[#ECEBE6] dark:border-[#21362E] px-4 pt-2 pb-5 sm:pb-4 z-30 transition-colors">
       <div class="grid grid-cols-4 gap-1">
         <button onclick="navigateTo('store')" data-tab="store" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all">
@@ -127,20 +134,30 @@
       </div>
     </nav>
 
-    <!-- Modals & Drawers Layer -->
     <div id="modal-overlay" class="hidden absolute inset-0 bg-black/55 backdrop-blur-[2px] z-40 flex flex-col justify-end transition-opacity">
-      <div id="modal-content" class="bg-[#FAF9F6] dark:bg-[#13221D] text-[#1A2421] dark:text-[#ECFDF5] rounded-t-[28px] max-h-[88%] flex flex-col shadow-2xl overflow-hidden animate-fade-in border-t border-[#ECEBE6] dark:border-[#21362E]">
-        <!-- Dynamic Modal Content -->
-      </div>
+      <div id="modal-content" class="bg-[#FAF9F6] dark:bg-[#13221D] text-[#1A2421] dark:text-[#ECFDF5] rounded-t-[28px] max-h-[88%] flex flex-col shadow-2xl overflow-hidden animate-fade-in border-t border-[#ECEBE6] dark:border-[#21362E]"></div>
     </div>
 
-    <!-- Bottom Home Indicator -->
     <div class="shrink-0 h-4 bg-white dark:bg-[#13221D] flex items-center justify-center sm:rounded-b-[30px] transition-colors">
       <div class="w-28 h-1 bg-[#1A2421]/20 dark:bg-white/20 rounded-full"></div>
     </div>
   </div>
 
   <script>
+    // ==========================================
+    // 0. SUPABASE CONNECTION CONFIG
+    // ==========================================
+    const SUPABASE_URL = 'https://oalscdscpkpxcebuilma.supabase.co';
+    const SUPABASE_KEY = 'YOUR_SUPABASE_PUBLISHABLE_KEY'; // ضع هنا Publishable key من Supabase
+
+    const sbClient = (window.supabase && SUPABASE_KEY !== 'YOUR_SUPABASE_PUBLISHABLE_KEY')
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+      : null;
+
+    function isDbReady() {
+      return Boolean(sbClient);
+    }
+
     // ==========================================
     // 1. TRANSLATIONS & 69 ALGERIAN WILAYAS
     // ==========================================
@@ -155,16 +172,23 @@
         fresh_badge: 'صيد يومي طازج 100%',
         welcome_title: 'مرحباً بيك في بحرنا',
         welcome_sub: 'سجّل واطلب الطازج من سواحل الجزائر',
+        mode_signup: 'حساب جديد',
+        mode_login: 'تسجيل الدخول',
         full_name: 'الاسم الكامل',
         full_name_ph: 'اكتب اسمك الكامل',
         phone_number: 'رقم الهاتف',
-        wilaya_label: 'الولاية',
-        choose_wilaya: 'اختر ولايتك',
-        create_account: 'إنشاء حساب',
+        wilaya_label: 'الولاية (69 ولاية)',
+        choose_wilaya: 'اختر ولايتك من بين 69 ولاية',
+        create_account: 'إنشاء حساب وحفظه',
         login_btn: 'تسجيل الدخول',
         have_account: 'عندك حساب؟ تسجيل الدخول',
         new_account: 'مستخدم جديد؟ إنشاء حساب',
         otp_note: 'نرسلولك رمز تأكيد على رقم هاتفك.\nبالتسجيل، توافق على شروط الاستخدام والخصوصية.',
+        err_name_short: 'يرجى إدخال الاسم الكامل (حرفان على الأقل).',
+        err_phone_invalid: 'رقم الهاتف غير صحيح، أدخل رقماً جزائرياً صالحاً (9 أرقام على الأقل).',
+        err_wilaya_missing: 'يرجى اختيار الولاية من القائمة.',
+        err_account_not_found: 'هذا الحساب غير موجود! تأكد من رقم الهاتف أو انتقل إلى إنشاء حساب جديد.',
+        err_account_exists: 'هذا الرقم مسجل مسبقاً باسم ({name}). اختر "تسجيل الدخول" أو أدخل رقماً آخر.',
         deliver_to: 'التوصيل إلى:',
         search_store_ph: 'واش حاب تطلب اليوم؟',
         cat_all: 'الكل',
@@ -176,6 +200,22 @@
         hero_sub: 'توصيل مبرد • دفع عند الاستلام',
         fresh_today: 'الطازج اليوم',
         view_all: 'عرض الكل',
+        add_post_btn: 'إضافة بوست',
+        post_modal_title: 'نشر بوست صيد جديد',
+        post_modal_sub: 'يُحفظ مباشرة في Supabase ويظهر في المتجر',
+        post_title_label: 'اسم المنتج / البوست',
+        post_title_ph: 'مثال: روجي طازج أو قمرون عنابة',
+        post_origin_label: 'الميناء أو المصدر',
+        post_origin_ph: 'مثال: ميناء القالة • صيد صباحي',
+        post_price_label: 'السعر للكيلوغرام (دج)',
+        post_cat_label: 'التصنيف',
+        post_badge_label: 'شارة العرض (اختياري)',
+        post_badge_ph: 'مثال: صيد الآن',
+        post_img_label: 'رابط صورة (اختياري)',
+        post_img_ph: 'https://... أو اتركه فارغاً لصورة تلقائية',
+        post_submit_btn: 'نشر البوست وحفظه',
+        post_saved_toast: 'تم نشر البوست وحفظه في Supabase',
+        post_err_fields: 'يرجى إدخال اسم البوست، المصدر، وسعر صحيح أكبر من 0.',
         no_results: 'ما لقيناش نتائج مطابقة لبحثك',
         try_another: 'جرب كلمة أخرى أو تصفح جميع الأصناف',
         show_all: 'إظهار الكل',
@@ -249,12 +289,13 @@
         language_sub: 'العربية (RTL) / English (LTR)',
         logout_btn: 'تسجيل الخروج',
         account_found: 'الحساب موجود مسبقاً:',
-        account_not_found: 'رقم جديد، سيتم إنشاء حساب جديد وحفظه تلقائياً',
+        account_not_found: 'رقم غير مسجل بعد',
         login_success: 'تم تسجيل الدخول بنجاح',
-        signup_success: 'تم إنشاء الحساب وحفظه بنجاح',
+        signup_success: 'تم إنشاء الحساب وحفظه في قاعدة البيانات',
         order_confirmed: 'تم تأكيد طلبك بنجاح!',
         currency: 'دج',
-        choose_delivery_wilaya: 'اختر ولاية التوصيل',
+        choose_delivery_wilaya: 'اختر ولاية التوصيل (كل الولايات 01 - 69)',
+        search_wilaya_ph: 'ابحث بالاسم أو رقم الولاية (مثال: 16 أو وهران)...',
         cold_delivery_sub: 'نوصلولك صيد اليوم مبرد لباب دارك'
       },
       en: {
@@ -267,16 +308,23 @@
         fresh_badge: '100% Daily Fresh Catch',
         welcome_title: 'Welcome to Bahrna',
         welcome_sub: 'Sign up & order fresh catch from Algeria’s coast',
+        mode_signup: 'Create Account',
+        mode_login: 'Sign In',
         full_name: 'Full Name',
         full_name_ph: 'Enter your full name',
         phone_number: 'Phone Number',
-        wilaya_label: 'Wilaya (Province)',
-        choose_wilaya: 'Select your wilaya',
-        create_account: 'Create Account',
+        wilaya_label: 'Wilaya (All 69 Provinces)',
+        choose_wilaya: 'Select your wilaya (01 - 69)',
+        create_account: 'Create & Save Account',
         login_btn: 'Sign In',
         have_account: 'Already have an account? Sign in',
         new_account: 'New here? Create an account',
         otp_note: 'We will send a verification code to your phone.\nBy signing up, you agree to our Terms & Privacy Policy.',
+        err_name_short: 'Please enter your full name (at least 2 characters).',
+        err_phone_invalid: 'Invalid phone number. Enter a valid Algerian number (at least 9 digits).',
+        err_wilaya_missing: 'Please select a wilaya from the list.',
+        err_account_not_found: 'Account not found! Check the phone number or create a new account.',
+        err_account_exists: 'This number is already registered under ({name}). Switch to Sign In or use another number.',
         deliver_to: 'Deliver to:',
         search_store_ph: 'What seafood do you want today?',
         cat_all: 'All',
@@ -288,6 +336,22 @@
         hero_sub: 'Chilled delivery • Cash on delivery',
         fresh_today: 'Fresh Today',
         view_all: 'View All',
+        add_post_btn: 'Add Post',
+        post_modal_title: 'Create New Catch Post',
+        post_modal_sub: 'Saved directly to Supabase & shown in the store',
+        post_title_label: 'Product / Post Title',
+        post_title_ph: 'e.g. Fresh Red Mullet or Shrimp',
+        post_origin_label: 'Harbor or Origin',
+        post_origin_ph: 'e.g. El Kala Port • Morning catch',
+        post_price_label: 'Price per kg (DZD)',
+        post_cat_label: 'Category',
+        post_badge_label: 'Badge (Optional)',
+        post_badge_ph: 'e.g. Fresh Now',
+        post_img_label: 'Image URL (Optional)',
+        post_img_ph: 'https://... or leave empty for default photo',
+        post_submit_btn: 'Publish & Save Post',
+        post_saved_toast: 'Post published & saved to Supabase',
+        post_err_fields: 'Please fill in the title, origin, and a valid price above 0.',
         no_results: 'No matching seafood found',
         try_another: 'Try another search term or browse all categories',
         show_all: 'Show All',
@@ -361,17 +425,17 @@
         language_sub: 'العربية (RTL) / English (LTR)',
         logout_btn: 'Sign Out',
         account_found: 'Existing account found:',
-        account_not_found: 'New phone number — account will be saved automatically',
+        account_not_found: 'Number not registered yet',
         login_success: 'Signed in successfully',
-        signup_success: 'Account created and saved',
+        signup_success: 'Account created & saved in database',
         order_confirmed: 'Order confirmed!',
         currency: 'DZD',
-        choose_delivery_wilaya: 'Select Delivery Wilaya',
+        choose_delivery_wilaya: 'Select Delivery Wilaya (All 69 Wilayas)',
+        search_wilaya_ph: 'Search by wilaya name or code (e.g. 16 or Oran)...',
         cold_delivery_sub: 'Chilled daily catch delivered to your door'
       }
     };
 
-    // All 69 Algerian Wilayas with bilingual names & chilled shipping fees (DZD)
     const WILAYAS_69 = [
       { code: '01', ar: 'أدرار', en: 'Adrar', fee: 900 },
       { code: '02', ar: 'الشلف', en: 'Chlef', fee: 450 },
@@ -388,7 +452,7 @@
       { code: '13', ar: 'تلمسان', en: 'Tlemcen', fee: 600 },
       { code: '14', ar: 'تيارت', en: 'Tiaret', fee: 600 },
       { code: '15', ar: 'تيزي وزو', en: 'Tizi Ouzou', fee: 450 },
-      { code: '16', ar: 'الجزائر الوسطى، الجزائر', en: 'Algiers Center, Algiers', fee: 300 },
+      { code: '16', ar: 'الجزائر', en: 'Algiers', fee: 300 },
       { code: '17', ar: 'الجلفة', en: 'Djelfa', fee: 700 },
       { code: '18', ar: 'جيجل', en: 'Jijel', fee: 450 },
       { code: '19', ar: 'سطيف', en: 'Sétif', fee: 550 },
@@ -440,11 +504,11 @@
       { code: '65', ar: 'عين وسارة', en: 'Aïn Oussara', fee: 650 },
       { code: '66', ar: 'مسعد', en: 'Messaad', fee: 750 },
       { code: '67', ar: 'قصر البخاري', en: 'Ksar El Boukhari', fee: 500 },
-      { code: '68', ar: 'العلمـة', en: 'El Eulma', fee: 550 },
+      { code: '68', ar: 'العلمة', en: 'El Eulma', fee: 550 },
       { code: '69', ar: 'الأبيض سيدي الشيخ', en: 'El Abiodh Sidi Cheikh', fee: 850 }
     ];
 
-    const PRODUCTS = [
+    const DEFAULT_PRODUCTS = [
       {
         id: 'sardine',
         name: { ar: 'سردين طازج', en: 'Fresh Sardines' },
@@ -507,32 +571,30 @@
       }
     ];
 
-    const STORAGE_KEY = 'bahrna_app_v3';
+    const STORAGE_KEY = 'bahrna_app_v7';
+    let authMode = 'signup';
 
     function normalizePhone(raw) {
-      return (raw || '').replace(/\D/g, '');
+      let digits = (raw || '').replace(/\D/g, '');
+      if (digits.startsWith('213')) digits = digits.slice(3);
+      if (digits.startsWith('0') && digits.length === 10) digits = digits.slice(1);
+      return digits;
     }
 
     function getDefaultState() {
       return {
-        lang: 'ar', // 'ar' | 'en'
+        lang: 'ar',
         darkMode: false,
         currentScreen: 'onboarding',
-        accounts: [
-          {
-            name: 'أمير بن علي',
-            phone: '554128930',
-            displayPhone: '554 12 89 30',
-            wilayaCode: '16'
-          }
-        ],
+        accounts: [],
         user: {
-          name: 'أمير بن علي',
-          phone: '554128930',
-          displayPhone: '554 12 89 30',
+          name: '',
+          phone: '',
+          displayPhone: '',
           wilayaCode: '16',
           isLoggedIn: false
         },
+        customPosts: [],
         cart: [
           { productId: 'sardine', qty: 2, prep: 'gutted' }
         ],
@@ -547,7 +609,7 @@
         orders: [
           {
             id: 'DZ-1042',
-            date: { ar: '27 نوفمبر 2026 • 11:20', en: 'Nov 27, 2026 • 11:20' },
+            date: { ar: '11:20', en: '11:20' },
             statusKey: 'on_way',
             statusType: 'active',
             itemName: { ar: 'سردين طازج', en: 'Fresh Sardines' },
@@ -559,30 +621,6 @@
             image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=300&q=80',
             driverName: { ar: 'كريم منصوري', en: 'Karim Mansouri' },
             vehicle: { ar: 'شاحنة مبردة • 16-4029', en: 'Chilled van • 16-4029' }
-          },
-          {
-            id: 'DZ-1028',
-            date: { ar: '24 نوفمبر 2026', en: 'Nov 24, 2026' },
-            statusKey: 'delivered',
-            statusType: 'past',
-            itemName: { ar: 'قمرون طازج • 1 كغ', en: 'Fresh Shrimp • 1 kg' },
-            itemDetails: { ar: '2,700 دج • شامل التوصيل', en: '2,700 DZD • Incl. delivery' },
-            productId: 'shrimp',
-            qty: 1,
-            totalPrice: 2700,
-            image: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=300&q=80'
-          },
-          {
-            id: 'DZ-1015',
-            date: { ar: '20 نوفمبر 2026', en: 'Nov 20, 2026' },
-            statusKey: 'cancelled',
-            statusType: 'past',
-            itemName: { ar: 'دوراد ملكي • 1 كغ', en: 'Royal Sea Bream • 1 kg' },
-            itemDetails: { ar: 'تم إلغاء الطلب بطلب من الزبون', en: 'Cancelled upon customer request' },
-            productId: 'dorade',
-            qty: 1,
-            totalPrice: 2150,
-            image: 'https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=300&q=80'
           }
         ],
         conversations: [
@@ -610,19 +648,6 @@
             messages: [
               { from: 'them', text: { ar: 'مرحبا بيك في بحرنا! كيفاش نقدرو نعاونوك اليوم؟', en: 'Welcome to Bahrna! How can we help you today?' }, time: '10:15' }
             ]
-          },
-          {
-            id: 'fisherman-bouharoun',
-            sender: { ar: 'صيادة بوهارون', en: 'Bouharoun Fishery' },
-            time: { ar: 'أمس', en: 'Yesterday' },
-            preview: { ar: 'شكراً على ثقتك، بالصحة والراحة', en: 'Thank you for your trust, bon appétit!' },
-            tag: { ar: 'بخصوص الطلب #DZ-1028', en: 'Order #DZ-1028' },
-            unread: 0,
-            icon: 'store',
-            messages: [
-              { from: 'them', text: { ar: 'تم تجهيز القمرون الطازج من ميناء بوهارون بعناية.', en: 'Fresh shrimp prepared with care from Bouharoun port.' }, time: '14:10' },
-              { from: 'them', text: { ar: 'شكراً على ثقتك، بالصحة والراحة', en: 'Thank you for your trust, bon appétit!' }, time: '16:30' }
-            ]
           }
         ]
       };
@@ -633,7 +658,14 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return getDefaultState();
         const parsed = JSON.parse(raw);
-        return { ...getDefaultState(), ...parsed };
+        const def = getDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          accounts: Array.isArray(parsed.accounts) ? parsed.accounts : [],
+          customPosts: Array.isArray(parsed.customPosts) ? parsed.customPosts : [],
+          user: { ...def.user, ...(parsed.user || {}) }
+        };
       } catch (_) {
         return getDefaultState();
       }
@@ -641,10 +673,244 @@
 
     const appState = loadState();
 
+    function getAllProducts() {
+      return [...appState.customPosts, ...DEFAULT_PRODUCTS];
+    }
+
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (_) {}
+    }
+
+    // ==========================================
+    // SUPABASE DATA SYNC FUNCTIONS
+    // ==========================================
+    function mapDbPostToProduct(row) {
+      return {
+        id: 'post_' + row.id,
+        name: { ar: row.title_ar, en: row.title_en || row.title_ar },
+        origin: { ar: row.origin_ar, en: row.origin_en || row.origin_ar },
+        price: Number(row.price) || 1000,
+        categoryKey: row.category_key || 'fish',
+        badge: { ar: row.badge_ar || 'بوست جديد', en: row.badge_en || 'New Post' },
+        image: row.image_url || 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80',
+        fallback: 'https://placehold.co/400x300/0E7C5B/FFFFFF?text=Catch'
+      };
+    }
+
+    async function syncPostsFromSupabase() {
+      if (!isDbReady()) return;
+      try {
+        const { data, error } = await sbClient
+          .from('posts')
+          .select('*')
+          .order('created_at', { ascending: false });
+        if (error || !Array.isArray(data)) return;
+        appState.customPosts = data.map(mapDbPostToProduct);
+        saveState();
+        renderApp(true);
+      } catch (err) {
+        console.warn('Supabase posts sync skipped:', err);
+      }
+    }
+
+    async function insertPostToSupabase(postPayload) {
+      if (!isDbReady()) return null;
+      try {
+        const { data, error } = await sbClient
+          .from('posts')
+          .insert(postPayload)
+          .select()
+          .single();
+        if (error) {
+          console.warn('Supabase post insert error:', error);
+          return null;
+        }
+        return data;
+      } catch (err) {
+        console.warn('Supabase post insert exception:', err);
+        return null;
+      }
+    }
+
+    async function syncUsersFromSupabase() {
+      if (!isDbReady()) return;
+      try {
+        const { data, error } = await sbClient.from('users').select('*');
+        if (error || !Array.isArray(data)) return;
+        data.forEach(row => {
+          const clean = normalizePhone(row.phone);
+          if (!clean) return;
+          const idx = appState.accounts.findIndex(a => normalizePhone(a.phone) === clean);
+          const mapped = {
+            name: row.name,
+            phone: clean,
+            displayPhone: row.phone,
+            wilayaCode: row.wilaya_code || '16'
+          };
+          if (idx > -1) appState.accounts[idx] = { ...appState.accounts[idx], ...mapped };
+          else appState.accounts.push(mapped);
+        });
+        saveState();
+        renderApp(true);
+      } catch (err) {
+        console.warn('Supabase users sync skipped:', err);
+      }
+    }
+
+    async function upsertUserToSupabase(account) {
+      if (!isDbReady()) return;
+      try {
+        await sbClient.from('users').upsert(
+          {
+            name: account.name,
+            phone: account.phone,
+            wilaya_code: account.wilayaCode
+          },
+          { onConflict: 'phone' }
+        );
+      } catch (err) {
+        console.warn('Supabase user upsert error:', err);
+      }
+    }
+
+    async function insertOrderToSupabase(orderRow) {
+      if (!isDbReady()) return;
+      try {
+        await sbClient.from('orders').insert(orderRow);
+      } catch (err) {
+        console.warn('Supabase order insert error:', err);
+      }
+    }
+
+    async function insertMessageToSupabase(msgRow) {
+      if (!isDbReady()) return;
+      try {
+        await sbClient.from('messages').insert(msgRow);
+      } catch (err) {
+        console.warn('Supabase message insert error:', err);
+      }
+    }
+
+    // ==========================================
+    // ACCOUNT FUNCTIONS & ERROR HANDLING
+    // ==========================================
+    function getAccountByPhone(rawPhone) {
+      const clean = normalizePhone(rawPhone);
+      if (!clean) return null;
+      return appState.accounts.find(acc => normalizePhone(acc.phone) === clean) || null;
+    }
+
+    function saveAccountRecord(record) {
+      const clean = normalizePhone(record.phone);
+      const idx = appState.accounts.findIndex(acc => normalizePhone(acc.phone) === clean);
+      const normalizedRecord = {
+        name: record.name.trim(),
+        phone: clean,
+        displayPhone: record.displayPhone || clean,
+        wilayaCode: record.wilayaCode
+      };
+      if (idx > -1) {
+        appState.accounts[idx] = { ...appState.accounts[idx], ...normalizedRecord };
+      } else {
+        appState.accounts.push(normalizedRecord);
+      }
+      saveState();
+      upsertUserToSupabase(normalizedRecord);
+      return normalizedRecord;
+    }
+
+    function setActiveSession(account) {
+      appState.user = {
+        name: account.name,
+        phone: account.phone,
+        displayPhone: account.displayPhone,
+        wilayaCode: account.wilayaCode,
+        isLoggedIn: true
+      };
+      saveState();
+    }
+
+    function authenticateAccount({ name, phoneRaw, wilayaCode, mode }) {
+      const cleanPhone = normalizePhone(phoneRaw);
+      const trimmedName = (name || '').trim();
+      const existing = getAccountByPhone(cleanPhone);
+
+      if (!cleanPhone || cleanPhone.length < 9) {
+        return { ok: false, field: 'phone', error: t('err_phone_invalid') };
+      }
+
+      if (mode === 'login') {
+        if (!existing) {
+          return { ok: false, field: 'phone', error: t('err_account_not_found') };
+        }
+        const loggedInAccount = saveAccountRecord({
+          ...existing,
+          name: trimmedName || existing.name,
+          displayPhone: (phoneRaw || '').trim() || existing.displayPhone,
+          wilayaCode: wilayaCode || existing.wilayaCode
+        });
+        setActiveSession(loggedInAccount);
+        return { ok: true, account: loggedInAccount };
+      }
+
+      if (existing) {
+        return {
+          ok: false,
+          field: 'phone',
+          error: t('err_account_exists').replace('{name}', existing.name)
+        };
+      }
+
+      if (trimmedName.length < 2) {
+        return { ok: false, field: 'name', error: t('err_name_short') };
+      }
+
+      if (!wilayaCode) {
+        return { ok: false, field: 'wilaya', error: t('err_wilaya_missing') };
+      }
+
+      const createdAccount = saveAccountRecord({
+        name: trimmedName,
+        phone: cleanPhone,
+        displayPhone: (phoneRaw || '').trim(),
+        wilayaCode
+      });
+      setActiveSession(createdAccount);
+      return { ok: true, account: createdAccount };
+    }
+
+    function showAuthError(message, field = null) {
+      const box = document.getElementById('auth-error-box');
+      const text = document.getElementById('auth-error-text');
+      const nameInput = document.getElementById('input-name');
+      const phoneWrap = document.getElementById('phone-input-wrap');
+      const wilayaSelect = document.getElementById('input-wilaya');
+
+      [nameInput, phoneWrap, wilayaSelect].forEach(el => {
+        if (el) el.classList.remove('border-red-500', 'ring-2', 'ring-red-500/20');
+      });
+
+      if (field === 'name' && nameInput) nameInput.classList.add('border-red-500', 'ring-2', 'ring-red-500/20');
+      else if (field === 'phone' && phoneWrap) phoneWrap.classList.add('border-red-500', 'ring-2', 'ring-red-500/20');
+      else if (field === 'wilaya' && wilayaSelect) wilayaSelect.classList.add('border-red-500', 'ring-2', 'ring-red-500/20');
+
+      if (box && text) {
+        text.textContent = message;
+        box.classList.remove('hidden');
+      }
+    }
+
+    function clearAuthError() {
+      const box = document.getElementById('auth-error-box');
+      const nameInput = document.getElementById('input-name');
+      const phoneWrap = document.getElementById('phone-input-wrap');
+      const wilayaSelect = document.getElementById('input-wilaya');
+      [nameInput, phoneWrap, wilayaSelect].forEach(el => {
+        if (el) el.classList.remove('border-red-500', 'ring-2', 'ring-red-500/20');
+      });
+      if (box) box.classList.add('hidden');
     }
 
     // ==========================================
@@ -671,19 +937,15 @@
     }
 
     function formatPrice(num) {
-      const curr = t('currency');
-      return `${Number(num).toLocaleString('en-US')} ${curr}`;
+      return `${Number(num).toLocaleString('en-US')} ${t('currency')}`;
     }
 
     function applyThemeAndLang() {
       const htmlEl = document.documentElement;
       htmlEl.lang = appState.lang;
       htmlEl.dir = appState.lang === 'ar' ? 'rtl' : 'ltr';
-      if (appState.darkMode) {
-        htmlEl.classList.add('dark');
-      } else {
-        htmlEl.classList.remove('dark');
-      }
+      if (appState.darkMode) htmlEl.classList.add('dark');
+      else htmlEl.classList.remove('dark');
       document.title = appState.lang === 'ar'
         ? 'بحرنا | خيرات بحرنا لباب دارك'
         : 'Bahrna | Fresh Coastal Catch to Your Doorstep';
@@ -713,7 +975,7 @@
       window.toastTimer = setTimeout(() => {
         banner.classList.add('opacity-0', '-translate-y-4');
         banner.classList.remove('opacity-100', 'translate-y-0');
-      }, 2400);
+      }, 2500);
     }
 
     function getCartCount() {
@@ -737,9 +999,7 @@
       }
       const activeOrdersCount = appState.orders.filter(o => o.statusType === 'active').length;
       const orderDot = document.getElementById('nav-orders-badge');
-      if (orderDot) {
-        orderDot.classList.toggle('hidden', activeOrdersCount === 0);
-      }
+      if (orderDot) orderDot.classList.toggle('hidden', activeOrdersCount === 0);
     }
 
     function navigateTo(screen) {
@@ -759,8 +1019,7 @@
     }
 
     function closeModal() {
-      const overlay = document.getElementById('modal-overlay');
-      overlay.classList.add('hidden');
+      document.getElementById('modal-overlay').classList.add('hidden');
     }
 
     document.getElementById('modal-overlay').addEventListener('click', (e) => {
@@ -768,7 +1027,7 @@
     });
 
     // ==========================================
-    // 3. SCREEN 1: ONBOARDING & ACCOUNT CHECK
+    // 3. SCREEN 1: ONBOARDING & ACCOUNT AUTH
     // ==========================================
     function renderTopControls() {
       return `
@@ -790,67 +1049,101 @@
             </button>
           </div>
 
-          <button
-            type="button"
-            onclick="toggleDarkMode()"
-            class="w-9 h-9 rounded-xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] flex items-center justify-center text-[#1A2421] dark:text-[#ECFDF5] hover:border-[#0E7C5B] transition-colors"
-            aria-label="${t('dark_mode_label')}"
-          >
-            <i data-lucide="${appState.darkMode ? 'sun' : 'moon'}" class="w-4 h-4 text-[#0E7C5B] dark:text-[#34D399]"></i>
-          </button>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2 py-1 rounded-lg text-[10px] font-bold ${isDbReady() ? 'bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399]' : 'bg-[#EFECE6] dark:bg-[#162822] text-[#7A8682]'}">
+              ${isDbReady() ? 'Supabase DB' : 'Local'}
+            </span>
+            <button
+              type="button"
+              onclick="toggleDarkMode()"
+              class="w-9 h-9 rounded-xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] flex items-center justify-center text-[#1A2421] dark:text-[#ECFDF5] hover:border-[#0E7C5B] transition-colors"
+              aria-label="${t('dark_mode_label')}"
+            >
+              <i data-lucide="${appState.darkMode ? 'sun' : 'moon'}" class="w-4 h-4 text-[#0E7C5B] dark:text-[#34D399]"></i>
+            </button>
+          </div>
         </div>
       `;
     }
 
+    function switchAuthMode(nextMode) {
+      authMode = nextMode;
+      renderApp();
+    }
+
     function renderOnboarding() {
+      const isLogin = authMode === 'login';
       return `
         <div class="min-h-full flex flex-col justify-between px-5 pt-1 pb-6 bg-[#FAF9F6] dark:bg-[#0F1B17] animate-fade-in">
           <div>
             ${renderTopControls()}
 
-            <!-- Header Logo -->
-            <div class="text-center mb-3.5">
-              <h1 class="text-[32px] font-extrabold text-[#0E7C5B] dark:text-[#34D399] tracking-tight leading-tight">${t('brand')}</h1>
+            <div class="text-center mb-3">
+              <h1 class="text-[30px] font-extrabold text-[#0E7C5B] dark:text-[#34D399] tracking-tight leading-tight">${t('brand')}</h1>
               <p class="text-xs font-medium text-[#7A8682] dark:text-[#9BB0A8] mt-0.5">${t('tagline')}</p>
             </div>
 
-            <!-- Hero Seafood Image -->
-            <div class="relative rounded-[22px] overflow-hidden shadow-card border border-[#ECEBE6] dark:border-[#21362E] mb-4 h-40 bg-[#E6F5F0] dark:bg-[#162822]">
+            <div class="relative rounded-[20px] overflow-hidden shadow-card border border-[#ECEBE6] dark:border-[#21362E] mb-3.5 h-32 bg-[#E6F5F0] dark:bg-[#162822]">
               <img
                 src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?auto=format&fit=crop&w=900&q=85"
                 onerror="this.src='https://placehold.co/800x400/0E7C5B/FFFFFF?text=Bahrna'"
                 alt="${t('brand')}"
                 class="w-full h-full object-cover"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
-              <div class="absolute bottom-2.5 start-3 bg-white/95 dark:bg-[#13221D]/95 backdrop-blur-sm px-2.5 py-1 rounded-full flex items-center gap-1.5 text-[11px] font-bold text-[#0E7C5B] dark:text-[#34D399]">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
+              <div class="absolute bottom-2 start-3 bg-white/95 dark:bg-[#13221D]/95 backdrop-blur-sm px-2.5 py-1 rounded-full flex items-center gap-1.5 text-[11px] font-bold text-[#0E7C5B] dark:text-[#34D399]">
                 <span class="w-2 h-2 rounded-full bg-[#0E7C5B] dark:bg-[#34D399]"></span>
                 ${t('fresh_badge')}
               </div>
             </div>
 
-            <!-- Welcome Heading -->
-            <div class="text-center mb-4">
-              <h2 class="text-[21px] font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${t('welcome_title')}</h2>
-              <p class="text-[12px] text-[#7A8682] dark:text-[#9BB0A8] mt-0.5">${t('welcome_sub')}</p>
+            <div class="bg-[#EFECE6] dark:bg-[#162822] p-1 rounded-2xl grid grid-cols-2 gap-1 mb-3.5">
+              <button
+                type="button"
+                onclick="switchAuthMode('signup')"
+                class="py-2 rounded-xl text-xs font-extrabold transition-all ${
+                  !isLogin
+                    ? 'bg-white dark:bg-[#1F382F] text-[#0E7C5B] dark:text-[#34D399] shadow-xs'
+                    : 'text-[#7A8682] dark:text-[#9BB0A8]'
+                }"
+              >
+                ${t('mode_signup')}
+              </button>
+              <button
+                type="button"
+                onclick="switchAuthMode('login')"
+                class="py-2 rounded-xl text-xs font-extrabold transition-all ${
+                  isLogin
+                    ? 'bg-white dark:bg-[#1F382F] text-[#0E7C5B] dark:text-[#34D399] shadow-xs'
+                    : 'text-[#7A8682] dark:text-[#9BB0A8]'
+                }"
+              >
+                ${t('mode_login')}
+              </button>
             </div>
 
-            <!-- Form with Live Phone Account Verification -->
-            <form id="signup-form" onsubmit="handleAccountSubmit(event)" class="space-y-3">
-              <div>
-                <label class="block text-xs font-bold text-[#1A2421] dark:text-[#ECFDF5] mb-1 px-1">${t('full_name')}</label>
-                <input
-                  type="text"
-                  id="input-name"
-                  placeholder="${t('full_name_ph')}"
-                  value="${appState.user.isLoggedIn ? appState.user.name : ''}"
-                  class="w-full h-11 px-4 rounded-2xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] text-sm text-[#1A2421] dark:text-[#ECFDF5] placeholder-[#A0ABA7] focus:outline-none focus:border-[#0E7C5B] transition-all"
-                />
-              </div>
+            <div id="auth-error-box" class="hidden mb-3 p-3 rounded-2xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900/70 text-red-700 dark:text-red-300 text-xs font-bold flex items-start gap-2">
+              <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5 text-red-600 dark:text-red-400"></i>
+              <span id="auth-error-text"></span>
+            </div>
+
+            <form id="signup-form" onsubmit="handleAccountSubmit(event)" class="space-y-3" novalidate>
+              ${!isLogin ? `
+                <div>
+                  <label class="block text-xs font-bold text-[#1A2421] dark:text-[#ECFDF5] mb-1 px-1">${t('full_name')}</label>
+                  <input
+                    type="text"
+                    id="input-name"
+                    oninput="clearAuthError()"
+                    placeholder="${t('full_name_ph')}"
+                    class="w-full h-11 px-4 rounded-2xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] text-sm text-[#1A2421] dark:text-[#ECFDF5] placeholder-[#A0ABA7] focus:outline-none focus:border-[#0E7C5B] transition-all"
+                  />
+                </div>
+              ` : ''}
 
               <div>
                 <label class="block text-xs font-bold text-[#1A2421] dark:text-[#ECFDF5] mb-1 px-1">${t('phone_number')}</label>
-                <div class="flex items-center h-11 rounded-2xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] focus-within:border-[#0E7C5B] overflow-hidden transition-all" dir="ltr">
+                <div id="phone-input-wrap" class="flex items-center h-11 rounded-2xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] focus-within:border-[#0E7C5B] overflow-hidden transition-all" dir="ltr">
                   <div class="h-full px-3 bg-[#F4F5F2] dark:bg-[#1C332B] border-r border-[#ECEBE6] dark:border-[#243B32] flex items-center gap-1.5 text-xs font-bold text-[#1A2421] dark:text-[#ECFDF5] select-none">
                     <span>🇩🇿</span>
                     <span>+213</span>
@@ -858,7 +1151,7 @@
                   <input
                     type="tel"
                     id="input-phone"
-                    oninput="checkAccountByPhone(this.value)"
+                    oninput="handlePhoneTyping(this.value)"
                     placeholder="554 12 89 30"
                     class="flex-1 h-full px-3.5 text-sm text-[#1A2421] dark:text-[#ECFDF5] placeholder-[#A0ABA7] focus:outline-none bg-transparent tracking-wider"
                   />
@@ -866,147 +1159,103 @@
                 <div id="account-check-status" class="hidden mt-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5"></div>
               </div>
 
-              <div>
-                <label class="block text-xs font-bold text-[#1A2421] dark:text-[#ECFDF5] mb-1 px-1">${t('wilaya_label')}</label>
-                <div class="relative">
-                  <select
-                    id="input-wilaya"
-                    class="w-full h-11 px-4 rounded-2xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] text-xs font-semibold text-[#1A2421] dark:text-[#ECFDF5] appearance-none focus:outline-none focus:border-[#0E7C5B] transition-all"
-                  >
-                    <option value="" disabled selected>${t('choose_wilaya')}</option>
-                    ${WILAYAS_69.map(w => `<option value="${w.code}">${appState.lang === 'en' ? `${w.code} - ${w.en}` : `${w.code} - ${w.ar}`}</option>`).join('')}
-                  </select>
-                  <i data-lucide="chevron-down" class="w-4 h-4 text-[#7A8682] absolute end-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              ${!isLogin ? `
+                <div>
+                  <div class="flex items-center justify-between mb-1 px-1">
+                    <label class="block text-xs font-bold text-[#1A2421] dark:text-[#ECFDF5]">${t('wilaya_label')}</label>
+                    <button type="button" onclick="openWilayaPicker(true)" class="text-[11px] font-bold text-[#0E7C5B] dark:text-[#34D399] hover:underline">
+                      ${appState.lang === 'ar' ? 'تصفح كل 69 ولاية' : 'Browse all 69'}
+                    </button>
+                  </div>
+                  <div class="relative">
+                    <select
+                      id="input-wilaya"
+                      onchange="clearAuthError()"
+                      class="w-full h-11 px-4 rounded-2xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] text-xs font-semibold text-[#1A2421] dark:text-[#ECFDF5] appearance-none focus:outline-none focus:border-[#0E7C5B] transition-all"
+                    >
+                      <option value="" disabled selected>${t('choose_wilaya')}</option>
+                      ${WILAYAS_69.map(w => `<option value="${w.code}">${appState.lang === 'en' ? `${w.code} - ${w.en} (${w.fee} DZD)` : `${w.code} - ${w.ar} (${w.fee} دج)`}</option>`).join('')}
+                    </select>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-[#7A8682] absolute end-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  </div>
                 </div>
-              </div>
+              ` : ''}
 
               <button
                 type="submit"
                 id="account-submit-btn"
                 class="w-full h-12 mt-1.5 rounded-2xl bg-[#0E7C5B] hover:bg-[#12926C] active:scale-[0.99] text-white font-bold text-[14px] shadow-md shadow-[#0E7C5B]/20 transition-all flex items-center justify-center gap-2"
               >
-                <span>${t('create_account')}</span>
+                <span>${isLogin ? t('login_btn') : t('create_account')}</span>
               </button>
             </form>
           </div>
 
-          <div class="text-center mt-4 pt-2">
+          <div class="text-center mt-3 pt-2">
             <p class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8] leading-relaxed whitespace-pre-line">${t('otp_note')}</p>
             <button
               type="button"
-              onclick="quickLogin()"
-              class="mt-2.5 text-xs font-bold text-[#0E7C5B] dark:text-[#34D399] hover:underline"
+              onclick="switchAuthMode('${isLogin ? 'signup' : 'login'}')"
+              class="mt-2 text-xs font-bold text-[#0E7C5B] dark:text-[#34D399] hover:underline"
             >
-              ${t('have_account')}
+              ${isLogin ? t('new_account') : t('have_account')}
             </button>
           </div>
         </div>
       `;
     }
 
+    function handlePhoneTyping(rawPhone) {
+      clearAuthError();
+      checkAccountByPhone(rawPhone);
+    }
+
     function checkAccountByPhone(rawPhone) {
       const statusBox = document.getElementById('account-check-status');
-      const submitBtn = document.getElementById('account-submit-btn');
-      const nameInput = document.getElementById('input-name');
-      const wilayaSelect = document.getElementById('input-wilaya');
-      if (!statusBox || !submitBtn) return;
-
+      if (!statusBox) return;
       const clean = normalizePhone(rawPhone);
       if (clean.length < 6) {
         statusBox.classList.add('hidden');
-        submitBtn.querySelector('span').textContent = t('create_account');
         return;
       }
-
-      const found = appState.accounts.find(acc => normalizePhone(acc.phone) === clean);
+      const found = getAccountByPhone(clean);
       statusBox.classList.remove('hidden');
-
       if (found) {
         statusBox.className = 'mt-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5 bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399]';
-        statusBox.innerHTML = `<i data-lucide="user-check" class="w-3.5 h-3.5 shrink-0"></i><span>${t('account_found')} ${found.name}</span>`;
-        if (nameInput && !nameInput.value.trim()) nameInput.value = found.name;
-        if (wilayaSelect && found.wilayaCode) wilayaSelect.value = found.wilayaCode;
-        submitBtn.querySelector('span').textContent = t('login_btn');
+        statusBox.innerHTML = `<i data-lucide="user-check" class="w-3.5 h-3.5 shrink-0"></i><span>${t('account_found')} ${found.name} (${getWilayaDisplay(found.wilayaCode)})</span>`;
       } else {
         statusBox.className = 'mt-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1.5 bg-[#EFECE6] dark:bg-[#1A2C26] text-[#7A8682] dark:text-[#9BB0A8]';
-        statusBox.innerHTML = `<i data-lucide="user-plus" class="w-3.5 h-3.5 shrink-0"></i><span>${t('account_not_found')}</span>`;
-        submitBtn.querySelector('span').textContent = t('create_account');
+        statusBox.innerHTML = `<i data-lucide="user-x" class="w-3.5 h-3.5 shrink-0"></i><span>${t('account_not_found')}</span>`;
       }
       lucide.createIcons();
     }
 
     function handleAccountSubmit(e) {
       e.preventDefault();
-      const nameVal = document.getElementById('input-name').value.trim();
-      const phoneRaw = document.getElementById('input-phone').value.trim();
-      const wilayaVal = document.getElementById('input-wilaya').value;
-      const cleanPhone = normalizePhone(phoneRaw);
+      clearAuthError();
+      const nameEl = document.getElementById('input-name');
+      const phoneEl = document.getElementById('input-phone');
+      const wilayaEl = document.getElementById('input-wilaya');
 
-      const existing = cleanPhone
-        ? appState.accounts.find(a => normalizePhone(a.phone) === cleanPhone)
-        : null;
+      const result = authenticateAccount({
+        name: nameEl ? nameEl.value : '',
+        phoneRaw: phoneEl ? phoneEl.value : '',
+        wilayaCode: wilayaEl ? wilayaEl.value : '',
+        mode: authMode
+      });
 
-      if (existing) {
-        const updatedName = nameVal || existing.name;
-        const updatedWilaya = wilayaVal || existing.wilayaCode;
-        existing.name = updatedName;
-        existing.wilayaCode = updatedWilaya;
-        appState.user = {
-          name: updatedName,
-          phone: existing.phone,
-          displayPhone: phoneRaw || existing.displayPhone,
-          wilayaCode: updatedWilaya,
-          isLoggedIn: true
-        };
-        saveState();
-        showToast(`${t('login_success')} • ${updatedName}`);
-        navigateTo('store');
+      if (!result.ok) {
+        showAuthError(result.error, result.field);
         return;
       }
 
-      const finalName = nameVal || (appState.lang === 'ar' ? 'أمير بن علي' : 'Amir Benali');
-      const finalPhone = cleanPhone || '554128930';
-      const finalDisplayPhone = phoneRaw || '554 12 89 30';
-      const finalWilaya = wilayaVal || '16';
-
-      appState.accounts.push({
-        name: finalName,
-        phone: finalPhone,
-        displayPhone: finalDisplayPhone,
-        wilayaCode: finalWilaya
-      });
-
-      appState.user = {
-        name: finalName,
-        phone: finalPhone,
-        displayPhone: finalDisplayPhone,
-        wilayaCode: finalWilaya,
-        isLoggedIn: true
-      };
-
-      saveState();
-      showToast(`${t('signup_success')} • ${finalName}`);
-      navigateTo('store');
-    }
-
-    function quickLogin() {
-      const firstAcc = appState.accounts[0] || {
-        name: 'أمير بن علي',
-        phone: '554128930',
-        displayPhone: '554 12 89 30',
-        wilayaCode: '16'
-      };
-      appState.user = {
-        ...firstAcc,
-        isLoggedIn: true
-      };
-      saveState();
-      showToast(t('login_success'));
+      const successMsg = authMode === 'login' ? t('login_success') : t('signup_success');
+      showToast(`${successMsg} • ${result.account.name}`);
       navigateTo('store');
     }
 
     // ==========================================
-    // 4. SCREEN 2: MAIN STORE (المتجر)
+    // 4. SCREEN 2: MAIN STORE & CREATE POST (المتجر)
     // ==========================================
     function renderStore() {
       const categories = [
@@ -1016,42 +1265,49 @@
         { key: 'molluscs', label: t('cat_molluscs') }
       ];
       const cartCount = getCartCount();
+      const allProducts = getAllProducts();
 
-      const filteredProducts = PRODUCTS.filter(p => {
+      const filteredProducts = allProducts.filter(p => {
         const matchesCat = appState.storeCategory === 'all' || p.categoryKey === appState.storeCategory;
         const q = appState.storeSearch.trim().toLowerCase();
-        const nameStr = loc(p.name).toLowerCase();
-        const originStr = loc(p.origin).toLowerCase();
-        const matchesSearch = !q || nameStr.includes(q) || originStr.includes(q);
+        const matchesSearch = !q || loc(p.name).toLowerCase().includes(q) || loc(p.origin).toLowerCase().includes(q);
         return matchesCat && matchesSearch;
       });
 
       return `
         <div class="px-4 pt-1 pb-6 space-y-3.5 animate-fade-in">
-          <!-- Top Bar -->
           <div class="flex items-center justify-between gap-2">
             <div>
               <h1 class="text-[24px] font-extrabold text-[#0E7C5B] dark:text-[#34D399] leading-none">${t('brand')}</h1>
-              <button onclick="openWilayaPicker()" class="mt-1.5 flex items-center gap-1 text-start group">
+              <button onclick="openWilayaPicker(false)" class="mt-1.5 flex items-center gap-1 text-start group">
                 <span class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8]">${t('deliver_to')}</span>
                 <span class="text-xs font-bold text-[#1A2421] dark:text-[#ECFDF5] group-hover:text-[#0E7C5B] transition-colors">${getWilayaDisplay(appState.user.wilayaCode)}</span>
                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-[#0E7C5B] dark:text-[#34D399]"></i>
               </button>
             </div>
 
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1.5">
               <button
+                type="button"
+                onclick="openCreatePostModal()"
+                class="h-10 px-3 rounded-2xl bg-[#E6F5F0] dark:bg-[#162E26] hover:bg-[#0E7C5B] text-[#0E7C5B] dark:text-[#34D399] hover:text-white border border-[#0E7C5B]/20 text-xs font-extrabold flex items-center gap-1 transition-all active:scale-95"
+              >
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span>${t('add_post_btn')}</span>
+              </button>
+
+              <button
+                type="button"
                 onclick="toggleDarkMode()"
                 class="w-10 h-10 rounded-2xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] flex items-center justify-center text-[#1A2421] dark:text-[#ECFDF5]"
-                aria-label="${t('dark_mode_label')}"
               >
                 <i data-lucide="${appState.darkMode ? 'sun' : 'moon'}" class="w-4 h-4 text-[#0E7C5B] dark:text-[#34D399]"></i>
               </button>
 
               <button
+                type="button"
                 onclick="openCartModal()"
                 class="relative w-11 h-11 rounded-2xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] shadow-card flex items-center justify-center text-[#1A2421] dark:text-[#ECFDF5] hover:border-[#0E7C5B] transition-all active:scale-95"
-                aria-label="${t('cart_title')}"
               >
                 <i data-lucide="shopping-bag" class="w-5 h-5"></i>
                 ${cartCount > 0 ? `
@@ -1063,7 +1319,6 @@
             </div>
           </div>
 
-          <!-- Search Bar -->
           <div class="relative">
             <input
               type="text"
@@ -1075,7 +1330,6 @@
             <i data-lucide="search" class="w-4 h-4 text-[#7A8682] absolute end-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           </div>
 
-          <!-- Category Pills -->
           <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
             ${categories.map(cat => {
               const active = appState.storeCategory === cat.key;
@@ -1094,7 +1348,6 @@
             }).join('')}
           </div>
 
-          <!-- Hero Banner -->
           <div class="rounded-[22px] bg-gradient-to-br from-[#0A4E3A] via-[#0E7C5B] to-[#12926C] p-4 text-white shadow-md flex items-center justify-between gap-3 relative overflow-hidden">
             <div class="absolute -left-8 -bottom-8 w-32 h-32 rounded-full bg-white/5 pointer-events-none"></div>
             <div class="flex-1 z-10">
@@ -1114,7 +1367,6 @@
             </div>
           </div>
 
-          <!-- Section Header -->
           <div class="flex items-center justify-between pt-0.5">
             <h3 class="text-[16px] font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${t('fresh_today')}</h3>
             <button onclick="selectStoreCategory('all')" class="text-xs font-bold text-[#0E7C5B] dark:text-[#34D399] hover:underline">
@@ -1122,7 +1374,6 @@
             </button>
           </div>
 
-          <!-- Products Grid -->
           ${filteredProducts.length === 0 ? `
             <div class="bg-white dark:bg-[#162822] rounded-3xl p-8 text-center border border-[#ECEBE6] dark:border-[#243B32]">
               <p class="text-sm font-bold text-[#1A2421] dark:text-[#ECFDF5]">${t('no_results')}</p>
@@ -1163,7 +1414,6 @@
                       <button
                         onclick="openProductOptionsModal('${product.id}')"
                         class="w-8 h-8 rounded-xl bg-[#0E7C5B] hover:bg-[#12926C] active:scale-90 text-white flex items-center justify-center shadow-sm transition-all relative"
-                        aria-label="${t('add_to_cart_btn')}"
                       >
                         <i data-lucide="plus" class="w-4 h-4"></i>
                         ${inCart ? `
@@ -1182,6 +1432,140 @@
           <p class="text-center text-[11px] text-[#7A8682] dark:text-[#9BB0A8] pt-2">${t('bottom_trust')}</p>
         </div>
       `;
+    }
+
+    function openCreatePostModal() {
+      openModal(`
+        <div class="p-5 overflow-y-auto custom-scroll">
+          <div class="w-10 h-1 bg-[#ECEBE6] dark:bg-[#243B32] rounded-full mx-auto mb-3"></div>
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="text-base font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${t('post_modal_title')}</h3>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] flex items-center justify-center text-[#7A8682]">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <p class="text-xs text-[#7A8682] dark:text-[#9BB0A8] mb-3.5">${t('post_modal_sub')}</p>
+
+          <form onsubmit="handleCreatePost(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">${t('post_title_label')}</label>
+              <input
+                type="text"
+                id="post-title"
+                required
+                placeholder="${t('post_title_ph')}"
+                class="w-full h-10 px-3.5 rounded-xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] text-xs font-semibold focus:outline-none focus:border-[#0E7C5B]"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold mb-1">${t('post_origin_label')}</label>
+                <input
+                  type="text"
+                  id="post-origin"
+                  required
+                  placeholder="${t('post_origin_ph')}"
+                  class="w-full h-10 px-3.5 rounded-xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] text-xs font-semibold focus:outline-none focus:border-[#0E7C5B]"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">${t('post_price_label')}</label>
+                <input
+                  type="number"
+                  id="post-price"
+                  min="1"
+                  required
+                  placeholder="1200"
+                  class="w-full h-10 px-3.5 rounded-xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] text-xs font-bold focus:outline-none focus:border-[#0E7C5B]"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold mb-1">${t('post_cat_label')}</label>
+                <select
+                  id="post-category"
+                  class="w-full h-10 px-3 rounded-xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] text-xs font-bold focus:outline-none focus:border-[#0E7C5B]"
+                >
+                  <option value="fish">${t('cat_fish')}</option>
+                  <option value="crustaceans">${t('cat_crustaceans')}</option>
+                  <option value="molluscs">${t('cat_molluscs')}</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">${t('post_badge_label')}</label>
+                <input
+                  type="text"
+                  id="post-badge"
+                  placeholder="${t('post_badge_ph')}"
+                  class="w-full h-10 px-3.5 rounded-xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] text-xs font-semibold focus:outline-none focus:border-[#0E7C5B]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1">${t('post_img_label')}</label>
+              <input
+                type="url"
+                id="post-image"
+                placeholder="${t('post_img_ph')}"
+                class="w-full h-10 px-3.5 rounded-xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] text-xs focus:outline-none focus:border-[#0E7C5B]"
+                dir="ltr"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full h-12 mt-2 rounded-2xl bg-[#0E7C5B] hover:bg-[#12926C] text-white font-bold text-sm shadow-md shadow-[#0E7C5B]/20 transition-all"
+            >
+              ${t('post_submit_btn')}
+            </button>
+          </form>
+        </div>
+      `);
+    }
+
+    async function handleCreatePost(e) {
+      e.preventDefault();
+      const title = (document.getElementById('post-title')?.value || '').trim();
+      const origin = (document.getElementById('post-origin')?.value || '').trim();
+      const price = Number(document.getElementById('post-price')?.value || 0);
+      const categoryKey = document.getElementById('post-category')?.value || 'fish';
+      const badge = (document.getElementById('post-badge')?.value || '').trim();
+      const imageUrl = (document.getElementById('post-image')?.value || '').trim();
+
+      if (!title || !origin || price <= 0) {
+        showToast(t('post_err_fields'));
+        return;
+      }
+
+      const dbPayload = {
+        title_ar: title,
+        title_en: title,
+        origin_ar: origin,
+        origin_en: origin,
+        price,
+        category_key: categoryKey,
+        badge_ar: badge || 'بوست جديد',
+        badge_en: badge || 'New Post',
+        image_url: imageUrl || 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80',
+        author_phone: appState.user.phone || ''
+      };
+
+      const savedRow = await insertPostToSupabase(dbPayload);
+      const newProduct = savedRow
+        ? mapDbPostToProduct(savedRow)
+        : mapDbPostToProduct({ ...dbPayload, id: Date.now() });
+
+      appState.customPosts.unshift(newProduct);
+      saveState();
+      closeModal();
+      showToast(t('post_saved_toast'));
+      renderApp();
     }
 
     function handleStoreSearch(val) {
@@ -1204,7 +1588,7 @@
     }
 
     function openProductOptionsModal(productId) {
-      const product = PRODUCTS.find(p => p.id === productId);
+      const product = getAllProducts().find(p => p.id === productId);
       if (!product) return;
       const existing = appState.cart.find(item => item.productId === productId);
       const selectedQty = existing ? existing.qty : 1;
@@ -1311,7 +1695,7 @@
       const confirmBtn = document.getElementById('modal-add-confirm-btn');
       const qty = parseFloat(confirmBtn ? confirmBtn.dataset.qty : 1) || 1;
       const prep = confirmBtn ? confirmBtn.dataset.prep : 'gutted';
-      const product = PRODUCTS.find(p => p.id === productId);
+      const product = getAllProducts().find(p => p.id === productId);
 
       const idx = appState.cart.findIndex(item => item.productId === productId);
       if (idx > -1) {
@@ -1330,53 +1714,82 @@
       const idx = appState.cart.findIndex(item => item.productId === productId);
       if (idx === -1) return;
       const nextVal = Math.round((appState.cart[idx].qty + delta) * 10) / 10;
-      if (nextVal <= 0) {
-        appState.cart.splice(idx, 1);
-      } else {
-        appState.cart[idx].qty = nextVal;
-      }
+      if (nextVal <= 0) appState.cart.splice(idx, 1);
+      else appState.cart[idx].qty = nextVal;
       saveState();
       openCartModal();
       renderApp();
     }
 
-    function openWilayaPicker() {
+    function openWilayaPicker(syncFormSelect = false) {
       openModal(`
-        <div class="p-5">
-          <div class="w-10 h-1 bg-[#ECEBE6] dark:bg-[#243B32] rounded-full mx-auto mb-3"></div>
-          <h3 class="text-base font-extrabold text-[#1A2421] dark:text-[#ECFDF5] mb-0.5">${t('choose_delivery_wilaya')}</h3>
-          <p class="text-xs text-[#7A8682] dark:text-[#9BB0A8] mb-3">${t('cold_delivery_sub')}</p>
-          <div class="space-y-1.5 max-h-72 overflow-y-auto custom-scroll pe-1">
-            ${WILAYAS_69.map(w => {
-              const selected = appState.user.wilayaCode === w.code;
-              const label = appState.lang === 'en' ? `${w.code} - ${w.en}` : `${w.code} - ${w.ar}`;
-              return `
-                <button
-                  onclick="selectWilaya('${w.code}')"
-                  class="w-full p-3 rounded-2xl border text-start flex items-center justify-between transition-all ${
-                    selected
-                      ? 'bg-[#E6F5F0] dark:bg-[#162E26] border-[#0E7C5B] text-[#0E7C5B] dark:text-[#34D399] font-extrabold'
-                      : 'bg-white dark:bg-[#162822] border-[#ECEBE6] dark:border-[#243B32] text-[#1A2421] dark:text-[#ECFDF5] hover:border-[#0E7C5B]/50'
-                  }"
-                >
-                  <span class="text-xs">${label}</span>
-                  <span class="text-[11px] font-bold text-[#0E7C5B] dark:text-[#34D399]">${formatPrice(w.fee)}</span>
-                </button>
-              `;
-            }).join('')}
+        <div class="p-5 flex flex-col max-h-[82vh]">
+          <div class="w-10 h-1 bg-[#ECEBE6] dark:bg-[#243B32] rounded-full mx-auto mb-3 shrink-0"></div>
+          <div class="flex items-center justify-between mb-1 shrink-0">
+            <h3 class="text-base font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${t('choose_delivery_wilaya')}</h3>
+            <span class="px-2 py-0.5 rounded-full bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] text-[10px] font-extrabold">${WILAYAS_69.length}</span>
+          </div>
+          <p class="text-xs text-[#7A8682] dark:text-[#9BB0A8] mb-3 shrink-0">${t('cold_delivery_sub')}</p>
+          <div class="relative mb-3 shrink-0">
+            <input
+              type="text"
+              id="wilaya-filter-input"
+              oninput="filterWilayaList(this.value, ${syncFormSelect})"
+              placeholder="${t('search_wilaya_ph')}"
+              class="w-full h-10 px-3.5 rounded-xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] text-xs font-semibold focus:outline-none focus:border-[#0E7C5B]"
+            />
+          </div>
+          <div id="wilaya-list-container" class="space-y-1.5 overflow-y-auto custom-scroll pe-1 flex-1">
+            ${buildWilayaRowsHtml('', syncFormSelect)}
           </div>
         </div>
       `);
     }
 
-    function selectWilaya(code) {
+    function buildWilayaRowsHtml(queryText = '', syncFormSelect = false) {
+      const q = (queryText || '').trim().toLowerCase();
+      const list = WILAYAS_69.filter(w => !q || w.code.includes(q) || w.ar.toLowerCase().includes(q) || w.en.toLowerCase().includes(q));
+      return list.map(w => {
+        const selected = appState.user.wilayaCode === w.code;
+        const label = appState.lang === 'en' ? `${w.code} - ${w.en}` : `${w.code} - ${w.ar}`;
+        return `
+          <button
+            onclick="selectWilaya('${w.code}', ${syncFormSelect})"
+            class="w-full p-3 rounded-2xl border text-start flex items-center justify-between transition-all ${
+              selected
+                ? 'bg-[#E6F5F0] dark:bg-[#162E26] border-[#0E7C5B] text-[#0E7C5B] dark:text-[#34D399] font-extrabold'
+                : 'bg-white dark:bg-[#162822] border-[#ECEBE6] dark:border-[#243B32] text-[#1A2421] dark:text-[#ECFDF5] hover:border-[#0E7C5B]/50'
+            }"
+          >
+            <span class="text-xs">${label}</span>
+            <span class="text-[11px] font-bold text-[#0E7C5B] dark:text-[#34D399]">${formatPrice(w.fee)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterWilayaList(val, syncFormSelect) {
+      const container = document.getElementById('wilaya-list-container');
+      if (container) container.innerHTML = buildWilayaRowsHtml(val, syncFormSelect);
+    }
+
+    function selectWilaya(code, syncFormSelect = false) {
       appState.user.wilayaCode = code;
-      const acc = appState.accounts.find(a => normalizePhone(a.phone) === normalizePhone(appState.user.phone));
-      if (acc) acc.wilayaCode = code;
+      const acc = getAccountByPhone(appState.user.phone);
+      if (acc) {
+        acc.wilayaCode = code;
+        upsertUserToSupabase(acc);
+      }
       saveState();
       closeModal();
+      if (syncFormSelect) {
+        const selectEl = document.getElementById('input-wilaya');
+        if (selectEl) selectEl.value = code;
+        clearAuthError();
+      } else {
+        renderApp();
+      }
       showToast(`${t('deliver_to')} ${getWilayaDisplay(code)}`);
-      renderApp();
     }
 
     function applyPromoCode() {
@@ -1395,10 +1808,11 @@
     }
 
     function openCartModal() {
+      const allProducts = getAllProducts();
       const wilayaObj = getWilayaByCode(appState.user.wilayaCode);
       const deliveryFee = appState.cart.length > 0 ? wilayaObj.fee : 0;
       const subtotal = appState.cart.reduce((sum, item) => {
-        const prod = PRODUCTS.find(p => p.id === item.productId);
+        const prod = allProducts.find(p => p.id === item.productId);
         return sum + (prod ? Math.round(prod.price * item.qty) : 0);
       }, 0);
       const discountAmount = appState.cart.length > 0 ? Math.round(subtotal * appState.promoDiscountRate) : 0;
@@ -1429,7 +1843,7 @@
           ` : `
             <div class="space-y-2.5 overflow-y-auto custom-scroll flex-1 pe-1">
               ${appState.cart.map(item => {
-                const prod = PRODUCTS.find(p => p.id === item.productId);
+                const prod = allProducts.find(p => p.id === item.productId);
                 if (!prod) return '';
                 const lineTotal = Math.round(prod.price * item.qty);
                 const prepLabel = item.prep === 'raw' ? t('clean_raw') : item.prep === 'fillet' ? t('clean_fillet') : t('clean_gutted');
@@ -1451,7 +1865,6 @@
               }).join('')}
             </div>
 
-            <!-- Promo Code Input -->
             <div class="mt-3 flex items-center gap-2 shrink-0">
               <input
                 type="text"
@@ -1469,7 +1882,6 @@
               </button>
             </div>
 
-            <!-- COD Badge -->
             <div class="mt-2.5 p-3 rounded-2xl bg-[#E6F5F0]/75 dark:bg-[#162E26] border border-[#0E7C5B]/15 flex items-center justify-between shrink-0">
               <div class="flex items-center gap-2.5">
                 <div class="w-8 h-8 rounded-xl bg-[#0E7C5B] text-white flex items-center justify-center">
@@ -1483,7 +1895,6 @@
               <span class="text-[11px] font-bold text-[#0E7C5B] dark:text-[#34D399]">${t('cash_label')}</span>
             </div>
 
-            <!-- Totals -->
             <div class="mt-3 pt-3 border-t border-[#ECEBE6] dark:border-[#243B32] space-y-1 text-xs shrink-0">
               <div class="flex justify-between text-[#7A8682] dark:text-[#9BB0A8]">
                 <span>${t('subtotal')}</span>
@@ -1518,7 +1929,8 @@
 
     function placeNewOrder(totalAmount) {
       if (appState.cart.length === 0) return;
-      const firstProd = PRODUCTS.find(p => p.id === appState.cart[0].productId);
+      const allProducts = getAllProducts();
+      const firstProd = allProducts.find(p => p.id === appState.cart[0].productId);
       const totalKg = appState.cart.reduce((s, i) => s + i.qty, 0);
       const newOrderNum = 'DZ-' + (Math.floor(1043 + Math.random() * 90));
       const wObj = getWilayaByCode(appState.user.wilayaCode);
@@ -1530,9 +1942,11 @@
         ? `${firstProd.name.en} + ${appState.cart.length - 1} more`
         : firstProd.name.en;
 
+      const orderItemsSnapshot = appState.cart.map(c => ({ ...c }));
+
       appState.orders.unshift({
         id: newOrderNum,
-        date: { ar: '27 نوفمبر 2026 • الآن', en: 'Nov 27, 2026 • Now' },
+        date: { ar: 'الآن', en: 'Now' },
         statusKey: 'on_way',
         statusType: 'active',
         itemName: { ar: itemNameAr, en: itemNameEn },
@@ -1550,7 +1964,7 @@
         id: 'order-' + newOrderNum,
         sender: { ar: 'التوصيل • بحرنا', en: 'Delivery • Bahrna' },
         time: { ar: 'الآن', en: 'Now' },
-        preview: { ar: `تم استلام طلبك #${newOrderNum} وجاري تحضيره مبرداً`, en: `Order #${newOrderNum} received & chilled` },
+        preview: { ar: `تم استلام طلبك #${newOrderNum}`, en: `Order #${newOrderNum} received` },
         tag: { ar: `بخصوص الطلب #${newOrderNum}`, en: `Order #${newOrderNum}` },
         unread: 1,
         icon: 'truck',
@@ -1558,12 +1972,21 @@
           {
             from: 'them',
             text: {
-              ar: `مرحبا ${appState.user.name}! تم تأكيد طلبك #${newOrderNum} بقيمة ${formatPrice(totalAmount)} (الدفع عند الاستلام).`,
-              en: `Hello ${appState.user.name}! Order #${newOrderNum} (${formatPrice(totalAmount)}) is confirmed via Cash on Delivery.`
+              ar: `مرحبا ${appState.user.name || 'بك'}! تم تأكيد طلبك #${newOrderNum} بقيمة ${formatPrice(totalAmount)} (الدفع عند الاستلام).`,
+              en: `Hello ${appState.user.name || 'there'}! Order #${newOrderNum} (${formatPrice(totalAmount)}) is confirmed via Cash on Delivery.`
             },
             time: 'Now'
           }
         ]
+      });
+
+      insertOrderToSupabase({
+        order_code: newOrderNum,
+        user_phone: appState.user.phone || '',
+        items: orderItemsSnapshot,
+        total_price: totalAmount,
+        wilaya_code: appState.user.wilayaCode,
+        status: 'on_way'
       });
 
       appState.cart = [];
@@ -1586,7 +2009,6 @@
       ];
       const activeOrders = appState.orders.filter(o => o.statusType === 'active');
       const pastOrders = appState.orders.filter(o => o.statusType === 'past');
-
       const showActive = appState.ordersFilter === 'all' || appState.ordersFilter === 'active';
       const showPast = appState.ordersFilter === 'all' || appState.ordersFilter === 'past';
 
@@ -1597,7 +2019,6 @@
             <p class="text-xs text-[#7A8682] dark:text-[#9BB0A8] mt-0.5">${t('orders_sub')}</p>
           </div>
 
-          <!-- Segmented Filter -->
           <div class="bg-[#EFECE6] dark:bg-[#162822] p-1 rounded-2xl grid grid-cols-3 gap-1">
             ${filters.map(f => {
               const isSelected = appState.ordersFilter === f.key;
@@ -1616,7 +2037,6 @@
             }).join('')}
           </div>
 
-          <!-- Active Orders -->
           ${showActive && activeOrders.length > 0 ? `
             <div class="space-y-3">
               ${activeOrders.map(order => `
@@ -1676,7 +2096,6 @@
             </div>
           ` : ''}
 
-          <!-- Past Orders -->
           ${showPast ? `
             <div class="space-y-3 pt-1">
               <div class="flex items-center justify-between">
@@ -1750,7 +2169,7 @@
     }
 
     function reorderItem(productId, qty) {
-      const prod = PRODUCTS.find(p => p.id === productId);
+      const prod = getAllProducts().find(p => p.id === productId);
       if (!prod) return;
       const existing = appState.cart.find(c => c.productId === productId);
       if (existing) existing.qty += qty;
@@ -2075,6 +2494,15 @@
       chat.messages.push({ from: 'me', text, time: nowLabel });
       chat.preview = { ar: text, en: text };
       chat.time = { ar: 'الآن', en: 'Now' };
+
+      insertMessageToSupabase({
+        conversation_id: chat.id,
+        user_phone: appState.user.phone || '',
+        sender_type: 'me',
+        body: text,
+        is_read: true
+      });
+
       saveState();
       renderApp();
 
@@ -2097,6 +2525,9 @@
     // ==========================================
     function renderProfile() {
       const chevronIcon = appState.lang === 'ar' ? 'chevron-left' : 'chevron-right';
+      const displayName = appState.user.name || (appState.lang === 'ar' ? 'زائر بحرنا' : 'Bahrna Guest');
+      const displayPhone = appState.user.displayPhone || appState.user.phone || '—';
+
       return `
         <div class="px-4 pt-1 pb-6 space-y-4 animate-fade-in">
           <div class="text-start">
@@ -2104,14 +2535,13 @@
             <p class="text-xs text-[#7A8682] dark:text-[#9BB0A8] mt-0.5">${t('profile_sub')}</p>
           </div>
 
-          <!-- User Card -->
           <div class="bg-white dark:bg-[#162822] rounded-[22px] p-4 border border-[#ECEBE6] dark:border-[#243B32] shadow-card flex items-center gap-3.5">
             <div class="w-14 h-14 rounded-2xl bg-[#0E7C5B] text-white flex items-center justify-center text-xl font-extrabold shrink-0">
-              ${appState.user.name.charAt(0)}
+              ${displayName.charAt(0)}
             </div>
             <div class="flex-1 min-w-0">
-              <h2 class="text-base font-extrabold text-[#1A2421] dark:text-[#ECFDF5] truncate">${appState.user.name}</h2>
-              <p class="text-xs text-[#7A8682] dark:text-[#9BB0A8] mt-0.5" dir="ltr">+213 ${appState.user.displayPhone || appState.user.phone}</p>
+              <h2 class="text-base font-extrabold text-[#1A2421] dark:text-[#ECFDF5] truncate">${displayName}</h2>
+              <p class="text-xs text-[#7A8682] dark:text-[#9BB0A8] mt-0.5" dir="ltr">${displayPhone !== '—' ? `+213 ${displayPhone}` : '—'}</p>
               <span class="inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] text-[10px] font-bold">
                 <i data-lucide="map-pin" class="w-3 h-3"></i>
                 ${getWilayaDisplay(appState.user.wilayaCode)}
@@ -2119,9 +2549,7 @@
             </div>
           </div>
 
-          <!-- Preferences & Account Options -->
           <div class="bg-white dark:bg-[#162822] rounded-[22px] border border-[#ECEBE6] dark:border-[#243B32] shadow-card divide-y divide-[#ECEBE6] dark:divide-[#243B32]">
-            <!-- Dark Mode Toggle Row -->
             <div class="p-4 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-xl bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] flex items-center justify-center">
@@ -2136,13 +2564,11 @@
                 type="button"
                 onclick="toggleDarkMode()"
                 class="w-12 h-7 rounded-full p-1 transition-colors ${appState.darkMode ? 'bg-[#0E7C5B]' : 'bg-[#D6DCD9]'}"
-                aria-label="${t('dark_mode_label')}"
               >
                 <div class="w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${appState.darkMode ? (appState.lang === 'ar' ? '-translate-x-5' : 'translate-x-5') : ''}"></div>
               </button>
             </div>
 
-            <!-- Language Switcher Row -->
             <div class="p-4 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-xl bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] flex items-center justify-center">
@@ -2159,21 +2585,19 @@
               </div>
             </div>
 
-            <!-- Saved Delivery Wilaya -->
-            <button onclick="openWilayaPicker()" class="w-full p-4 flex items-center justify-between text-start hover:bg-[#FAF9F6] dark:hover:bg-[#1A3029] transition-colors">
+            <button onclick="openWilayaPicker(false)" class="w-full p-4 flex items-center justify-between text-start hover:bg-[#FAF9F6] dark:hover:bg-[#1A3029] transition-colors">
               <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-xl bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] flex items-center justify-center">
                   <i data-lucide="map-pin" class="w-4 h-4"></i>
                 </div>
                 <div>
                   <p class="text-xs font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${t('saved_address')}</p>
-                  <p class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8]">${getWilayaDisplay(appState.user.wilayaCode)}</p>
+                  <p class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8]">${getWilayaDisplay(appState.user.wilayaCode)} • ${WILAYAS_69.length} ${appState.lang === 'ar' ? 'ولاية' : 'wilayas'}</p>
                 </div>
               </div>
               <i data-lucide="${chevronIcon}" class="w-4 h-4 text-[#7A8682]"></i>
             </button>
 
-            <!-- Orders History -->
             <button onclick="navigateTo('orders')" class="w-full p-4 flex items-center justify-between text-start hover:bg-[#FAF9F6] dark:hover:bg-[#1A3029] transition-colors">
               <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-xl bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] flex items-center justify-center">
@@ -2187,7 +2611,6 @@
               <i data-lucide="${chevronIcon}" class="w-4 h-4 text-[#7A8682]"></i>
             </button>
 
-            <!-- Help & Support -->
             <button onclick="openChat('support')" class="w-full p-4 flex items-center justify-between text-start hover:bg-[#FAF9F6] dark:hover:bg-[#1A3029] transition-colors rounded-b-[22px]">
               <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-xl bg-[#E6F5F0] dark:bg-[#162E26] text-[#0E7C5B] dark:text-[#34D399] flex items-center justify-center">
@@ -2202,7 +2625,6 @@
             </button>
           </div>
 
-          <!-- Sign Out -->
           <button
             onclick="logoutUser()"
             class="w-full h-12 rounded-2xl bg-white dark:bg-[#162822] border border-[#F5EBE9] dark:border-[#3A2220] text-[#A85A52] dark:text-[#F87171] hover:bg-[#F5EBE9]/50 font-bold text-xs flex items-center justify-center gap-2 transition-colors"
@@ -2216,47 +2638,33 @@
 
     function logoutUser() {
       appState.user.isLoggedIn = false;
+      authMode = 'login';
       saveState();
       showToast(t('logout_btn'));
       navigateTo('onboarding');
     }
 
     // ==========================================
-    // 8. MASTER RENDER CONTROLLER
+    // 8. MASTER RENDER CONTROLLER & PWA REGISTER
     // ==========================================
     function renderApp(keepFocus = false) {
       applyThemeAndLang();
-
       const container = document.getElementById('screen-container');
       const bottomNav = document.getElementById('bottom-nav');
       const activeTag = keepFocus && document.activeElement ? document.activeElement.tagName : null;
       const cursorPos = keepFocus && document.activeElement ? document.activeElement.selectionStart : null;
 
-      if (appState.currentScreen === 'onboarding') {
-        bottomNav.classList.add('hidden');
-      } else {
-        bottomNav.classList.remove('hidden');
-      }
+      if (appState.currentScreen === 'onboarding') bottomNav.classList.add('hidden');
+      else bottomNav.classList.remove('hidden');
 
       switch (appState.currentScreen) {
-        case 'onboarding':
-          container.innerHTML = renderOnboarding();
-          break;
-        case 'store':
-          container.innerHTML = renderStore();
-          break;
-        case 'orders':
-          container.innerHTML = renderOrders();
-          break;
-        case 'inbox':
-          container.innerHTML = renderInbox();
-          break;
-        case 'profile':
-          container.innerHTML = renderProfile();
-          break;
+        case 'onboarding': container.innerHTML = renderOnboarding(); break;
+        case 'store': container.innerHTML = renderStore(); break;
+        case 'orders': container.innerHTML = renderOrders(); break;
+        case 'inbox': container.innerHTML = renderInbox(); break;
+        case 'profile': container.innerHTML = renderProfile(); break;
       }
 
-      // Translate static bottom nav labels
       document.querySelectorAll('[data-i18n]').forEach(el => {
         el.textContent = t(el.getAttribute('data-i18n'));
       });
@@ -2287,13 +2695,22 @@
       }
 
       const chatBox = document.getElementById('chat-messages-box');
-      if (chatBox) {
-        chatBox.scrollTop = chatBox.scrollHeight;
+      if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function registerServiceWorker() {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('Service Worker registration failed:', err);
+        });
       }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       renderApp();
+      registerServiceWorker();
+      syncUsersFromSupabase();
+      syncPostsFromSupabase();
     });
   </script>
 </body>
