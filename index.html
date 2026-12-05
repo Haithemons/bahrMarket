@@ -259,7 +259,6 @@
         promo_applied: 'تم تطبيق خصم 10% (BAHR10)',
         promo_invalid: 'كود الخصم غير صالح، جرب BAHR10',
         subtotal: 'المجموع الفرعي',
-        delivery_fee: 'رسوم التوصيل المبرد',
         discount_label: 'خصم BAHR10',
         total_label: 'المجموع الكلي',
         confirm_order: 'تأكيد الطلب الآن',
@@ -271,7 +270,6 @@
         status_on_way: 'في الطريق',
         status_delivered: 'تم التوصيل',
         status_cancelled: 'ملغي',
-        inc_delivery: 'شامل التوصيل',
         track_order: 'تتبع الطلب',
         contact_driver: 'تواصل مع الموصل',
         past_orders_title: 'طلباتك السابقة',
@@ -306,8 +304,7 @@
         dark_mode_sub: 'تبديل مظهر التطبيق بين النهاري والليلي',
         language_label: 'لغة التطبيق (Language)',
         language_sub: 'العربية (RTL) / English (LTR)',
-        install_app_btn: 'تحميل التطبيق على الجهاز',
-        installed_app_btn: 'التطبيق مثبت على جهازك',
+        install_app_btn: 'تثبيت التطبيق على الهاتف (أوفلاين)',
         logout_btn: 'تسجيل الخروج',
         account_found: 'الحساب موجود مسبقاً:',
         account_not_found: 'رقم غير مسجل بعد',
@@ -401,7 +398,6 @@
         promo_applied: '10% discount applied (BAHR10)',
         promo_invalid: 'Invalid code, try BAHR10',
         subtotal: 'Subtotal',
-        delivery_fee: 'Chilled Delivery',
         discount_label: 'BAHR10 Discount',
         total_label: 'Total',
         confirm_order: 'Confirm Order',
@@ -413,7 +409,6 @@
         status_on_way: 'On the way',
         status_delivered: 'Delivered',
         status_cancelled: 'Cancelled',
-        inc_delivery: 'Incl. delivery',
         track_order: 'Track Order',
         contact_driver: 'Message Courier',
         past_orders_title: 'Past Orders',
@@ -448,8 +443,7 @@
         dark_mode_sub: 'Switch between light and dark theme',
         language_label: 'Language',
         language_sub: 'العربية (RTL) / English (LTR)',
-        install_app_btn: 'Download App',
-        installed_app_btn: 'App Installed',
+        install_app_btn: 'Install App on Device (Offline)',
         logout_btn: 'Sign Out',
         account_found: 'Existing account found:',
         account_not_found: 'Number not registered yet',
@@ -464,75 +458,75 @@
     };
 
     const WILAYAS_69 = [
-      { code: '01', ar: 'أدرار', en: 'Adrar', fee: 900 },
-      { code: '02', ar: 'الشلف', en: 'Chlef', fee: 450 },
-      { code: '03', ar: 'الأغواط', en: 'Laghouat', fee: 750 },
-      { code: '04', ar: 'أم البواقي', en: 'Oum El Bouaghi', fee: 600 },
-      { code: '05', ar: 'باتنة', en: 'Batna', fee: 600 },
-      { code: '06', ar: 'بجاية', en: 'Béjaïa', fee: 450 },
-      { code: '07', ar: 'بسكرة', en: 'Biskra', fee: 700 },
-      { code: '08', ar: 'بشار', en: 'Béchar', fee: 950 },
-      { code: '09', ar: 'البليدة', en: 'Blida', fee: 350 },
-      { code: '10', ar: 'البويرة', en: 'Bouira', fee: 450 },
-      { code: '11', ar: 'تمنراست', en: 'Tamanrasset', fee: 1200 },
-      { code: '12', ar: 'تبسة', en: 'Tébessa', fee: 700 },
-      { code: '13', ar: 'تلمسان', en: 'Tlemcen', fee: 600 },
-      { code: '14', ar: 'تيارت', en: 'Tiaret', fee: 600 },
-      { code: '15', ar: 'تيزي وزو', en: 'Tizi Ouzou', fee: 450 },
-      { code: '16', ar: 'الجزائر', en: 'Algiers', fee: 300 },
-      { code: '17', ar: 'الجلفة', en: 'Djelfa', fee: 700 },
-      { code: '18', ar: 'جيجل', en: 'Jijel', fee: 450 },
-      { code: '19', ar: 'سطيف', en: 'Sétif', fee: 550 },
-      { code: '20', ar: 'سعيدة', en: 'Saïda', fee: 650 },
-      { code: '21', ar: 'سكيكدة', en: 'Skikda', fee: 500 },
-      { code: '22', ar: 'سيدي بلعباس', en: 'Sidi Bel Abbès', fee: 600 },
-      { code: '23', ar: 'عنابة', en: 'Annaba', fee: 500 },
-      { code: '24', ar: 'قالمة', en: 'Guelma', fee: 550 },
-      { code: '25', ar: 'قسنطينة', en: 'Constantine', fee: 550 },
-      { code: '26', ar: 'المدية', en: 'Médéa', fee: 450 },
-      { code: '27', ar: 'مستغانم', en: 'Mostaganem', fee: 500 },
-      { code: '28', ar: 'المسيلة', en: 'M’Sila', fee: 600 },
-      { code: '29', ar: 'معسكر', en: 'Mascara', fee: 550 },
-      { code: '30', ar: 'ورقلة', en: 'Ouargla', fee: 850 },
-      { code: '31', ar: 'وهران', en: 'Oran', fee: 450 },
-      { code: '32', ar: 'البيض', en: 'El Bayadh', fee: 800 },
-      { code: '33', ar: 'إليزي', en: 'Illizi', fee: 1200 },
-      { code: '34', ar: 'برج بوعريريج', en: 'Bordj Bou Arréridj', fee: 550 },
-      { code: '35', ar: 'بومرداس', en: 'Boumerdès', fee: 350 },
-      { code: '36', ar: 'الطارف', en: 'El Tarf', fee: 550 },
-      { code: '37', ar: 'تندوف', en: 'Tindouf', fee: 1150 },
-      { code: '38', ar: 'تيسمسيلت', en: 'Tissemsilt', fee: 550 },
-      { code: '39', ar: 'الوادي', en: 'El Oued', fee: 850 },
-      { code: '40', ar: 'خنشلة', en: 'Khenchela', fee: 650 },
-      { code: '41', ar: 'سوق أهراس', en: 'Souk Ahras', fee: 650 },
-      { code: '42', ar: 'تيبازة', en: 'Tipaza', fee: 350 },
-      { code: '43', ar: 'ميلة', en: 'Mila', fee: 600 },
-      { code: '44', ar: 'عين الدفلى', en: 'Aïn Defla', fee: 450 },
-      { code: '45', ar: 'النعامة', en: 'Naâma', fee: 850 },
-      { code: '46', ar: 'عين تموشنت', en: 'Aïn Témouchent', fee: 550 },
-      { code: '47', ar: 'غرداية', en: 'Ghardaïa', fee: 800 },
-      { code: '48', ar: 'غليزان', en: 'Relizane', fee: 500 },
-      { code: '49', ar: 'تيميمون', en: 'Timimoun', fee: 950 },
-      { code: '50', ar: 'برج باجي مختار', en: 'Bordj Badji Mokhtar', fee: 1250 },
-      { code: '51', ar: 'أولاد جلال', en: 'Ouled Djellal', fee: 750 },
-      { code: '52', ar: 'بني عباس', en: 'Béni Abbès', fee: 1000 },
-      { code: '53', ar: 'إن صالح', en: 'In Salah', fee: 1100 },
-      { code: '54', ar: 'إن قزام', en: 'In Guezzam', fee: 1250 },
-      { code: '55', ar: 'تقرت', en: 'Touggourt', fee: 850 },
-      { code: '56', ar: 'جانت', en: 'Djanet', fee: 1200 },
-      { code: '57', ar: 'المغير', en: 'El M’Ghair', fee: 850 },
-      { code: '58', ar: 'المنيعة', en: 'El Meniaa', fee: 900 },
-      { code: '59', ar: 'أفلو', en: 'Aflou', fee: 750 },
-      { code: '60', ar: 'بريكة', en: 'Barika', fee: 650 },
-      { code: '61', ar: 'القنطرة', en: 'El Kantara', fee: 700 },
-      { code: '62', ar: 'بئر العاتر', en: 'Bir El Ater', fee: 750 },
-      { code: '63', ar: 'العريشة', en: 'El Aricha', fee: 700 },
-      { code: '64', ar: 'قصر الشلالة', en: 'Ksar Chellala', fee: 550 },
-      { code: '65', ar: 'عين وسارة', en: 'Aïn Oussara', fee: 650 },
-      { code: '66', ar: 'مسعد', en: 'Messaad', fee: 750 },
-      { code: '67', ar: 'قصر البخاري', en: 'Ksar El Boukhari', fee: 500 },
-      { code: '68', ar: 'العلمة', en: 'El Eulma', fee: 550 },
-      { code: '69', ar: 'الأبيض سيدي الشيخ', en: 'El Abiodh Sidi Cheikh', fee: 850 }
+      { code: '01', ar: 'أدرار', en: 'Adrar' },
+      { code: '02', ar: 'الشلف', en: 'Chlef' },
+      { code: '03', ar: 'الأغواط', en: 'Laghouat' },
+      { code: '04', ar: 'أم البواقي', en: 'Oum El Bouaghi' },
+      { code: '05', ar: 'باتنة', en: 'Batna' },
+      { code: '06', ar: 'بجاية', en: 'Béjaïa' },
+      { code: '07', ar: 'بسكرة', en: 'Biskra' },
+      { code: '08', ar: 'بشار', en: 'Béchar' },
+      { code: '09', ar: 'البليدة', en: 'Blida' },
+      { code: '10', ar: 'البويرة', en: 'Bouira' },
+      { code: '11', ar: 'تمنراست', en: 'Tamanrasset' },
+      { code: '12', ar: 'تبسة', en: 'Tébessa' },
+      { code: '13', ar: 'تلمسان', en: 'Tlemcen' },
+      { code: '14', ar: 'تيارت', en: 'Tiaret' },
+      { code: '15', ar: 'تيزي وزو', en: 'Tizi Ouzou' },
+      { code: '16', ar: 'الجزائر', en: 'Algiers' },
+      { code: '17', ar: 'الجلفة', en: 'Djelfa' },
+      { code: '18', ar: 'جيجل', en: 'Jijel' },
+      { code: '19', ar: 'سطيف', en: 'Sétif' },
+      { code: '20', ar: 'سعيدة', en: 'Saïda' },
+      { code: '21', ar: 'سكيكدة', en: 'Skikda' },
+      { code: '22', ar: 'سيدي بلعباس', en: 'Sidi Bel Abbès' },
+      { code: '23', ar: 'عنابة', en: 'Annaba' },
+      { code: '24', ar: 'قالمة', en: 'Guelma' },
+      { code: '25', ar: 'قسنطينة', en: 'Constantine' },
+      { code: '26', ar: 'المدية', en: 'Médéa' },
+      { code: '27', ar: 'مستغانم', en: 'Mostaganem' },
+      { code: '28', ar: 'المسيلة', en: 'M’Sila' },
+      { code: '29', ar: 'معسكر', en: 'Mascara' },
+      { code: '30', ar: 'ورقلة', en: 'Ouargla' },
+      { code: '31', ar: 'وهران', en: 'Oran' },
+      { code: '32', ar: 'البيض', en: 'El Bayadh' },
+      { code: '33', ar: 'إليزي', en: 'Illizi' },
+      { code: '34', ar: 'برج بوعريريج', en: 'Bordj Bou Arréridj' },
+      { code: '35', ar: 'بومرداس', en: 'Boumerdès' },
+      { code: '36', ar: 'الطارف', en: 'El Tarf' },
+      { code: '37', ar: 'تندوف', en: 'Tindouf' },
+      { code: '38', ar: 'تيسمسيلت', en: 'Tissemsilt' },
+      { code: '39', ar: 'الوادي', en: 'El Oued' },
+      { code: '40', ar: 'خنشلة', en: 'Khenchela' },
+      { code: '41', ar: 'سوق أهراس', en: 'Souk Ahras' },
+      { code: '42', ar: 'تيبازة', en: 'Tipaza' },
+      { code: '43', ar: 'ميلة', en: 'Mila' },
+      { code: '44', ar: 'عين الدفلى', en: 'Aïn Defla' },
+      { code: '45', ar: 'النعامة', en: 'Naâma' },
+      { code: '46', ar: 'عين تموشنت', en: 'Aïn Témouchent' },
+      { code: '47', ar: 'غرداية', en: 'Ghardaïa' },
+      { code: '48', ar: 'غليزان', en: 'Relizane' },
+      { code: '49', ar: 'تيميمون', en: 'Timimoun' },
+      { code: '50', ar: 'برج باجي مختار', en: 'Bordj Badji Mokhtar' },
+      { code: '51', ar: 'أولاد جلال', en: 'Ouled Djellal' },
+      { code: '52', ar: 'بني عباس', en: 'Béni Abbès' },
+      { code: '53', ar: 'إن صالح', en: 'In Salah' },
+      { code: '54', ar: 'إن قزام', en: 'In Guezzam' },
+      { code: '55', ar: 'تقرت', en: 'Touggourt' },
+      { code: '56', ar: 'جانت', en: 'Djanet' },
+      { code: '57', ar: 'المغير', en: 'El M’Ghair' },
+      { code: '58', ar: 'المنيعة', en: 'El Meniaa' },
+      { code: '59', ar: 'أفلو', en: 'Aflou' },
+      { code: '60', ar: 'بريكة', en: 'Barika' },
+      { code: '61', ar: 'القنطرة', en: 'El Kantara' },
+      { code: '62', ar: 'بئر العاتر', en: 'Bir El Ater' },
+      { code: '63', ar: 'العريشة', en: 'El Aricha' },
+      { code: '64', ar: 'قصر الشلالة', en: 'Ksar Chellala' },
+      { code: '65', ar: 'عين وسارة', en: 'Aïn Oussara' },
+      { code: '66', ar: 'مسعد', en: 'Messaad' },
+      { code: '67', ar: 'قصر البخاري', en: 'Ksar El Boukhari' },
+      { code: '68', ar: 'العلمة', en: 'El Eulma' },
+      { code: '69', ar: 'الأبيض سيدي الشيخ', en: 'El Abiodh Sidi Cheikh' }
     ];
 
     const DEFAULT_PRODUCTS = [
@@ -598,75 +592,49 @@
       }
     ];
 
-    const STORAGE_KEY = 'bahrna_app_v10';
+    const STORAGE_KEY = 'bahrna_app_v11';
     let authMode = 'signup';
-    let deferredInstallPrompt = null;
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      renderApp(true);
-    });
-
-    window.addEventListener('appinstalled', () => {
-      deferredInstallPrompt = null;
-      showToast(appState.lang === 'ar' ? 'تم تثبيت تطبيق بحرنا بنجاح!' : 'Bahrna app installed!');
-      renderApp(true);
-    });
+    let deferredPrompt = null;
 
     function isStandaloneApp() {
       return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     }
 
-    async function handleInstallAppClick() {
-      if (isStandaloneApp()) {
-        showToast(t('installed_app_btn'));
-        return;
-      }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      renderApp(true);
+    });
 
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        const { outcome } = await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        if (outcome === 'accepted') {
-          showToast(appState.lang === 'ar' ? 'جاري تثبيت التطبيق...' : 'Installing app...');
-        }
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      showToast(appState.lang === 'ar' ? 'تم تثبيت التطبيق! يمكنك فتحه الآن 🎉' : 'App installed! 🎉');
+      renderApp(true);
+    });
+
+    async function handleInstallAppClick() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
         renderApp(true);
         return;
       }
 
-      openModal(`
-        <div class="p-5 space-y-4">
-          <div class="w-10 h-1 bg-[#ECEBE6] dark:bg-[#243B32] rounded-full mx-auto"></div>
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <img
-                src="${APP_ICON_SRC}"
-                onerror="this.src='${HERO_SEAFOOD_IMG}'"
-                alt="${t('brand')}"
-                class="w-12 h-12 rounded-2xl object-cover border border-[#ECEBE6] dark:border-[#243B32]"
-              />
-              <div>
-                <h3 class="text-sm font-extrabold text-[#1A2421] dark:text-[#ECFDF5]">${appState.lang === 'ar' ? 'تحميل وتثبيت تطبيق بحرنا' : 'Download & Install Bahrna'}</h3>
-                <p class="text-[11px] text-[#7A8682] dark:text-[#9BB0A8]">${appState.lang === 'ar' ? 'يظهر مباشرة على شاشة هاتفك مع دعم الكاش' : 'Appears on your home screen with offline cache'}</p>
-              </div>
-            </div>
-            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] flex items-center justify-center">
-              <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-          </div>
-
-          <div class="bg-white dark:bg-[#162822] p-4 rounded-2xl border border-[#ECEBE6] dark:border-[#243B32] space-y-2.5 text-xs">
-            <p class="font-extrabold text-[#0E7C5B] dark:text-[#34D399]">${appState.lang === 'ar' ? 'خطوات الإضافة إلى الشاشة الرئيسية:' : 'How to add to Home Screen:'}</p>
-            <p class="text-[#1A2421] dark:text-[#ECFDF5]">• <strong>Android / Chrome:</strong> ${appState.lang === 'ar' ? 'افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".' : 'Open browser menu (⋮) and tap "Install app" or "Add to Home screen".'}</p>
-            <p class="text-[#1A2421] dark:text-[#ECFDF5]">• <strong>iPhone / Safari:</strong> ${appState.lang === 'ar' ? 'اضغط على زر المشاركة ثم اختر "إضافة إلى الشاشة الرئيسية".' : 'Tap Share and choose "Add to Home Screen".'}</p>
-          </div>
-
-          <button onclick="closeModal()" class="w-full h-11 rounded-2xl bg-[#0E7C5B] text-white text-xs font-bold">
-            ${appState.lang === 'ar' ? 'حسناً' : 'Got it'}
-          </button>
-        </div>
-      `);
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (isIOS) {
+        showToast(
+          appState.lang === 'ar'
+            ? 'على الآيفون: اضغط زر المشاركة (Share) ثم "إضافة إلى الشاشة الرئيسية"'
+            : 'On iPhone: tap Share then "Add to Home Screen"'
+        );
+      } else {
+        showToast(
+          appState.lang === 'ar'
+            ? 'من قائمة المتصفح (⋮) اختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية"'
+            : 'From browser menu (⋮) choose "Install app" or "Add to Home screen"'
+        );
+      }
     }
 
     function normalizePhone(raw) {
@@ -718,7 +686,7 @@
             itemDetails: { ar: '2 كغ • بوهارون', en: '2 kg • Bouharoun' },
             productId: 'sardine',
             qty: 2,
-            totalPrice: 1600,
+            totalPrice: 1300,
             eta: { ar: 'يوصلك بين 12:00 و 12:30', en: 'Arrives between 12:00 & 12:30' },
             image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=300&q=80',
             driverName: { ar: 'كريم منصوري', en: 'Karim Mansouri' },
@@ -757,7 +725,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('bahrna_app_v9') || localStorage.getItem('bahrna_app_v8');
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('bahrna_app_v10') || localStorage.getItem('bahrna_app_v9');
         if (!raw) return getDefaultState();
         const parsed = JSON.parse(raw);
         const def = getDefaultState();
@@ -1096,7 +1064,7 @@
       window.toastTimer = setTimeout(() => {
         banner.classList.add('opacity-0', '-translate-y-4');
         banner.classList.remove('opacity-100', 'translate-y-0');
-      }, 2500);
+      }, 2600);
     }
 
     function getCartCount() {
@@ -1306,7 +1274,7 @@
                       class="w-full h-10 px-4 rounded-2xl bg-white dark:bg-[#162822] border border-[#ECEBE6] dark:border-[#243B32] text-xs font-semibold text-[#1A2421] dark:text-[#ECFDF5] appearance-none focus:outline-none focus:border-[#0E7C5B] transition-all"
                     >
                       <option value="" disabled selected>${t('choose_wilaya')}</option>
-                      ${WILAYAS_69.map(w => `<option value="${w.code}">${appState.lang === 'en' ? `${w.code} - ${w.en} (${w.fee} DZD)` : `${w.code} - ${w.ar} (${w.fee} دج)`}</option>`).join('')}
+                      ${WILAYAS_69.map(w => `<option value="${w.code}">${appState.lang === 'en' ? `${w.code} - ${w.en}` : `${w.code} - ${w.ar}`}</option>`).join('')}
                     </select>
                     <i data-lucide="chevron-down" class="w-4 h-4 text-[#7A8682] absolute end-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                   </div>
@@ -1896,7 +1864,7 @@
             }"
           >
             <span class="text-xs">${label}</span>
-            <span class="text-[11px] font-bold text-[#0E7C5B] dark:text-[#34D399]">${formatPrice(w.fee)}</span>
+            ${selected ? '<i data-lucide="check" class="w-4 h-4 text-[#0E7C5B] dark:text-[#34D399]"></i>' : ''}
           </button>
         `;
       }).join('');
@@ -1904,7 +1872,10 @@
 
     function filterWilayaList(val, syncFormSelect) {
       const container = document.getElementById('wilaya-list-container');
-      if (container) container.innerHTML = buildWilayaRowsHtml(val, syncFormSelect);
+      if (container) {
+        container.innerHTML = buildWilayaRowsHtml(val, syncFormSelect);
+        refreshIcons(container);
+      }
     }
 
     function selectWilaya(code, syncFormSelect = false) {
@@ -1943,14 +1914,12 @@
 
     function openCartModal() {
       const allProducts = getAllProducts();
-      const wilayaObj = getWilayaByCode(appState.user.wilayaCode);
-      const deliveryFee = appState.cart.length > 0 ? wilayaObj.fee : 0;
       const subtotal = appState.cart.reduce((sum, item) => {
         const prod = allProducts.find(p => p.id === item.productId);
         return sum + (prod ? Math.round(prod.price * item.qty) : 0);
       }, 0);
       const discountAmount = appState.cart.length > 0 ? Math.round(subtotal * appState.promoDiscountRate) : 0;
-      const total = Math.max(0, subtotal - discountAmount + deliveryFee);
+      const total = Math.max(0, subtotal - discountAmount);
 
       openModal(`
         <div class="p-5 flex flex-col max-h-[85vh]">
@@ -2040,10 +2009,6 @@
                   <span>- ${formatPrice(discountAmount)}</span>
                 </div>
               ` : ''}
-              <div class="flex justify-between text-[#7A8682] dark:text-[#9BB0A8]">
-                <span>${t('delivery_fee')}</span>
-                <span class="font-bold text-[#1A2421] dark:text-[#ECFDF5]">${formatPrice(deliveryFee)}</span>
-              </div>
               <div class="flex justify-between text-sm font-extrabold text-[#1A2421] dark:text-[#ECFDF5] pt-1">
                 <span>${t('total_label')}</span>
                 <span class="text-[#0E7C5B] dark:text-[#34D399]">${formatPrice(total)}</span>
@@ -2201,7 +2166,6 @@
                     </div>
                     <div class="text-end">
                       <span class="block text-sm font-extrabold text-[#0E7C5B] dark:text-[#34D399]">${formatPrice(order.totalPrice)}</span>
-                      <span class="text-[10px] text-[#7A8682] dark:text-[#9BB0A8]">${t('inc_delivery')}</span>
                     </div>
                   </div>
 
@@ -2661,6 +2625,7 @@
       const chevronIcon = appState.lang === 'ar' ? 'chevron-left' : 'chevron-right';
       const displayName = appState.user.name || (appState.lang === 'ar' ? 'زائر بحرنا' : 'Bahrna Guest');
       const displayPhone = appState.user.phone || '';
+      const hideInstallBtn = isStandaloneApp();
 
       return `
         <div class="px-4 pt-1 pb-6 space-y-4 animate-fade-in">
@@ -2759,14 +2724,17 @@
             </button>
           </div>
 
-          <button
-            type="button"
-            onclick="handleInstallAppClick()"
-            class="w-full h-12 rounded-2xl bg-[#0E7C5B] hover:bg-[#12926C] active:scale-[0.99] text-white font-bold text-xs shadow-md shadow-[#0E7C5B]/20 flex items-center justify-center gap-2 transition-all"
-          >
-            <i data-lucide="download" class="w-4 h-4"></i>
-            <span>${isStandaloneApp() ? t('installed_app_btn') : t('install_app_btn')}</span>
-          </button>
+          ${!hideInstallBtn ? `
+            <button
+              type="button"
+              id="btnInstallApp"
+              onclick="handleInstallAppClick()"
+              class="w-full h-12 rounded-2xl bg-[#0E7C5B] hover:bg-[#12926C] active:scale-[0.99] text-white font-bold text-xs shadow-md shadow-[#0E7C5B]/20 flex items-center justify-center gap-2 transition-all"
+            >
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>${t('install_app_btn')}</span>
+            </button>
+          ` : ''}
 
           <button
             type="button"
@@ -2845,17 +2813,17 @@
       if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
     }
 
-    function registerServiceWorker() {
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch((err) => {
-          console.warn('Service Worker registration failed:', err);
-        });
-      }
+    if (
+      'serviceWorker' in navigator &&
+      (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+    ) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       renderApp();
-      registerServiceWorker();
       syncUsersFromSupabase();
       syncPostsFromSupabase();
     });
